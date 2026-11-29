@@ -1,7 +1,5 @@
-# Portfolio
+# Portfolio research
 
-Research and engineering documentation for future portfolio work:
+The current work is a code-based learning library about four portfolio references, with extra depth on Tom de Koning. It documents motion, composition, scrolling and interactions for later use.
 
-- [Animorio animation learning track](docs/animation-learning/animorio/README.md): catalog inventory, source reviews, original code notes and a phased curriculum.
-- [Portfolio case studies](docs/portfolio-case-studies/README.md).
-- [Four-reference study](docs/reference-study/README.md).
+Start with [the case-study index](docs/reference-study/README.md) and [the coverage ledger](docs/reference-study/COVERAGE.md). The earlier motion experiment is historical and is not an approved portfolio design.
