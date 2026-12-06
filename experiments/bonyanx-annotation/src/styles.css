@@ -43,7 +43,15 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .service, .annotation { padding: clamp(1.25rem, 3vw, 2.5rem); }
 .service-name { margin-top: .5rem; font-size: clamp(1.5rem, 3.5vw, 3rem); font-weight: 650; line-height: 1.1; letter-spacing: -.045em; }
 .annotation { border-top: 1px solid #494741; }
-.annotation .label { display: inline-block; border-left: .25rem solid var(--signal); padding-left: .65rem; }
+.annotation .label { display: inline-block; position: relative; padding-left: .9rem; }
+.annotation .label::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: .25rem;
+  background: var(--signal);
+  transform-origin: top;
+}
 .annotation p { margin: .35rem 0; font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 550; }
 .annotation small { color: #d3cfc6; }
 .case-intro { padding-bottom: 3rem; }
@@ -53,4 +61,31 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 
 @media (max-width: 43rem) {
   .project { grid-template-columns: 1fr; }
+}
+
+/* Keep the evidence readable while the viewport cues attention to the example. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --annotation) and (animation-range: entry 0% entry 75%) {
+    .evidence--reveal .annotation { view-timeline: --annotation block; }
+    .evidence--reveal .annotation-copy {
+      animation: settle-annotation linear both;
+      animation-timeline: --annotation;
+      animation-range: entry 0% entry 75%;
+    }
+    .evidence--reveal .annotation .label::before {
+      animation: reveal-signal linear both;
+      animation-timeline: --annotation;
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes settle-annotation {
+  from { transform: translateY(.5rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes reveal-signal {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }

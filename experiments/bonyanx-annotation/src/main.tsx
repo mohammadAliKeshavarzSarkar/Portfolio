@@ -6,6 +6,7 @@ import './styles.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
+const revealAnnotation = new URLSearchParams(location.search).get('annotation') === 'reveal'
 
 function Header() {
   const homeUrl = isCase ? '../index.html' : './index.html'
@@ -17,24 +18,26 @@ function Header() {
           <img src={logo} width="45" height="29" alt="" />
         </a>
         <nav aria-label="Main navigation">
-          <a href={`${homeUrl}#work`}>Selected work</a>
+          <a href={isCase ? `${homeUrl}#work` : '#work'}>Selected work</a>
         </nav>
       </header>
     </>
   )
 }
 
-function ServicesDetail() {
+function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
   return (
-    <figure className="evidence">
+    <figure className={reveal ? 'evidence evidence--reveal' : 'evidence'}>
       <div className="service">
         <p className="label">BonyanX services</p>
         <p className="service-name">AI and intelligent systems</p>
       </div>
       <figcaption className="annotation">
-        <span className="label">Example use</span>
-        <p>Automating repetitive work</p>
-        <small>English paraphrase of the public services entry.</small>
+        <div className="annotation-copy">
+          <span className="label">Example use</span>
+          <p>Automating repetitive work</p>
+          <small>English paraphrase of the public services entry.</small>
+        </div>
       </figcaption>
     </figure>
   )
@@ -56,7 +59,7 @@ function Home() {
             Read the case study
           </a>
         </div>
-        <ServicesDetail />
+        <ServicesDetail reveal={revealAnnotation} />
       </section>
     </main>
   )

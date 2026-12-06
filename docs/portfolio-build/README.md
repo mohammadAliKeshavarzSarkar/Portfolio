@@ -38,3 +38,5 @@ The starting main branch (`d9c0b45`) contains the research library, historical H
 [MAK identity and web verification](brand-and-design.md)
 
 [Static annotation experiment and browser results](runs/manual-static-annotation.md)
+
+[Scroll-linked annotation experiment and browser results](runs/2026-12-07-0000.md)
