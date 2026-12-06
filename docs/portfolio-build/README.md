@@ -36,3 +36,5 @@ The starting main branch (`d9c0b45`) contains the research library, historical H
 [Original MAK logos and placement notes](../../assets/brand/README.md)
 
 [MAK identity and web verification](brand-and-design.md)
+
+[Static annotation experiment and browser results](runs/manual-static-annotation.md)

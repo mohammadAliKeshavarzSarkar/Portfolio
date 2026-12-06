@@ -1,0 +1,133 @@
+import { useLayoutEffect } from 'react'
+import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/inter/wght.css'
+import logo from '../../../assets/brand/logo.svg'
+import './styles.css'
+
+const servicesUrl = 'https://bonyanx.com/#services'
+const isCase = document.body.dataset.page === 'case'
+
+function Header() {
+  const homeUrl = isCase ? '../index.html' : './index.html'
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="site-header frame">
+        <a className="brand" href={homeUrl} aria-label="Mohammad Ali Keshavarz home">
+          <img src={logo} width="45" height="29" alt="" />
+        </a>
+        <nav aria-label="Main navigation">
+          <a href={`${homeUrl}#work`}>Selected work</a>
+        </nav>
+      </header>
+    </>
+  )
+}
+
+function ServicesDetail() {
+  return (
+    <figure className="evidence">
+      <div className="service">
+        <p className="label">BonyanX services</p>
+        <p className="service-name">AI and intelligent systems</p>
+      </div>
+      <figcaption className="annotation">
+        <span className="label">Example use</span>
+        <p>Automating repetitive work</p>
+        <small>English paraphrase of the public services entry.</small>
+      </figcaption>
+    </figure>
+  )
+}
+
+function Home() {
+  return (
+    <main id="main" className="frame" tabIndex={-1}>
+      <section className="intro" aria-labelledby="name">
+        <p className="label">UI/UX design &amp; front-end development</p>
+        <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
+      </section>
+      <section id="work" className="project" aria-labelledby="project-title">
+        <div className="project-summary">
+          <p className="label">Selected work</p>
+          <h2 id="project-title">BonyanX</h2>
+          <p>A technology company website that makes its services easier to understand.</p>
+          <a className="action" href="./case/index.html#services-detail">
+            Read the case study
+          </a>
+        </div>
+        <ServicesDetail />
+      </section>
+    </main>
+  )
+}
+
+function CaseStudy() {
+  return (
+    <main id="main" className="frame" tabIndex={-1}>
+      <section className="intro case-intro" aria-labelledby="case-title">
+        <p className="label">UI/UX design &amp; front-end development</p>
+        <h1 id="case-title">BonyanX<span className="dot">.</span></h1>
+        <p className="lede">
+          I worked on the website’s UI/UX and front end. One goal was to express the
+          character of a technology company while making its work easy to explain.
+        </p>
+      </section>
+      <section className="project" aria-labelledby="services-detail">
+        <div className="project-summary">
+          <h2 id="services-detail" tabIndex={-1}>From a service name to a task</h2>
+          <p>The services entry gives AI a concrete use by pairing the offering with an example a team can recognize.</p>
+          <a className="action" href={servicesUrl}>View the public services entry</a>
+        </div>
+        <ServicesDetail />
+      </section>
+      <a className="return-link" href="../index.html#work">Back to selected work</a>
+    </main>
+  )
+}
+
+function App() {
+  useLayoutEffect(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+
+    if (isCase) {
+      if (location.hash === '#services-detail') {
+        const heading = document.getElementById('services-detail')
+        heading?.focus({ preventScroll: true })
+        heading?.scrollIntoView()
+      }
+      return
+    }
+
+    // The browser can restore before the client-rendered page reaches its full height.
+    history.scrollRestoration = 'manual'
+    const rememberScroll = () => {
+      history.replaceState({ ...history.state, portfolioScroll: scrollY }, '')
+    }
+    const restoreScroll = () => {
+      const position = history.state?.portfolioScroll
+      if (typeof position === 'number') scrollTo(0, position)
+    }
+    const restoreCachedPage = (event: PageTransitionEvent) => {
+      if (event.persisted) restoreScroll()
+    }
+
+    addEventListener('pagehide', rememberScroll)
+    addEventListener('pageshow', restoreCachedPage)
+
+    if (navigation?.type === 'back_forward') {
+      void document.fonts.ready.then(restoreScroll)
+    } else if (location.hash === '#work') {
+      document.getElementById('work')?.scrollIntoView()
+    }
+
+    return () => {
+      removeEventListener('pagehide', rememberScroll)
+      removeEventListener('pageshow', restoreCachedPage)
+    }
+  }, [])
+
+  return <><Header />{isCase ? <CaseStudy /> : <Home />}</>
+}
+
+createRoot(document.getElementById('root')!).render(<App />)
