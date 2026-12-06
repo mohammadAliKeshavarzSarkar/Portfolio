@@ -2,18 +2,21 @@ import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter/wght.css'
 import logo from '../../../assets/brand/logo.svg'
+import { About } from './About'
 import { Work } from './Work'
 import './styles.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
 const isWork = document.body.dataset.page === 'work'
-const isHome = !isCase && !isWork
+const isAbout = document.body.dataset.page === 'about'
+const isHome = !isCase && !isWork && !isAbout
 const revealAnnotation = new URLSearchParams(location.search).get('annotation') === 'reveal'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
   const workUrl = isHome ? './work/index.html' : '../work/index.html'
+  const aboutUrl = isHome ? './about/index.html' : '../about/index.html'
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -24,6 +27,8 @@ function Header() {
         <nav className="site-nav" aria-label="Main navigation">
           <a href={isHome ? '#work' : `${homeUrl}#work`}>Featured project</a>
           <a href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
+          <a href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
+          <a href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
         </nav>
       </header>
     </>
@@ -98,9 +103,10 @@ function App() {
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
-    if (isCase) {
-      if (location.hash === '#services-detail') {
-        const heading = document.getElementById('services-detail')
+    if (isCase || isAbout) {
+      const targetId = isCase ? 'services-detail' : 'contact'
+      if (location.hash === `#${targetId}`) {
+        const heading = document.getElementById(targetId)
         heading?.focus({ preventScroll: true })
         heading?.scrollIntoView()
       }
@@ -135,7 +141,7 @@ function App() {
     }
   }, [])
 
-  const Page = isCase ? CaseStudy : isWork ? Work : Home
+  const Page = isCase ? CaseStudy : isWork ? Work : isAbout ? About : Home
   return <><Header /><Page /></>
 }
 

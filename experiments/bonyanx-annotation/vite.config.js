@@ -12,6 +12,7 @@ export default defineConfig({
         home: local('./index.html'),
         case: local('./case/index.html'),
         work: local('./work/index.html'),
+        about: local('./about/index.html'),
       },
     },
   },
