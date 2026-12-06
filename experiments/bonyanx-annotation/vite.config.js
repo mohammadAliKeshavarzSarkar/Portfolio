@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         home: local('./index.html'),
         case: local('./case/index.html'),
+        work: local('./work/index.html'),
       },
     },
   },

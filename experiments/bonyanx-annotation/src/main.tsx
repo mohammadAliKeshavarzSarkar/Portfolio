@@ -2,14 +2,18 @@ import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter/wght.css'
 import logo from '../../../assets/brand/logo.svg'
+import { Work } from './Work'
 import './styles.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
+const isWork = document.body.dataset.page === 'work'
+const isHome = !isCase && !isWork
 const revealAnnotation = new URLSearchParams(location.search).get('annotation') === 'reveal'
 
 function Header() {
-  const homeUrl = isCase ? '../index.html' : './index.html'
+  const homeUrl = isHome ? './index.html' : '../index.html'
+  const workUrl = isHome ? './work/index.html' : '../work/index.html'
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -17,8 +21,9 @@ function Header() {
         <a className="brand" href={homeUrl} aria-label="Mohammad Ali Keshavarz home">
           <img src={logo} width="45" height="29" alt="" />
         </a>
-        <nav aria-label="Main navigation">
-          <a href={isCase ? `${homeUrl}#work` : '#work'}>Selected work</a>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href={isHome ? '#work' : `${homeUrl}#work`}>Featured project</a>
+          <a href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
         </nav>
       </header>
     </>
@@ -130,7 +135,8 @@ function App() {
     }
   }, [])
 
-  return <><Header />{isCase ? <CaseStudy /> : <Home />}</>
+  const Page = isCase ? CaseStudy : isWork ? Work : Home
+  return <><Header /><Page /></>
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
