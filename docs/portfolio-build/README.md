@@ -32,3 +32,5 @@ Commit code and its verification record together when possible. Keep the work on
 The starting main branch (`d9c0b45`) contains the research library, historical HTML prototypes, and professional experience records. The sprint branch starts with this plan. A production React build and runtime performance measurements remain to be established.
 
 [Manual kickoff and baseline](runs/manual-kickoff.md)
+
+[Original MAK logos and placement notes](../../assets/brand/README.md)
