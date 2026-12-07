@@ -50,3 +50,5 @@ The starting main branch (`d9c0b45`) contains the research library, historical H
 [Case return and focus verification](runs/2026-12-07-0400.md)
 
 [Logo browser review and English font measurements](runs/2026-12-07-0500.md)
+
+[Link interaction checked with mouse, keyboard, and touch emulation](runs/2026-12-07-0600.md)
