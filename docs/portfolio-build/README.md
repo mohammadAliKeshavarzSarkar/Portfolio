@@ -83,3 +83,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Baseline walkthrough for clients, teammates, and hiring managers](runs/2026-12-07-1000.md)
 
 [Company and ability link comparison](runs/2026-12-07-1100.md)
+
+[First-click reader pilot and rehearsal](runs/2026-12-07-1200.md)
