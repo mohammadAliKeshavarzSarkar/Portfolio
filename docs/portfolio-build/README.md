@@ -99,3 +99,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Runnable BonyanX case-opening comparison](runs/2026-12-07-1800.md)
 
 [Live reference review of personal voice and collaboration](runs/2026-12-07-1900.md)
+
+[Runnable Poushesh Caspian collaboration comparison](runs/2026-12-07-2000.md)

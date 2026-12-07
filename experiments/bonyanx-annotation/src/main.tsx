@@ -15,7 +15,9 @@ const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
 const revealAnnotation = query.get('annotation') === 'reveal'
 const abilityLabels = query.get('labels') === 'abilities'
-const storyJourney = query.get('journey') === 'story'
+const journey = query.get('journey')
+const homeJourney = journey === 'story' || journey === 'collaboration' ? journey : undefined
+const storyJourney = homeJourney === 'story'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -60,7 +62,7 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, storyJourney }
+  const homeOptions = { abilityLabels, journey: homeJourney } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
 
   return (
@@ -97,7 +99,11 @@ function Home() {
           <h2 id="approach">How I work</h2>
           <div>
             <p>I start by finding out what the business needs and what visitors need to understand. Then I map the content, design the interface, and build it.</p>
-            <p>My experience ranges from designing a technology brand’s website to extending someone else’s code and delivering a corporate site in a day. Each project required a different decision about what to prioritize.</p>
+            {homeJourney === 'collaboration' ? (
+              <p>On Poushesh Caspian, I worked closely with the client’s team to build a site for a large product catalog. We sometimes had different ideas about the interface. I had to explain my reasoning, listen to what the team needed, and keep the client’s requirements in view as I explored ways to manage the catalog.</p>
+            ) : (
+              <p>My experience ranges from designing a technology brand’s website to extending someone else’s code and delivering a corporate site in a day. Each project required a different decision about what to prioritize.</p>
+            )}
             <a className="action" href="./about/index.html">More about me</a>
           </div>
         </section>
@@ -150,7 +156,7 @@ function CaseReturn({ id }: { id: string }) {
   const params = new URLSearchParams()
   if (from === 'reveal') params.set('annotation', 'reveal')
   if (from !== 'work' && abilityLabels) params.set('labels', 'abilities')
-  if (from !== 'work' && storyJourney) params.set('journey', 'story')
+  if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
