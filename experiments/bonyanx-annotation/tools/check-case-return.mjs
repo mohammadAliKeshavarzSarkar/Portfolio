@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { preview } from 'vite'
 
-const executablePath = process.env.CHROMIUM_BIN
-assert(executablePath, 'Set CHROMIUM_BIN to an installed Chromium or Chrome executable')
+const engineName = process.env.BROWSER_ENGINE ?? 'chromium'
+const engines = { chromium, firefox, webkit }
+assert(Object.hasOwn(engines, engineName), 'Set BROWSER_ENGINE to chromium, firefox, or webkit')
+const engine = engines[engineName]
+const executablePath = engineName === 'chromium' ? process.env.CHROMIUM_BIN : undefined
 
 const entries = [
   { url: '/', from: null, returnPath: '/index.html', returnQuery: '', returnLabel: 'Back to featured project' },
@@ -26,7 +29,8 @@ try {
   const address = server.httpServer.address()
   assert(address && typeof address !== 'string')
   const base = `http://127.0.0.1:${address.port}`
-  browser = await chromium.launch({ executablePath })
+  browser = await engine.launch({ executablePath })
+  console.log(`${engineName} ${browser.version()}`)
 
   for (const { width, height, touch, reducedMotion } of profiles) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, reducedMotion })
@@ -38,11 +42,30 @@ try {
         await page.goto(base + url)
         const link = page.locator('#case-link')
         await link.waitFor()
-        await page.evaluate(async () => {
+        const layout = await page.evaluate(async () => {
           await document.fonts.ready
           scrollTo(0, 80)
+          return {
+            width: document.documentElement.scrollWidth,
+            interLoaded: [...document.fonts].some(font => font.family === 'Inter Variable' && font.status === 'loaded'),
+          }
         })
+        assert.equal(layout.width, width)
+        assert(layout.interLoaded)
         await link.focus()
+        if (from === 'reveal') {
+          const motion = await page.locator('.annotation-copy').evaluate(element => ({
+            allowed: matchMedia('(prefers-reduced-motion: no-preference)').matches,
+            supported: CSS.supports('animation-timeline: --annotation')
+              && CSS.supports('animation-range: entry 0% entry 75%'),
+            animation: getComputedStyle(element).animationName,
+            opacity: getComputedStyle(element).opacity,
+          }))
+          assert.equal(motion.opacity, '1')
+          assert.equal(motion.animation, motion.allowed && motion.supported ? 'settle-annotation' : 'none')
+          console.log(`${width}px reveal with ${reducedMotion}: ${motion.animation}`)
+        }
+
         const initialY = await page.evaluate(() => scrollY)
         assert(initialY > 0)
 
