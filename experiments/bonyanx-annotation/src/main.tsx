@@ -171,8 +171,9 @@ function CaseStudy() {
       </section>
       <section className="project" aria-labelledby="services-detail">
         <div className="project-summary">
-          <h2 id="services-detail" tabIndex={-1}>From a service name to a task</h2>
-          <p>The services entry gives AI a concrete use by pairing the offering with an example a team can recognize.</p>
+          <h2 id="services-detail" aria-describedby="services-role" tabIndex={-1}>From a service name to a task</h2>
+          <p id="services-role"><strong>My role:</strong> UI/UX design and front-end development for the BonyanX website.</p>
+          <p>The public services entry gives AI a concrete use by pairing the offering with an example a team can recognize.</p>
           <a className="action" href={servicesUrl}>View the public services entry</a>
         </div>
         <ServicesDetail />

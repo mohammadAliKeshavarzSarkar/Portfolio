@@ -91,3 +91,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Kala Chemie Home story and journey comparison](kala-home-story.md) · [14:00 run log](runs/2026-12-07-1400.md)
 
 [Story-led Home preview and verification](runs/2026-12-07-1500.md)
+
+[BonyanX services arrival and keyboard checks](runs/2026-12-07-1600.md)
