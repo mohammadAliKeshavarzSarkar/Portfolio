@@ -15,6 +15,7 @@ const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
 const revealAnnotation = query.get('annotation') === 'reveal'
 const abilityLabels = query.get('labels') === 'abilities'
+const storyJourney = query.get('journey') === 'story'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -59,6 +60,8 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
+  const homeOptions = { abilityLabels, storyJourney }
+  const kalaChemie = projects.find(project => project.id === 'kala-chemie')
 
   return (
     <main id="main" className="frame" tabIndex={-1}>
@@ -68,7 +71,7 @@ function Home() {
         <div className="home-intro-detail">
           <div>
             <p className="home-lead">I turn business requirements into websites people can understand and use.</p>
-            <a className="action" href="#work">Explore my work</a>
+            <a className="action" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
           </div>
           <dl className="home-facts">
             <div><dt>Current work</dt><dd>UI/UX and front-end development at BonyanX</dd></div>
@@ -78,14 +81,27 @@ function Home() {
         </div>
       </section>
 
-      <section className="home-section home-approach" aria-labelledby="approach">
-        <h2 id="approach">How I work</h2>
-        <div>
-          <p>I start by finding out what the business needs and what visitors need to understand. Then I map the content, design the interface, and build it.</p>
-          <p>My experience ranges from designing a technology brand’s website to extending someone else’s code and delivering a corporate site in a day. Each project required a different decision about what to prioritize.</p>
-          <a className="action" href="./about/index.html">More about me</a>
-        </div>
-      </section>
+      {storyJourney && kalaChemie ? (
+        <section className="home-section home-approach" aria-labelledby="home-story">
+          <h2 id="home-story" tabIndex={-1}>Before I added a page, I had to understand the site</h2>
+          <div>
+            <p>Kala Chemie was the first time I worked in another developer’s codebase. The brief was to add a product catalog page. I started by reading the existing project and tracing how its parts worked together. Once I saw where the new page fit, I built it within the existing structure.</p>
+            <p>That experience made me more interested in how systems are organized. I enjoyed understanding how the site worked and using that understanding to decide where to make the change.</p>
+            <a id="kala-story-link" data-project-link className="action" href={projectHref(kalaChemie, source, { ...homeOptions, reflectionEntry: true })}>
+              Read the Kala Chemie case
+            </a>
+          </div>
+        </section>
+      ) : (
+        <section className="home-section home-approach" aria-labelledby="approach">
+          <h2 id="approach">How I work</h2>
+          <div>
+            <p>I start by finding out what the business needs and what visitors need to understand. Then I map the content, design the interface, and build it.</p>
+            <p>My experience ranges from designing a technology brand’s website to extending someone else’s code and delivering a corporate site in a day. Each project required a different decision about what to prioritize.</p>
+            <a className="action" href="./about/index.html">More about me</a>
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="work">
         <div className="home-section home-work-title">
@@ -96,7 +112,7 @@ function Home() {
           <div className="project-summary">
             <h3 id="project-title">BonyanX</h3>
             <p>A technology company website that makes its services easier to understand.</p>
-            <a id="case-link" data-project-link className="action" href={projectHref(featured, source, abilityLabels)}>
+            <a id="case-link" data-project-link className="action" href={projectHref(featured, source, homeOptions)}>
               {abilityLabels ? 'Explain a technology brand’s services' : 'Read the case study'}
             </a>
           </div>
@@ -106,7 +122,7 @@ function Home() {
           {otherProjects.map(project => (
             <li key={project.id}>
               <h3>
-                <a id={projectLinkId(project.id)} data-project-link className="action" href={projectHref(project, source, abilityLabels)}>
+                <a id={projectLinkId(project.id)} data-project-link className="action" href={projectHref(project, source, homeOptions)}>
                   {abilityLabels ? project.story?.title : project.name}
                 </a>
               </h3>
@@ -134,10 +150,12 @@ function CaseReturn({ id }: { id: string }) {
   const params = new URLSearchParams()
   if (from === 'reveal') params.set('annotation', 'reveal')
   if (from !== 'work' && abilityLabels) params.set('labels', 'abilities')
+  if (from !== 'work' && storyJourney) params.set('journey', 'story')
+  const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
-  const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : 'Back to selected work'
+  const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
 
-  return <a className="return-link" href={`${destination}${treatment}#${projectLinkId(id)}`}>{label}</a>
+  return <a className="return-link" href={`${destination}${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
 }
 
 function CaseStudy() {
@@ -236,7 +254,7 @@ function App() {
       if (target?.matches('[data-project-link]')) {
         target.focus({ preventScroll: true })
         target.scrollIntoView({ block: 'center' })
-      } else if (target?.id === 'work') {
+      } else if (target?.id === 'work' || target?.id === 'home-story') {
         target.focus({ preventScroll: true })
         target.scrollIntoView()
       }

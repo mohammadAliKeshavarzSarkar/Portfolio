@@ -89,3 +89,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Project evidence and ability map](project-evidence.md) · [13:00 research record](runs/2026-12-07-1300.md)
 
 [Kala Chemie Home story and journey comparison](kala-home-story.md) · [14:00 run log](runs/2026-12-07-1400.md)
+
+[Story-led Home preview and verification](runs/2026-12-07-1500.md)
