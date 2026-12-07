@@ -1,0 +1,147 @@
+{
+  "browser": "156.0.8078.79",
+  "platform": "linux",
+  "availableThreads": 2,
+  "framesPerSweep": 90,
+  "longIntervalThresholdMs": 25,
+  "profiles": [
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 620,
+      "cpuRate": 4,
+      "reducedMotionMatchesStatic": true,
+      "trials": [
+        {
+          "pair": 1,
+          "variant": "static",
+          "scrollRangeCssPx": 182,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.7,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 1,
+          "variant": "reveal",
+          "scrollRangeCssPx": 182,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 2,
+          "variant": "reveal",
+          "scrollRangeCssPx": 182,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.7,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 2,
+          "variant": "static",
+          "scrollRangeCssPx": 182,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 3,
+          "variant": "static",
+          "scrollRangeCssPx": 182,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.7,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 3,
+          "variant": "reveal",
+          "scrollRangeCssPx": 182,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        }
+      ]
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 800,
+      "cpuRate": 1,
+      "reducedMotionMatchesStatic": true,
+      "trials": [
+        {
+          "pair": 1,
+          "variant": "static",
+          "scrollRangeCssPx": 240,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.7,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 1,
+          "variant": "reveal",
+          "scrollRangeCssPx": 240,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.7,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 2,
+          "variant": "reveal",
+          "scrollRangeCssPx": 240,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 2,
+          "variant": "static",
+          "scrollRangeCssPx": 240,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 3,
+          "variant": "static",
+          "scrollRangeCssPx": 240,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        },
+        {
+          "pair": 3,
+          "variant": "reveal",
+          "scrollRangeCssPx": 240,
+          "samples": 90,
+          "p50Ms": 16.7,
+          "p95Ms": 16.7,
+          "maxMs": 16.8,
+          "over25Ms": 0
+        }
+      ]
+    }
+  ]
+}

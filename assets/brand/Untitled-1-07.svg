@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 543.64 184.7">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e54b3b;
+      }
+
+      .cls-2, .cls-3, .cls-4 {
+        fill: #f6f4ef;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        letter-spacing: 0em;
+      }
+
+      .cls-7 {
+        letter-spacing: -.04em;
+      }
+
+      .cls-3 {
+        font-family: Inter-Light, Inter;
+        font-size: 18px;
+        font-variation-settings: 'opsz' 14, 'wght' 300;
+        font-weight: 300;
+      }
+
+      .cls-4 {
+        font-family: 'Inter_740.000wght_0ital', Inter;
+        font-size: 78.78px;
+        font-variation-settings: 'opsz' 14, 'wght' 740;
+      }
+    </style>
+  </defs>
+  <polygon class="cls-2" points="29.58 160.4 57.93 160.4 57.92 89.63 86.18 118 142.87 61.31 157.16 75.39 157.16 18.69 86.18 89.65 29.49 32.96 29.58 160.4"/>
+  <polygon class="cls-2" points="142.94 75.28 57.84 160.43 86.18 160.43 142.95 103.8 199.57 160.43 227.91 160.43 142.94 75.28"/>
+  <polygon class="cls-1" points="142.87 118 100.35 160.43 185.51 160.43 142.87 118"/>
+  <polygon class="cls-2" points="157.16 75.39 242.2 160.43 270.54 160.43 185.51 75.39 242.2 18.69 213.85 18.69 157.16 75.39"/>
+  <text class="cls-4" transform="translate(297.25 128.29)"><tspan x="0" y="0">MAK</tspan></text>
+  <text class="cls-3" transform="translate(296.83 160.2)"><tspan x="0" y="0">Mohammad Ali </tspan><tspan class="cls-7" x="130.15" y="0">K</tspan><tspan x="141.08" y="0">esh</tspan><tspan class="cls-5" x="171.4" y="0">a</tspan><tspan class="cls-6" x="181" y="0">v</tspan><tspan x="190.85" y="0">arz</tspan></text>
+  <circle class="cls-1" cx="502.7" cy="118.52" r="10.26"/>
+</svg>
