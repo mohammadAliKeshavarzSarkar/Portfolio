@@ -176,8 +176,8 @@ function CaseStudy() {
         <p className="label">UI/UX design &amp; front-end development</p>
         <h1 id="case-title">BonyanX<span className="dot">.</span></h1>
         <p className="lede">
-          I worked on the website’s UI/UX and front end. One goal was to express the
-          character of a technology company while making its work easy to explain.
+          BonyanX needed a site that felt like a technology company and made its services
+          easy to understand. I worked on the website’s UI/UX and front end.
         </p>
       </section>
       <section className="project" aria-labelledby="services-detail">
@@ -186,14 +186,14 @@ function CaseStudy() {
           {showRoleAtServices && (
             <p id="services-role"><strong>My role:</strong> UI/UX design and front-end development for the BonyanX website.</p>
           )}
-          <p>The public services entry gives AI a concrete use by pairing the offering with an example a team can recognize.</p>
+          <p>In BonyanX’s public services section, the AI offering is paired with a task a team can recognize, such as automating repetitive work.</p>
           <a className="action" href={servicesUrl}>View the public services entry</a>
         </div>
         <ServicesDetail />
       </section>
       <section className="home-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <p>I worked across page structure, visual design, user experience, content, and SEO. The challenge was to keep the technology brand’s character while making the information easier for visitors to find and understand.</p>
+        <p>I worked on how the pages were organized, how they looked, and how visitors moved through them. My work also included content and SEO. The website had to help people find and understand the services while still feeling like BonyanX.</p>
       </section>
       <CaseReturn id="bonyanx" />
     </main>

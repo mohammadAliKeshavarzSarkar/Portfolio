@@ -111,3 +111,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Kala Chemie case copy and Home return checks](runs/2026-12-08-0000.md)
 
 [About working-style copy and case-return checks](runs/2026-12-08-0100.md)
+
+[BonyanX brief, contribution, and case-return checks](runs/2026-12-08-0200.md)
