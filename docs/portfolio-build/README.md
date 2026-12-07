@@ -77,3 +77,9 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Enlarged-text reflow and keyboard results](runs/2026-12-07-0800.md)
 
 [Home-first journey and project stories](journey-and-content.md)
+
+[Reference review of role, voice, and contribution evidence](runs/2026-12-07-0900.md)
+
+[Baseline walkthrough for clients, teammates, and hiring managers](runs/2026-12-07-1000.md)
+
+[Company and ability link comparison](runs/2026-12-07-1100.md)
