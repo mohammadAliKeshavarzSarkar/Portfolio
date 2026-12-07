@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+import { preview } from 'vite'
+
+const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+let browser
+try {
+  const address = server.httpServer.address()
+  assert(address && typeof address !== 'string')
+  const base = `http://127.0.0.1:${address.port}`
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN })
+  const routes = ['/', '/?annotation=reveal', '/work/index.html', '/case/index.html', '/about/index.html']
+
+  for (const width of [320, 390, 480, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
+    try {
+      for (const route of routes) {
+        await page.goto(base + route)
+        await page.locator('main h1').waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        for (const scale of [100, 200]) {
+          const layout = await page.evaluate(fontScale => {
+            document.documentElement.style.fontSize = `${fontScale}%`
+            const viewportWidth = document.documentElement.clientWidth
+            const elements = document.querySelectorAll('.site-nav a, .evidence, main h1, main h2, main p')
+            const overflow = [...elements].filter(element => {
+              const box = element.getBoundingClientRect()
+              return box.left < -1 || box.right > viewportWidth + 1 || element.scrollWidth > element.clientWidth + 1
+            })
+            return {
+              documentWidth: document.documentElement.scrollWidth,
+              viewportWidth,
+              overflow: overflow.map(element => element.textContent.trim()),
+              navigationHeight: Math.min(...[...document.querySelectorAll('.site-nav a')]
+                .map(link => link.getBoundingClientRect().height)),
+            }
+          }, scale)
+          const context = `${width}px ${route} at ${scale}% root font size`
+          assert.equal(layout.documentWidth, layout.viewportWidth, context)
+          assert.deepEqual(layout.overflow, [], context)
+          assert(layout.navigationHeight >= 44, context)
+        }
+      }
+      await page.goto(base)
+      await page.locator('main h1').waitFor()
+      await page.evaluate(() => document.documentElement.style.fontSize = '200%')
+      for (let tab = 0; tab < 6; tab++) await page.keyboard.press('Tab')
+      const contact = page.getByRole('link', { name: 'Contact', exact: true })
+      assert(await contact.evaluate(link => link === document.activeElement && link.matches(':focus-visible')))
+      await page.keyboard.press('Enter')
+      await page.waitForFunction(() => document.activeElement?.id === 'contact')
+      assert.equal(new URL(page.url()).hash, '#contact')
+      console.log(`${width}px: 5 routes at 100% and 200% fit; Contact works with enlarged source text and keyboard.`)
+    } finally {
+      await page.close()
+    }
+  }
+} finally {
+  await browser?.close()
+  await server.close()
+}

@@ -54,3 +54,5 @@ The starting main branch (`d9c0b45`) contains the research library, historical H
 [Link interaction checked with mouse, keyboard, and touch emulation](runs/2026-12-07-0600.md)
 
 [Cross-browser case return and motion results](runs/2026-12-07-0700.md)
+
+[Enlarged-text reflow and keyboard results](runs/2026-12-07-0800.md)
