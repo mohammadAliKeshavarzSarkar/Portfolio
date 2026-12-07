@@ -3,7 +3,7 @@ export const projects = [
     id: 'bonyanx',
     name: 'BonyanX',
     role: 'UI/UX design and front-end development',
-    summary: 'Designed and developed a technology company website that balances its brand identity with clear service information, usability, and SEO.',
+    summary: 'I worked on the design and front end of the BonyanX website to help visitors understand the company and its services.',
     caseUrl: 'case/index.html',
   },
   {
@@ -17,7 +17,7 @@ export const projects = [
     },
     name: 'Bonyan Poushesh Caspian',
     role: 'Web design and development',
-    summary: 'Worked with the client’s team on a large product catalog and its administration panel. The site used Next.js and Django and was deployed on cPanel.',
+    summary: 'I worked with the client’s team on a large product catalog and explored how they could manage it through an administration panel.',
   },
   {
     id: 'kala-chemie',
@@ -31,7 +31,7 @@ export const projects = [
     name: 'Bonyan Kala Chemie',
     role: 'Product catalog development',
     date: 'December 2025',
-    summary: 'Traced how an existing codebase fit together and added a product catalog page that followed its established structure.',
+    summary: 'I traced how another developer’s code fit together before adding a catalog page within the existing structure.',
   },
   {
     id: 'ghahveh-khavarmiane',
@@ -45,7 +45,7 @@ export const projects = [
     name: 'Bonyan Ghahveh Khavarmiane',
     role: 'Web design and development',
     date: 'October 2025',
-    summary: 'Designed and built a corporate website for a coffee-cup manufacturer in one day, using vanilla web technologies and subtle motion.',
+    summary: 'I chose which pages and information to prioritize while designing and building a coffee-cup manufacturer’s website in one day.',
   },
   {
     id: 'toolgostar',
@@ -59,7 +59,7 @@ export const projects = [
     name: 'ToolGostar',
     role: 'Web design and development',
     date: 'August–October 2025',
-    summary: 'Built a formal, text-focused corporate website and gained hands-on experience with cPanel, hosting support, and issue follow-up.',
+    summary: 'I adapted my design to a formal, text-focused brief, built the site, and worked with hosting support to follow up on technical issues.',
   },
 ]
 
