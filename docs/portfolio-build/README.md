@@ -46,3 +46,5 @@ The starting main branch (`d9c0b45`) contains the research library, historical H
 [About and Contact browser results](runs/2026-12-07-0200.md)
 
 [Scroll comparison measurements and reader protocol](runs/2026-12-07-0300.md)
+
+[Case return and focus verification](runs/2026-12-07-0400.md)

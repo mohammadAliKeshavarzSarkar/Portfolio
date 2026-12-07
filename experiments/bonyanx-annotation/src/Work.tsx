@@ -4,7 +4,7 @@ const projects = [
     name: 'BonyanX',
     role: 'UI/UX design and front-end development',
     summary: 'Designed and developed a technology company website that balances its brand identity with clear service information, usability, and SEO.',
-    caseUrl: '../case/index.html#services-detail',
+    caseUrl: '../case/index.html?from=work#services-detail',
   },
   {
     id: 'poushesh-caspian',
@@ -52,7 +52,7 @@ export function Work() {
               <div className="work-item-detail">
                 {date && <p className="label">{date}</p>}
                 <p>{summary}</p>
-                {caseUrl && <a className="action" href={caseUrl}>Read the BonyanX case study</a>}
+                {caseUrl && <a id="case-link" className="action" href={caseUrl}>Read the BonyanX case study</a>}
               </div>
             </article>
           </li>

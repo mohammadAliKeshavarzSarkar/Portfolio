@@ -11,7 +11,8 @@ const isCase = document.body.dataset.page === 'case'
 const isWork = document.body.dataset.page === 'work'
 const isAbout = document.body.dataset.page === 'about'
 const isHome = !isCase && !isWork && !isAbout
-const revealAnnotation = new URLSearchParams(location.search).get('annotation') === 'reveal'
+const query = new URLSearchParams(location.search)
+const revealAnnotation = query.get('annotation') === 'reveal'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -65,7 +66,11 @@ function Home() {
           <p className="label">Selected work</p>
           <h2 id="project-title">BonyanX</h2>
           <p>A technology company website that makes its services easier to understand.</p>
-          <a className="action" href="./case/index.html#services-detail">
+          <a
+            id="case-link"
+            className="action"
+            href={revealAnnotation ? './case/index.html?from=reveal#services-detail' : './case/index.html#services-detail'}
+          >
             Read the case study
           </a>
         </div>
@@ -76,6 +81,10 @@ function Home() {
 }
 
 function CaseStudy() {
+  const from = query.get('from')
+  const destination = from === 'work' ? '../work/index.html' : '../index.html'
+  const treatment = from === 'reveal' ? '?annotation=reveal' : ''
+
   return (
     <main id="main" className="frame" tabIndex={-1}>
       <section className="intro case-intro" aria-labelledby="case-title">
@@ -94,7 +103,9 @@ function CaseStudy() {
         </div>
         <ServicesDetail />
       </section>
-      <a className="return-link" href="../index.html#work">Back to selected work</a>
+      <a className="return-link" href={`${destination}${treatment}#case-link`}>
+        {from === 'work' ? 'Back to all projects' : 'Back to featured project'}
+      </a>
     </main>
   )
 }
@@ -116,10 +127,17 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     history.scrollRestoration = 'manual'
     const rememberScroll = () => {
-      history.replaceState({ ...history.state, portfolioScroll: scrollY }, '')
+      history.replaceState({
+        ...history.state,
+        portfolioScroll: scrollY,
+        portfolioCaseLinkFocused: document.activeElement?.id === 'case-link',
+      }, '')
     }
     const restoreScroll = () => {
       const position = history.state?.portfolioScroll
+      if (history.state?.portfolioCaseLinkFocused) {
+        document.getElementById('case-link')?.focus({ preventScroll: true })
+      }
       if (typeof position === 'number') scrollTo(0, position)
     }
     const restoreCachedPage = (event: PageTransitionEvent) => {
@@ -131,6 +149,10 @@ function App() {
 
     if (navigation?.type === 'back_forward') {
       void document.fonts.ready.then(restoreScroll)
+    } else if (location.hash === '#case-link') {
+      const link = document.getElementById('case-link')
+      link?.focus({ preventScroll: true })
+      link?.scrollIntoView({ block: 'center' })
     } else if (location.hash === '#work') {
       document.getElementById('work')?.scrollIntoView()
     }
