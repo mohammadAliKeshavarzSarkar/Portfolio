@@ -1,0 +1,7 @@
+planned_id,treatment,task,expected_project_link_id
+P01,company,catalog,project-link-poushesh-caspian
+P02,ability,inherited,project-link-kala-chemie
+P03,company,services,case-link
+P04,ability,catalog,project-link-poushesh-caspian
+P05,company,inherited,project-link-kala-chemie
+P06,ability,services,case-link

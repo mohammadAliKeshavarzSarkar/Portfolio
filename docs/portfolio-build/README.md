@@ -83,3 +83,23 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Baseline walkthrough for clients, teammates, and hiring managers](runs/2026-12-07-1000.md)
 
 [Company and ability link comparison](runs/2026-12-07-1100.md)
+
+[First-click reader pilot and rehearsal](runs/2026-12-07-1200.md)
+
+[Project evidence and ability map](project-evidence.md) · [13:00 research record](runs/2026-12-07-1300.md)
+
+[Kala Chemie Home story and journey comparison](kala-home-story.md) · [14:00 run log](runs/2026-12-07-1400.md)
+
+[Story-led Home preview and verification](runs/2026-12-07-1500.md)
+
+[BonyanX services arrival and keyboard checks](runs/2026-12-07-1600.md)
+
+[Live case opening and contribution reference review](runs/2026-12-07-1700.md)
+
+[Runnable BonyanX case-opening comparison](runs/2026-12-07-1800.md)
+
+[Live reference review of personal voice and collaboration](runs/2026-12-07-1900.md)
+
+[Runnable Poushesh Caspian collaboration comparison](runs/2026-12-07-2000.md)
+
+[Poushesh Caspian case copy and reflow checks](runs/2026-12-07-2100.md)

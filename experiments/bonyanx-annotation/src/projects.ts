@@ -10,10 +10,10 @@ export const projects = [
     id: 'poushesh-caspian',
     caseUrl: 'work/poushesh-caspian.html',
     story: {
-      title: 'Build for a large product catalog',
-      problem: 'The client’s team had specific requirements, and the catalog needed an administration panel that could handle a large product range.',
-      contribution: 'I worked with the client’s team on the site and explored ways to structure the backend and product administration. The build used Next.js and Django and was deployed on cPanel.',
-      lesson: 'The project taught me to account for both the people browsing the catalog and the people maintaining it.',
+      title: 'The catalog had to work for the team maintaining it, too',
+      problem: 'I worked with the client’s team on a site for a large product catalog. Their requirements shaped both the interface visitors would use and the administration panel the team would use to manage products.',
+      contribution: 'When we had different ideas about the interface, I had to explain my reasoning and work within the client’s requirements. I researched and iterated on approaches to the backend and product administration. The site used Next.js and Django and was deployed on cPanel.',
+      lesson: 'I learned to consider the work of maintaining a catalog alongside the experience of browsing it. Working with the client’s team also taught me to discuss design preferences in terms of what the project needed.',
     },
     name: 'Bonyan Poushesh Caspian',
     role: 'Web design and development',
@@ -68,11 +68,17 @@ export function projectLinkId(id: string) {
   return id === 'bonyanx' ? 'case-link' : `project-link-${id}`
 }
 
-export function projectHref(project: typeof projects[number], source: 'home' | 'reveal' | 'work', abilityLabels = false) {
+export function projectHref(
+  project: typeof projects[number],
+  source: 'home' | 'reveal' | 'work',
+  options: { abilityLabels?: boolean; journey?: 'story' | 'collaboration'; reflectionEntry?: boolean } = {},
+) {
   const prefix = source === 'work' ? '../' : './'
   const params = new URLSearchParams()
   if (source !== 'home') params.set('from', source)
-  if (abilityLabels) params.set('labels', 'abilities')
+  if (options.abilityLabels) params.set('labels', 'abilities')
+  if (options.journey) params.set('journey', options.journey)
+  if (options.reflectionEntry) params.set('entry', 'reflection')
   const search = params.size ? `?${params}` : ''
   const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'
   return `${prefix}${project.caseUrl}${search}${fragment}`
