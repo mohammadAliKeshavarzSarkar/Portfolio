@@ -97,3 +97,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Live case opening and contribution reference review](runs/2026-12-07-1700.md)
 
 [Runnable BonyanX case-opening comparison](runs/2026-12-07-1800.md)
+
+[Live reference review of personal voice and collaboration](runs/2026-12-07-1900.md)
