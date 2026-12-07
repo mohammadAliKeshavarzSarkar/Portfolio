@@ -8,8 +8,8 @@ Original SVG exports supplied by Mohammad Ali Keshavarz for the portfolio. Prese
 | [logo-secondary.svg](logo-secondary.svg) | Light monogram with a red accent for dark surfaces |
 | [logotype.svg](logotype.svg) | Dark horizontal lockup for light surfaces |
 | [Untitled-1-07.svg](Untitled-1-07.svg) | Light horizontal lockup for dark surfaces |
-| [Untitled-1-04.svg](Untitled-1-04.svg) | Alternate dark horizontal lockup with a supplied background rectangle |
+| [Untitled-1-04.svg](Untitled-1-04.svg) | Light horizontal lockup on its embedded dark background |
 
-The horizontal exports contain live SVG text. Check the names and lettering in the target browser before choosing a header or footer lockup. Use the background-specific originals and keep the aspect ratio when scaling.
+The portfolio uses the two monograms because their shapes render independently of installed fonts. The horizontal exports contain live SVG text and rendered in Liberation Serif during the Chromium check. Use the background-specific originals and keep the aspect ratio when scaling. [Browser specimen and results](../../docs/portfolio-build/runs/2026-12-07-0500.md)
 
 [MAK identity guidance](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/main/design/frame-guidebook.md#31-logo-required-usage-roles-provisional)

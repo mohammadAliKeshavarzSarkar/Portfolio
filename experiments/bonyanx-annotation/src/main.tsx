@@ -1,6 +1,5 @@
 import { useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/inter/wght.css'
 import logo from '../../../assets/brand/logo.svg'
 import { About } from './About'
 import { Work } from './Work'
