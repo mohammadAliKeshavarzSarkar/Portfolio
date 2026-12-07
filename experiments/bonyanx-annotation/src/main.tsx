@@ -14,6 +14,7 @@ const isProject = document.body.dataset.page === 'project'
 const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
 const revealAnnotation = query.get('annotation') === 'reveal'
+const abilityLabels = query.get('labels') === 'abilities'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -95,8 +96,8 @@ function Home() {
           <div className="project-summary">
             <h3 id="project-title">BonyanX</h3>
             <p>A technology company website that makes its services easier to understand.</p>
-            <a id="case-link" data-project-link className="action" href={projectHref(featured, source)}>
-              Read the case study
+            <a id="case-link" data-project-link className="action" href={projectHref(featured, source, abilityLabels)}>
+              {abilityLabels ? 'Explain a technology brand’s services' : 'Read the case study'}
             </a>
           </div>
           <ServicesDetail reveal={revealAnnotation} />
@@ -105,11 +106,11 @@ function Home() {
           {otherProjects.map(project => (
             <li key={project.id}>
               <h3>
-                <a id={projectLinkId(project.id)} data-project-link className="action" href={projectHref(project, source)}>
-                  {project.name}
+                <a id={projectLinkId(project.id)} data-project-link className="action" href={projectHref(project, source, abilityLabels)}>
+                  {abilityLabels ? project.story?.title : project.name}
                 </a>
               </h3>
-              <p>{project.story?.title}</p>
+              <p>{abilityLabels ? project.name : project.story?.title}</p>
             </li>
           ))}
         </ul>
@@ -130,7 +131,10 @@ function Home() {
 function CaseReturn({ id }: { id: string }) {
   const from = query.get('from')
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
-  const treatment = from === 'reveal' ? '?annotation=reveal' : ''
+  const params = new URLSearchParams()
+  if (from === 'reveal') params.set('annotation', 'reveal')
+  if (from !== 'work' && abilityLabels) params.set('labels', 'abilities')
+  const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : 'Back to selected work'
 
   return <a className="return-link" href={`${destination}${treatment}#${projectLinkId(id)}`}>{label}</a>
