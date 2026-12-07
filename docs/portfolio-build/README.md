@@ -101,3 +101,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Live reference review of personal voice and collaboration](runs/2026-12-07-1900.md)
 
 [Runnable Poushesh Caspian collaboration comparison](runs/2026-12-07-2000.md)
+
+[Poushesh Caspian case copy and reflow checks](runs/2026-12-07-2100.md)
