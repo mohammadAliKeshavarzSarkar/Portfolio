@@ -93,3 +93,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Story-led Home preview and verification](runs/2026-12-07-1500.md)
 
 [BonyanX services arrival and keyboard checks](runs/2026-12-07-1600.md)
+
+[Live case opening and contribution reference review](runs/2026-12-07-1700.md)
