@@ -9,7 +9,11 @@ try {
   assert(address && typeof address !== 'string')
   const base = `http://127.0.0.1:${address.port}`
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN })
-  const routes = ['/', '/?annotation=reveal', '/work/index.html', '/case/index.html', '/about/index.html']
+  const routes = [
+    '/', '/?annotation=reveal', '/work/index.html', '/case/index.html', '/about/index.html',
+    '/work/poushesh-caspian.html', '/work/kala-chemie.html',
+    '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
+  ]
 
   for (const width of [320, 390, 480, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
@@ -50,7 +54,7 @@ try {
       await page.keyboard.press('Enter')
       await page.waitForFunction(() => document.activeElement?.id === 'contact')
       assert.equal(new URL(page.url()).hash, '#contact')
-      console.log(`${width}px: 5 routes at 100% and 200% fit; Contact works with enlarged source text and keyboard.`)
+      console.log(`${width}px: ${routes.length} routes at 100% and 200% fit; Contact works with enlarged source text and keyboard.`)
     } finally {
       await page.close()
     }
