@@ -152,6 +152,9 @@ function Home() {
 
 function CaseReturn({ id }: { id: string }) {
   const from = query.get('from')
+  if (from === 'about' && id === 'kala-chemie') {
+    return <a className="return-link" href={`../about/index.html#${projectLinkId(id)}`}>Back to About</a>
+  }
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const params = new URLSearchParams()
   if (from === 'reveal') params.set('annotation', 'reveal')
@@ -226,7 +229,7 @@ function App() {
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
-    if (isCase || isAbout || isProject) {
+    if (isCase || isProject || (isAbout && location.hash === '#contact')) {
       const targetId = isCase ? 'services-detail' : isAbout ? 'contact' : 'project-story'
       if (location.hash === `#${targetId}`) {
         const heading = document.getElementById(targetId)

@@ -109,3 +109,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [ToolGostar case copy and reflow checks](runs/2026-12-07-2300.md)
 
 [Kala Chemie case copy and Home return checks](runs/2026-12-08-0000.md)
+
+[About working-style copy and case-return checks](runs/2026-12-08-0100.md)

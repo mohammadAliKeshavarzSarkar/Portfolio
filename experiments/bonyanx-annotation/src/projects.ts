@@ -70,10 +70,10 @@ export function projectLinkId(id: string) {
 
 export function projectHref(
   project: typeof projects[number],
-  source: 'home' | 'reveal' | 'work',
+  source: 'home' | 'reveal' | 'work' | 'about',
   options: { abilityLabels?: boolean; journey?: 'story' | 'collaboration'; reflectionEntry?: boolean } = {},
 ) {
-  const prefix = source === 'work' ? '../' : './'
+  const prefix = source === 'work' || source === 'about' ? '../' : './'
   const params = new URLSearchParams()
   if (source !== 'home') params.set('from', source)
   if (options.abilityLabels) params.set('labels', 'abilities')
