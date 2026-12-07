@@ -1,0 +1,76 @@
+export const projects = [
+  {
+    id: 'bonyanx',
+    name: 'BonyanX',
+    role: 'UI/UX design and front-end development',
+    summary: 'Designed and developed a technology company website that balances its brand identity with clear service information, usability, and SEO.',
+    caseUrl: 'case/index.html',
+  },
+  {
+    id: 'poushesh-caspian',
+    caseUrl: 'work/poushesh-caspian.html',
+    story: {
+      title: 'Build for a large product catalog',
+      problem: 'The client’s team had specific requirements, and the catalog needed an administration panel that could handle a large product range.',
+      contribution: 'I worked with the client’s team on the site and explored ways to structure the backend and product administration. The build used Next.js and Django and was deployed on cPanel.',
+      lesson: 'The project taught me to account for both the people browsing the catalog and the people maintaining it.',
+    },
+    name: 'Bonyan Poushesh Caspian',
+    role: 'Web design and development',
+    summary: 'Worked with the client’s team on a large product catalog and its administration panel. The site used Next.js and Django and was deployed on cPanel.',
+  },
+  {
+    id: 'kala-chemie',
+    caseUrl: 'work/kala-chemie.html',
+    story: {
+      title: 'Extend a site I did not build',
+      problem: 'I needed to add a product catalog to an existing codebase without disrupting its structure.',
+      contribution: 'I reviewed the inherited code, traced how its parts fit together, and built the catalog page using the existing project structure.',
+      lesson: 'It was my first time extending another developer’s codebase. Reading the system before changing it became an approach I wanted to take further.',
+    },
+    name: 'Bonyan Kala Chemie',
+    role: 'Product catalog development',
+    date: 'December 2025',
+    summary: 'Traced how an existing codebase fit together and added a product catalog page that followed its established structure.',
+  },
+  {
+    id: 'ghahveh-khavarmiane',
+    caseUrl: 'work/ghahveh-khavarmiane.html',
+    story: {
+      title: 'Build a corporate site in one day',
+      problem: 'A coffee-cup manufacturer needed a simple corporate website, with one day to design and build it.',
+      contribution: 'I prioritized the essential information and pages, used vanilla web technologies, and added subtle linear motion to support the presentation.',
+      lesson: 'The deadline made scope the most important design decision. A small site gave the client space to communicate what mattered.',
+    },
+    name: 'Bonyan Ghahveh Khavarmiane',
+    role: 'Web design and development',
+    date: 'October 2025',
+    summary: 'Designed and built a corporate website for a coffee-cup manufacturer in one day, using vanilla web technologies and subtle motion.',
+  },
+  {
+    id: 'toolgostar',
+    caseUrl: 'work/toolgostar.html',
+    story: {
+      title: 'Design for a formal corporate brief',
+      problem: 'My first professional web project called for a formal, text-focused corporate website.',
+      contribution: 'I adapted the interface to the content, built the site, and gained practical experience with cPanel, hosting support tickets, and technical follow-up.',
+      lesson: 'The project helped me understand how web design continues into hosting, troubleshooting, and working with technical support.',
+    },
+    name: 'ToolGostar',
+    role: 'Web design and development',
+    date: 'August–October 2025',
+    summary: 'Built a formal, text-focused corporate website and gained hands-on experience with cPanel, hosting support, and issue follow-up.',
+  },
+]
+
+
+export function projectLinkId(id: string) {
+  return id === 'bonyanx' ? 'case-link' : `project-link-${id}`
+}
+
+export function projectHref(project: typeof projects[number], source: 'home' | 'reveal' | 'work') {
+  const prefix = source === 'work' ? '../' : './'
+  const search = source === 'home' ? '' : `?from=${source}`
+  const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'
+  return `${prefix}${project.caseUrl}${search}${fragment}`
+}

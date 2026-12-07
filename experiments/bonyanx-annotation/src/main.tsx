@@ -3,13 +3,15 @@ import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
 import { About } from './About'
 import { Work } from './Work'
+import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
 const isWork = document.body.dataset.page === 'work'
 const isAbout = document.body.dataset.page === 'about'
-const isHome = !isCase && !isWork && !isAbout
+const isProject = document.body.dataset.page === 'project'
+const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
 const revealAnnotation = query.get('annotation') === 'reveal'
 
@@ -54,36 +56,87 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 }
 
 function Home() {
+  const [featured, ...otherProjects] = projects
+  const source = revealAnnotation ? 'reveal' : 'home'
+
   return (
     <main id="main" className="frame" tabIndex={-1}>
-      <section className="intro" aria-labelledby="name">
-        <p className="label">UI/UX design &amp; front-end development</p>
+      <section className="intro home-intro" aria-labelledby="name">
+        <p className="label">UI/UX designer &amp; front-end developer</p>
         <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
-      </section>
-      <section id="work" className="project" aria-labelledby="project-title">
-        <div className="project-summary">
-          <p className="label">Selected work</p>
-          <h2 id="project-title">BonyanX</h2>
-          <p>A technology company website that makes its services easier to understand.</p>
-          <a
-            id="case-link"
-            className="action"
-            href={revealAnnotation ? './case/index.html?from=reveal#services-detail' : './case/index.html#services-detail'}
-          >
-            Read the case study
-          </a>
+        <div className="home-intro-detail">
+          <div>
+            <p className="home-lead">I turn business requirements into websites people can understand and use.</p>
+            <a className="action" href="#work">Explore my work</a>
+          </div>
+          <dl className="home-facts">
+            <div><dt>Current work</dt><dd>UI/UX and front-end development at BonyanX</dd></div>
+            <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran · Soft Computing and AI</dd></div>
+            <div><dt>Exploring</dt><dd>Systems analysis, solution architecture, and applied AI</dd></div>
+          </dl>
         </div>
-        <ServicesDetail reveal={revealAnnotation} />
+      </section>
+
+      <section className="home-section home-approach" aria-labelledby="approach">
+        <h2 id="approach">How I work</h2>
+        <div>
+          <p>I start by finding out what the business needs and what visitors need to understand. Then I map the content, design the interface, and build it.</p>
+          <p>My experience ranges from designing a technology brand’s website to extending someone else’s code and delivering a corporate site in a day. Each project required a different decision about what to prioritize.</p>
+          <a className="action" href="./about/index.html">More about me</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="work">
+        <div className="home-section home-work-title">
+          <h2 id="work" tabIndex={-1}>Selected work</h2>
+          <p>Explore the brief, my contribution, and what I learned from each project.</p>
+        </div>
+        <article className="project project--featured" aria-labelledby="project-title">
+          <div className="project-summary">
+            <h3 id="project-title">BonyanX</h3>
+            <p>A technology company website that makes its services easier to understand.</p>
+            <a id="case-link" data-project-link className="action" href={projectHref(featured, source)}>
+              Read the case study
+            </a>
+          </div>
+          <ServicesDetail reveal={revealAnnotation} />
+        </article>
+        <ul className="home-projects" role="list">
+          {otherProjects.map(project => (
+            <li key={project.id}>
+              <h3>
+                <a id={projectLinkId(project.id)} data-project-link className="action" href={projectHref(project, source)}>
+                  {project.name}
+                </a>
+              </h3>
+              <p>{project.story?.title}</p>
+            </li>
+          ))}
+        </ul>
+        <a className="action" href="./work/index.html">View the project directory</a>
+      </section>
+
+      <section className="home-section home-contact" aria-labelledby="home-contact">
+        <h2 id="home-contact">Get in touch</h2>
+        <div>
+          <p>Have a web project or an interface you’d like to talk through?</p>
+          <a className="action" href="./about/index.html#contact">Contact me</a>
+        </div>
       </section>
     </main>
   )
 }
 
-function CaseStudy() {
+function CaseReturn({ id }: { id: string }) {
   const from = query.get('from')
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const treatment = from === 'reveal' ? '?annotation=reveal' : ''
+  const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : 'Back to selected work'
 
+  return <a className="return-link" href={`${destination}${treatment}#${projectLinkId(id)}`}>{label}</a>
+}
+
+function CaseStudy() {
   return (
     <main id="main" className="frame" tabIndex={-1}>
       <section className="intro case-intro" aria-labelledby="case-title">
@@ -102,9 +155,36 @@ function CaseStudy() {
         </div>
         <ServicesDetail />
       </section>
-      <a className="return-link" href={`${destination}${treatment}#case-link`}>
-        {from === 'work' ? 'Back to all projects' : 'Back to featured project'}
-      </a>
+      <section className="home-section" aria-labelledby="contribution">
+        <h2 id="contribution">My contribution</h2>
+        <p>I worked across page structure, visual design, user experience, content, and SEO. The challenge was to keep the technology brand’s character while making the information easier for visitors to find and understand.</p>
+      </section>
+      <CaseReturn id="bonyanx" />
+    </main>
+  )
+}
+
+function ProjectStory() {
+  const project = projects.find(item => item.id === document.body.dataset.project)
+  if (!project?.story) return <Work />
+
+  return (
+    <main id="main" className="frame" tabIndex={-1}>
+      <section className="intro case-intro" aria-labelledby="project-story">
+        <p className="label">{project.role}{project.date && ` · ${project.date}`}</p>
+        <h1 id="project-story" tabIndex={-1}>{project.name}<span className="dot">.</span></h1>
+        <p className="home-lead">{project.story.title}</p>
+      </section>
+      <section className="home-section" aria-labelledby="project-brief">
+        <h2 id="project-brief">The brief</h2><p>{project.story.problem}</p>
+      </section>
+      <section className="home-section" aria-labelledby="project-contribution">
+        <h2 id="project-contribution">My contribution</h2><p>{project.story.contribution}</p>
+      </section>
+      <section className="home-section" aria-labelledby="project-lesson">
+        <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>
+      </section>
+      <CaseReturn id={project.id} />
     </main>
   )
 }
@@ -113,8 +193,8 @@ function App() {
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
-    if (isCase || isAbout) {
-      const targetId = isCase ? 'services-detail' : 'contact'
+    if (isCase || isAbout || isProject) {
+      const targetId = isCase ? 'services-detail' : isAbout ? 'contact' : 'project-story'
       if (location.hash === `#${targetId}`) {
         const heading = document.getElementById(targetId)
         heading?.focus({ preventScroll: true })
@@ -129,14 +209,13 @@ function App() {
       history.replaceState({
         ...history.state,
         portfolioScroll: scrollY,
-        portfolioCaseLinkFocused: document.activeElement?.id === 'case-link',
+        portfolioProjectLink: document.activeElement?.matches('[data-project-link]') ? document.activeElement.id : null,
       }, '')
     }
     const restoreScroll = () => {
       const position = history.state?.portfolioScroll
-      if (history.state?.portfolioCaseLinkFocused) {
-        document.getElementById('case-link')?.focus({ preventScroll: true })
-      }
+      const link = document.getElementById(history.state?.portfolioProjectLink ?? '')
+      if (link?.matches('[data-project-link]')) link.focus({ preventScroll: true })
       if (typeof position === 'number') scrollTo(0, position)
     }
     const restoreCachedPage = (event: PageTransitionEvent) => {
@@ -148,12 +227,15 @@ function App() {
 
     if (navigation?.type === 'back_forward') {
       void document.fonts.ready.then(restoreScroll)
-    } else if (location.hash === '#case-link') {
-      const link = document.getElementById('case-link')
-      link?.focus({ preventScroll: true })
-      link?.scrollIntoView({ block: 'center' })
-    } else if (location.hash === '#work') {
-      document.getElementById('work')?.scrollIntoView()
+    } else {
+      const target = document.getElementById(location.hash.slice(1))
+      if (target?.matches('[data-project-link]')) {
+        target.focus({ preventScroll: true })
+        target.scrollIntoView({ block: 'center' })
+      } else if (target?.id === 'work') {
+        target.focus({ preventScroll: true })
+        target.scrollIntoView()
+      }
     }
 
     return () => {
@@ -162,7 +244,7 @@ function App() {
     }
   }, [])
 
-  const Page = isCase ? CaseStudy : isWork ? Work : isAbout ? About : Home
+  const Page = isCase ? CaseStudy : isProject ? ProjectStory : isWork ? Work : isAbout ? About : Home
   return <><Header /><Page /></>
 }
 

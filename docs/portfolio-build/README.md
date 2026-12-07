@@ -2,16 +2,35 @@
 
 Build an original React and TypeScript portfolio around an accessible journey from Home to selected work and back. Give priority to visual hierarchy, native scrolling, purposeful animation, and microinteractions. Keep the professional experience overview, About, and Contact within reach.
 
-## Work queue
+## Revised sprint phases
 
-| Scheduled runs | Focus | Evidence to record |
+The question for the portfolio is whether a client, teammate, or hiring manager can understand what Mohammad Ali does, what he is like to work with, and how he thinks through a real project. The first React build and browser checks give us a working comparison.
+
+| Target window | Phase | Reviewable result |
 | --- | --- | --- |
-| 01–24 | Audit the existing journey, compare visual hierarchies, and prototype static and scroll-linked ways to present project evidence | Relevant source links, desktop and phone states, design decisions, and the first measurable baseline |
-| 25–48 | Implement the responsive React experience and compare native scrolling, sticky layouts, and a targeted GSAP prototype where useful | Direct links, Back behavior, touch, keyboard focus, reduced motion, and the reasons for the chosen implementation |
-| 49–72 | Refine motion pacing, project cards, menus, focus and press states, and navigation transitions | Comparison captures or traces, accessibility results, and one existing lesson revised using the real implementation |
-| 73–96 | Test the full journey, fix the highest-impact issues, measure performance, and prepare the release candidate | Production build results, browser and device coverage, before-and-after evidence, and remaining gaps |
+| Runs 01–09 | Baseline | Existing Home, five project routes, About and Contact, annotation variants, and browser results |
+| Runs 10–20 | Reference research | A short set of Awwwards entries and their live portfolios, plus relevant existing studies. Score the live pages against this portfolio's visitor tasks and record ideas that transfer. |
+| Runs 21–32 | Content and evidence | First-person Home copy in Mohammad Ali’s voice, an ability-to-project map, and a case outline for each project. Identify which decisions, credits, and artifacts support each story. |
+| Runs 33–48 | Journey and UX | Compare two low-fidelity Home-to-case flows. Check what a client, teammate, and hiring manager learn, where they go next, and how they return. Record reader observations when available and clearly label walkthroughs when readers are unavailable. |
+| Runs 49–66 | Visual design | Explore two original MAK directions with the same content. Compare hierarchy, typography, imagery, navigation, and phone layouts in context. Apply the direction that best supports the visitor tasks. |
+| Runs 67–83 | Scroll and interaction | Prototype one meaningful sequence at a time. Compare static and motion variants for comprehension, keyboard and touch use, reduced motion, and measured cost. Study native CSS or GSAP where a specific behavior calls for it. |
+| Runs 84–96 | Integration and verification | Verify the full build, fix important issues, and summarize source coverage, browser and device results, usability evidence, and known gaps in the draft PR. |
 
-These ranges guide prioritization. Start each run from the latest verified state, advance one useful step, and use independent work when a dependency blocks a task.
+The windows are working estimates. Spend more than one hourly run on a comparison when it needs further evidence. Start each run from the latest GitHub record and document the next decision. Progress with reversible work where a project artifact or a reader session is still pending.
+
+### Reference review
+
+Open the actual site as well as its award entry. Score four dimensions from 1 to 5: role clarity, personal voice, evidence of individual contribution, and the path to a project or contact. A 1 means the information is absent or hard to find, a 3 means it is present with friction, and a 5 means it is clear and easy to act on. Explain each judgment with a page or interaction. Report motion, accessibility, and performance separately and only for the conditions actually checked.
+
+Start with the live portfolios of [Tom de Koning](https://www.tomdekoning.work/), [Dennis Snellenberg](https://dennissnellenberg.com/), and [Brittany Chiang](https://brittanychiang.com/), then use the [Awwwards collection](https://www.awwwards.com/websites/portfolio/) to find examples that answer a new question. Apply the relevant grid, hierarchy, and motion exercises from the MAK University System. Compare one variable at a time where practical and credit the original reference.
+
+### Content and visitor tasks
+
+- Home copy should show abilities, ways of working with people, interests, and future direction through concrete examples. Use the public LinkedIn project reflections for voice and evidence, and treat solution architecture and applied AI as directions of growth.
+- Try an ability-led journey, where a visitor chooses an example of a capability, and a story-led journey, where one project illustrates how Mohammad Ali thinks before the visitor explores the rest. Keep the other work and Contact easy to find in either flow.
+- Compare BonyanX and Kala Chemie as complementary Home stories. BonyanX shows the relationship between brand, content, usability, and front-end work. Kala Chemie shows how Mohammad Ali made sense of an inherited codebase before extending it. Use Poushesh Caspian to show how he navigated client requirements and technical constraints.
+- For each case, distinguish the brief, individual contribution, team credit, decision, and available evidence. Add metrics and images only when substantiated and shareable.
+- Ask a first-time visitor to explain what Mohammad Ali does, point to a case that proves a relevant ability, and find the way to contact him. Note where they pause, misread, or need help before changing navigation or adding motion.
 
 ## Sources and content
 
@@ -29,7 +48,7 @@ Commit code and its verification record together when possible. Keep the work on
 
 ## Baseline
 
-The starting main branch (`d9c0b45`) contains the research library, historical HTML prototypes, and professional experience records. The sprint branch starts with this plan. A production React build and runtime performance measurements remain to be established.
+The initial implementation includes the expanded Home introduction, the Work directory, five project detail routes, About and LinkedIn Contact. Existing records cover case navigation, enlarged-text reflow, and a local frame-callback comparison. Use the implementation as the baseline when comparing copy, structure, visual direction, and motion.
 
 [Manual kickoff and baseline](runs/manual-kickoff.md)
 
@@ -54,3 +73,7 @@ The starting main branch (`d9c0b45`) contains the research library, historical H
 [Link interaction checked with mouse, keyboard, and touch emulation](runs/2026-12-07-0600.md)
 
 [Cross-browser case return and motion results](runs/2026-12-07-0700.md)
+
+[Enlarged-text reflow and keyboard results](runs/2026-12-07-0800.md)
+
+[Home-first journey and project stories](journey-and-content.md)
