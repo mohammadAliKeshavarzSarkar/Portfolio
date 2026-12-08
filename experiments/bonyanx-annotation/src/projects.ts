@@ -78,6 +78,7 @@ export function projectHref(
     staticArrival?: boolean
     splitIntro?: boolean
     editorialPortrait?: boolean
+    aboutInk?: boolean
     workGrid?: boolean
     reflectionEntry?: boolean
   } = {},
@@ -90,6 +91,7 @@ export function projectHref(
   if (options.staticArrival) params.set('arrival', 'static')
   if (options.splitIntro) params.set('intro', 'split')
   if (options.editorialPortrait) params.set('portrait', 'editorial')
+  if (options.aboutInk) params.set('surface', 'ink')
   if (options.workGrid) params.set('layout', 'grid')
   if (options.reflectionEntry) params.set('entry', 'reflection')
   const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'

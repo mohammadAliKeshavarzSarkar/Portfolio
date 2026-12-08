@@ -6,7 +6,9 @@ const kalaChemie = projects.find(project => project.id === 'kala-chemie')
 const linkedIn = 'https://www.linkedin.com/in/mohammad-ali-keshavarz-202996449/'
 
 export function About() {
-  const editorialPortrait = new URLSearchParams(location.search).get('portrait') === 'editorial'
+  const query = new URLSearchParams(location.search)
+  const editorialPortrait = query.get('portrait') === 'editorial'
+  const aboutInk = query.get('surface') === 'ink'
 
   return (
     <main id="main" className="frame" tabIndex={-1}>
@@ -33,7 +35,7 @@ export function About() {
           <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
           <p>I also learn by working through different ideas with the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me think about what staff needed to manage the catalog.</p>
           {kalaChemie && (
-            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { editorialPortrait })}>
+            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { editorialPortrait, aboutInk })}>
               Read the Kala Chemie case
             </a>
           )}

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
+import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { About } from './About'
 import { EditorialPortrait } from './EditorialPortrait'
 import { Work } from './Work'
@@ -24,6 +25,8 @@ const staticArrival = query.get('arrival') === 'static'
 const splitIntro = query.get('intro') === 'split'
 const editorialPortrait = query.get('portrait') === 'editorial'
 const homePortrait = splitIntro && editorialPortrait
+const aboutInk = query.get('surface') === 'ink'
+if (isAbout && aboutInk) document.documentElement.dataset.surface = 'ink'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -34,7 +37,7 @@ function Header() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="site-header frame">
         <a className="brand" href={homeUrl} aria-label="Mohammad Ali Keshavarz home">
-          <img src={logo} width="45" height="29" alt="" />
+          <img src={isAbout && aboutInk ? inverseLogo : logo} width="45" height="29" alt="" />
         </a>
         <nav className="site-nav" aria-label="Main navigation">
           <a href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
@@ -191,7 +194,10 @@ function CaseReturn({ id }: { id: string }) {
     return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
-    const treatment = editorialPortrait ? '?portrait=editorial' : ''
+    const options = new URLSearchParams()
+    if (editorialPortrait) options.set('portrait', 'editorial')
+    if (aboutInk) options.set('surface', 'ink')
+    const treatment = options.size ? `?${options}` : ''
     return <a className="return-link" href={`../about/index.html${treatment}#${projectLinkId(id)}`}>Back to About</a>
   }
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
