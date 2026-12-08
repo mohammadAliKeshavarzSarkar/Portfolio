@@ -131,3 +131,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Measured comparison of the story-led Home shortcut](runs/2026-12-08-0900.md)
 
 [Story-led Home reader-test protocol](runs/2026-12-08-1000.md)
+
+[Manual site-wide content and tone review](runs/2026-12-08-manual-content-review.md)

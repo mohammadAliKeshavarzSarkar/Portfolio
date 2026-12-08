@@ -72,7 +72,7 @@ function Home() {
         <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
         <div className="home-intro-detail">
           <div>
-            <p className="home-lead">I turn business requirements into websites people can understand and use.</p>
+            <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
             <div className="home-intro-actions">
               <a className="action" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
               {storyJourney && <a className="action" href="#work">Browse projects</a>}
@@ -81,17 +81,17 @@ function Home() {
           <dl className="home-facts">
             <div><dt>Current work</dt><dd>I design and build websites at BonyanX.</dd></div>
             <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran Branch, with a focus on Soft Computing and AI.</dd></div>
-            <div><dt>Exploring</dt><dd>Working in an existing codebase got me interested in how systems fit together. I’m exploring systems analysis, solution architecture, and applied AI.</dd></div>
+            <div><dt>Exploring</dt><dd>I’m interested in how software systems fit together and where AI can help in practice. I’m exploring systems analysis and solution architecture.</dd></div>
           </dl>
         </div>
       </section>
 
       {storyJourney && kalaChemie ? (
         <section className="home-section home-approach" aria-labelledby="home-story">
-          <h2 id="home-story" tabIndex={-1}>Before I added a page, I had to understand the site</h2>
+          <h2 id="home-story" tabIndex={-1}>Before I built the catalog, I read the code</h2>
           <div>
-            <p>Kala Chemie was the first time I worked in another developer’s codebase. The brief was to add a product catalog page. I started by reading the existing project and tracing how its parts worked together. Once I saw where the new page fit, I built it within the existing structure.</p>
-            <p>That experience made me more interested in how systems are organized. I enjoyed understanding how the site worked and using that understanding to decide where to make the change.</p>
+            <p>Kala Chemie needed a product catalog page, and it was my first time extending another developer’s site. I read the code to see how its parts worked together, then built the page within the existing structure.</p>
+            <p>I enjoyed figuring out where the page belonged. It made me more curious about how software systems are organized.</p>
             <a id="kala-story-link" data-project-link className="action" href={projectHref(kalaChemie, source, { ...homeOptions, reflectionEntry: true })}>
               Read the Kala Chemie case
             </a>
@@ -101,11 +101,11 @@ function Home() {
         <section className="home-section home-approach" aria-labelledby="approach">
           <h2 id="approach">How I work</h2>
           <div>
-            <p>I start by finding out what the business needs and what visitors need to understand. Then I map the content, design the interface, and build it.</p>
+            <p>I start with two questions. What does the business need to communicate, and what do visitors need to find? Those answers guide how I organize the content, design the interface, and build it.</p>
             {homeJourney === 'collaboration' ? (
-              <p>On Poushesh Caspian, I worked closely with the client’s team to build a site for a large product catalog. We sometimes had different ideas about the interface. I had to explain my reasoning, listen to what the team needed, and keep the client’s requirements in view as I explored ways to manage the catalog.</p>
+              <p>On Poushesh Caspian, the client’s team and I sometimes had different ideas about the interface. Explaining my choices and listening to their requirements helped me think through both the catalog visitors would browse and the tools the team would use to manage it.</p>
             ) : (
-              <p>My experience ranges from designing a technology brand’s website to extending someone else’s code and delivering a corporate site in a day. Each project required a different decision about what to prioritize.</p>
+              <p>The starting point changes with the brief. At BonyanX, I helped make a technology company’s services easier to understand. On Kala Chemie, I started by reading the existing code. For a one-day corporate site, I focused on the pages and information the client needed most.</p>
             )}
             <a className="action" href="./about/index.html">More about me</a>
           </div>
@@ -115,14 +115,14 @@ function Home() {
       <section aria-labelledby="work">
         <div className="home-section home-work-title">
           <h2 id="work" tabIndex={-1}>Selected work</h2>
-          <p>Explore the brief, my contribution, and what I learned from each project.</p>
+          <p>See how I approached company websites, product catalogs, and the different constraints behind each project.</p>
         </div>
         <article className="project project--featured" aria-labelledby="project-title">
           <div className="project-summary">
             <h3 id="project-title">BonyanX</h3>
-            <p>A technology company website that makes its services easier to understand.</p>
+            <p>UI/UX and front-end work on a website that explains a technology company’s services.</p>
             <a id="case-link" data-project-link className="action" href={projectHref(featured, source, homeOptions)}>
-              {abilityLabels ? 'Explain a technology brand’s services' : 'Read the case study'}
+              {abilityLabels ? 'Explain a technology brand’s services' : 'Read the BonyanX case study'}
             </a>
           </div>
           <ServicesDetail reveal={revealAnnotation} />
@@ -139,13 +139,13 @@ function Home() {
             </li>
           ))}
         </ul>
-        <a className="action" href="./work/index.html">View the project directory</a>
+        <a className="action" href="./work/index.html">View all projects</a>
       </section>
 
       <section className="home-section home-contact" aria-labelledby="home-contact">
         <h2 id="home-contact">Get in touch</h2>
         <div>
-          <p>Have a web project or an interface you’d like to talk through?</p>
+          <p>Planning a website, improving an interface, or looking for someone to work with?</p>
           <a className="action" href="./about/index.html#contact">Contact me</a>
         </div>
       </section>
@@ -196,24 +196,24 @@ function CaseStudy() {
         <p className="label">UI/UX design &amp; front-end development</p>
         <h1 id="case-title">BonyanX<span className="dot">.</span></h1>
         <p className="lede">
-          BonyanX needed a site that felt like a technology company and made its services
-          easy to understand. I worked on the website’s UI/UX and front end.
+          BonyanX needed a website that reflected its identity and explained its services in
+          practical terms. I contributed to the site’s UI/UX design and front-end development.
         </p>
       </section>
       <section className="project" aria-labelledby="services-detail">
         <div className="project-summary">
-          <h2 id="services-detail" aria-describedby={showRoleAtServices ? 'services-role' : undefined} tabIndex={-1}>From a service name to a task</h2>
+          <h2 id="services-detail" aria-describedby={showRoleAtServices ? 'services-role' : undefined} tabIndex={-1}>How BonyanX explains an AI service</h2>
           {showRoleAtServices && (
             <p id="services-role"><strong>My role:</strong> UI/UX design and front-end development for the BonyanX website.</p>
           )}
-          <p>In BonyanX’s public services section, the AI offering is paired with a task a team can recognize, such as automating repetitive work.</p>
-          <a className="action" href={servicesUrl}>View the public services entry</a>
+          <p>The company’s public services page pairs its AI offering with a concrete use. Automating repetitive work is one example.</p>
+          <a className="action" href={servicesUrl}>See the services on BonyanX</a>
         </div>
         <ServicesDetail />
       </section>
       <section className="home-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <p>I worked on how the pages were organized, how they looked, and how visitors moved through them. My work also included content and SEO. The website had to help people find and understand the services while still feeling like BonyanX.</p>
+        <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The brief called for a site that visitors could navigate and understand while still recognizing BonyanX’s visual identity.</p>
       </section>
       <CaseNavigation id="bonyanx" />
     </main>

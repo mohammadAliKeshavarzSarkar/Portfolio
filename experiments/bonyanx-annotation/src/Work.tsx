@@ -4,7 +4,7 @@ export function Work() {
   return (
     <main id="main" className="frame" tabIndex={-1}>
       <div className="intro work-intro">
-        <h1>Selected work<span className="dot">.</span></h1>
+        <h1>All projects<span className="dot">.</span></h1>
       </div>
       <ul className="work-list" role="list">
         {projects.map(project => {
@@ -20,7 +20,7 @@ export function Work() {
                   {date && <p className="label">{date}</p>}
                   <p>{summary}</p>
                   <a id={projectLinkId(id)} data-project-link className="action" href={projectHref(project, 'work')}>
-                    {id === 'bonyanx' ? 'Read the BonyanX case study' : `Read about ${name}`}
+                    {`Read the ${name} case study`}
                   </a>
                 </div>
               </article>
