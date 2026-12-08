@@ -133,3 +133,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Story-led Home reader-test protocol](runs/2026-12-08-1000.md)
 
 [Manual site-wide content and tone review](runs/2026-12-08-manual-content-review.md)
+
+[Same-build reader-test routes after the copy review](runs/2026-12-08-1100.md)

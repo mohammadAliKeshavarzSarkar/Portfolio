@@ -71,13 +71,14 @@ export function projectLinkId(id: string) {
 export function projectHref(
   project: typeof projects[number],
   source: 'home' | 'reveal' | 'work' | 'about' | 'case',
-  options: { abilityLabels?: boolean; journey?: 'story' | 'collaboration'; reflectionEntry?: boolean } = {},
+  options: { abilityLabels?: boolean; journey?: 'story' | 'collaboration'; storyOnly?: boolean; reflectionEntry?: boolean } = {},
 ) {
   const prefix = source === 'home' || source === 'reveal' ? './' : '../'
   const params = new URLSearchParams()
   if (source !== 'home') params.set('from', source)
   if (options.abilityLabels) params.set('labels', 'abilities')
   if (options.journey) params.set('journey', options.journey)
+  if (options.storyOnly) params.set('story-action', 'only')
   if (options.reflectionEntry) params.set('entry', 'reflection')
   const search = params.size ? `?${params}` : ''
   const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'
