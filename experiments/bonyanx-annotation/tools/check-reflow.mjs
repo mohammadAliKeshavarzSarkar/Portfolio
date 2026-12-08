@@ -10,7 +10,9 @@ try {
   const base = `http://127.0.0.1:${address.port}`
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN })
   const routes = [
-    '/', '/?annotation=reveal', '/work/index.html', '/case/index.html', '/about/index.html',
+    '/', '/?annotation=reveal',
+    '/?labels=abilities&journey=story', '/?labels=abilities&journey=story&story-action=only',
+    '/work/index.html', '/case/index.html', '/about/index.html',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
   ]
@@ -26,7 +28,9 @@ try {
           const layout = await page.evaluate(fontScale => {
             document.documentElement.style.fontSize = `${fontScale}%`
             const viewportWidth = document.documentElement.clientWidth
-            const elements = document.querySelectorAll('.site-nav a, .evidence, main h1, main h2, main p')
+            const elements = document.querySelectorAll(
+              '.site-nav a, .home-intro-actions a, .case-navigation a, .evidence, main h1, main h2, main p',
+            )
             const overflow = [...elements].filter(element => {
               const box = element.getBoundingClientRect()
               return box.left < -1 || box.right > viewportWidth + 1 || element.scrollWidth > element.clientWidth + 1

@@ -4,7 +4,14 @@ The two versions have the same introduction, cases, and navigation. The newer ve
 
 ## Prepare the two versions
 
-Use commit `f2ad68a` for A and `95f038c` for B. In each checkout, run `npm ci`, `npm run build`, and `npm run preview -- --port <port> --strictPort` from `experiments/bonyanx-annotation`. Use separate ports and open `/?labels=abilities&journey=story` for both. Leave the annotation setting at its default and respect each reader’s motion preferences. Keep the device and input method comparable within a task.
+Run `npm ci`, `npm run build`, and `npm run preview` from `experiments/bonyanx-annotation`. Use the same build for both conditions so readers see the same revised copy.
+
+| Condition | Start route |
+| --- | --- |
+| A · Story action | `/?labels=abilities&journey=story&story-action=only` |
+| B · Story action and project shortcut | `/?labels=abilities&journey=story` |
+
+Leave the annotation setting at its default and respect each reader’s motion preferences. Keep the device and input method comparable within a task. The [09:00 run](runs/2026-12-08-0900.md) records the earlier two-build rehearsal separately.
 
 Use one first exposure per participant. For a six-reader pilot, pair each task across A and B. Alternate the order of the two conditions within successive task pairs.
 

@@ -18,6 +18,7 @@ const abilityLabels = query.get('labels') === 'abilities'
 const journey = query.get('journey')
 const homeJourney = journey === 'story' || journey === 'collaboration' ? journey : undefined
 const storyJourney = homeJourney === 'story'
+const storyOnly = storyJourney && query.get('story-action') === 'only'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -62,7 +63,7 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, journey: homeJourney } as const
+  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
 
   return (
@@ -74,8 +75,8 @@ function Home() {
           <div>
             <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
             <div className="home-intro-actions">
-              <a className="action" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
-              {storyJourney && <a className="action" href="#work">Browse projects</a>}
+              <a className="action home-intro-primary" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
+              {storyJourney && !storyOnly && <a className="action" href="#work">Browse projects</a>}
             </div>
           </div>
           <dl className="home-facts">
@@ -166,6 +167,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from === 'reveal') params.set('annotation', 'reveal')
   if (from !== 'work' && abilityLabels) params.set('labels', 'abilities')
   if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
+  if (from !== 'work' && storyOnly) params.set('story-action', 'only')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
@@ -183,6 +185,7 @@ function CaseNavigation({ id }: { id: string }) {
       {next && (
         <a className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
       )}
+      <a className="action" href="../about/index.html#contact">Get in touch</a>
     </nav>
   )
 }

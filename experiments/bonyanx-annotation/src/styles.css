@@ -257,6 +257,20 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   gap: 0 1.25rem;
 }
 .home-intro-actions .action { margin-top: 1rem; }
+.home-intro-primary {
+  padding-inline: .5rem;
+  background-color: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.home-intro-primary:focus-visible { outline-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .home-intro-actions .home-intro-primary:hover { background-color: color-mix(in srgb, var(--ink) 90%, var(--paper)); }
+}
+.home-intro-actions .home-intro-primary:active { background-color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
+@media (max-width: 30rem) {
+  .home-intro-actions { column-gap: .5rem; }
+}
 .home-facts { display: grid; gap: .9rem; align-content: start; margin: 0; }
 .home-facts > div { border-top: 1px solid var(--line); padding-top: .75rem; }
 .home-facts dt { font-weight: 650; }
@@ -292,5 +306,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 #project-story { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
+  .home-intro { padding-block-start: clamp(1.5rem, 6vw, 2.5rem); }
   .home-intro-detail, .home-section, .home-projects li { grid-template-columns: minmax(0, 1fr); }
 }
