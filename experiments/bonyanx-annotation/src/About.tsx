@@ -9,6 +9,8 @@ export function About() {
   const query = new URLSearchParams(location.search)
   const portrait = readPortrait(query.get('portrait'))
   const aboutInk = query.get('surface') === 'ink'
+  const contactSignature = query.get('signature') === 'name'
+  const contactMark = <img className="contact-mark" src={inverseLogo} width="106" height="69" alt="" />
 
   return (
     <main id="main" className="frame" tabIndex={-1}>
@@ -35,7 +37,7 @@ export function About() {
           <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
           <p>I also learn by working through different ideas with the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me think about what staff needed to manage the catalog.</p>
           {kalaChemie && (
-            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { portrait, aboutInk })}>
+            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { portrait, aboutInk, contactSignature })}>
               Read the Kala Chemie case
             </a>
           )}
@@ -61,7 +63,12 @@ export function About() {
           <p>For a web project, a collaboration, or a conversation about my work, reach me on LinkedIn.</p>
           <a className="action" href={linkedIn}>Connect on LinkedIn</a>
         </div>
-        <img className="contact-mark" src={inverseLogo} width="106" height="69" alt="" />
+        {contactSignature ? (
+          <div className="contact-signature">
+            {contactMark}
+            <p>Mohammad Ali Keshavarz</p>
+          </div>
+        ) : contactMark}
       </section>
     </main>
   )

@@ -19,6 +19,7 @@ try {
     '/about/index.html?portrait=editorial',
     '/about/index.html?portrait=editorial&surface=ink',
     '/about/index.html?portrait=studio&surface=ink',
+    '/about/index.html?signature=name#contact',
     '/work/index.html?layout=grid',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',

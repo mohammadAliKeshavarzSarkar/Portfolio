@@ -196,6 +196,7 @@ function CaseReturn({ id }: { id: string }) {
     const options = new URLSearchParams()
     if (portrait) options.set('portrait', portrait)
     if (aboutInk) options.set('surface', 'ink')
+    if (query.get('signature') === 'name') options.set('signature', 'name')
     const treatment = options.size ? `?${options}` : ''
     return <a className="return-link" href={`../about/index.html${treatment}#${projectLinkId(id)}`}>Back to About</a>
   }

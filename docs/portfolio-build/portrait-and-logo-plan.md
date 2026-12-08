@@ -52,3 +52,5 @@ This review inspected the source files, sampled image encoding, and rendered the
 [Paper and Ink About comparison with the same portrait](runs/2026-12-09-0000.md)
 
 [Studio versus editorial portrait on the same Ink layout](runs/2026-12-09-0200.md)
+
+[Contact signature with the original monogram and Inter text](runs/2026-12-09-0300.md)
