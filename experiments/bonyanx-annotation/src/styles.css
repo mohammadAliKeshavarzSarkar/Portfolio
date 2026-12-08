@@ -94,6 +94,18 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   background: var(--signal);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .home-section > :is(#work, #home-story):target::before {
+    transform-origin: top;
+    animation: mark-home-arrival 160ms ease-out;
+  }
+}
+
+@keyframes mark-home-arrival {
+  from { transform: scaleY(.55); }
+  to { transform: scaleY(1); }
+}
+
 @media (max-width: 43rem) {
   .project { grid-template-columns: minmax(0, 1fr); }
 }
