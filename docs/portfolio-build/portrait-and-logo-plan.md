@@ -48,3 +48,5 @@ This review inspected the source files, sampled image encoding, and rendered the
 [Home portrait prototype, layout measurements, and browser results](runs/2026-12-08-manual-home-portrait.md)
 
 [About portrait prototype, layout measurements, and browser results](runs/2026-12-08-2300.md)
+
+[Paper and Ink About comparison with the same portrait](runs/2026-12-09-0000.md)
