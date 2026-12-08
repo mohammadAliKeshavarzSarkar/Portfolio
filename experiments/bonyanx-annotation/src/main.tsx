@@ -1,6 +1,10 @@
 import { useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
+import editorialPortrait384 from '../../../assets/brand/web/editorial-portrait-384.webp'
+import editorialPortrait640 from '../../../assets/brand/web/editorial-portrait-640.webp'
+import editorialPortrait768 from '../../../assets/brand/web/editorial-portrait-768.webp'
+import editorialPortrait960 from '../../../assets/brand/web/editorial-portrait-960.webp'
 import { About } from './About'
 import { Work } from './Work'
 import { projects, projectHref, projectLinkId } from './projects'
@@ -21,6 +25,7 @@ const storyJourney = homeJourney === 'story'
 const storyOnly = storyJourney && query.get('story-action') === 'only'
 const staticArrival = query.get('arrival') === 'static'
 const splitIntro = query.get('intro') === 'split'
+const editorialPortrait = splitIntro && query.get('portrait') === 'editorial'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -65,7 +70,7 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro } as const
+  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, editorialPortrait } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
   const [destination, setDestination] = useState(() => location.hash)
 
@@ -89,7 +94,8 @@ function Home() {
 
   return (
     <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
-      <section className={splitIntro ? 'intro home-intro home-intro--split' : 'intro home-intro'} aria-labelledby="name">
+      <section className={splitIntro ? 'intro home-intro home-intro--split' : 'intro home-intro'}
+        data-portrait={editorialPortrait ? 'editorial' : undefined} aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
         <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
         <div className="home-intro-detail">
@@ -100,6 +106,13 @@ function Home() {
               {storyJourney && !storyOnly && <a className="action" href="#work">Browse projects</a>}
             </div>
           </div>
+          {editorialPortrait && (
+            <img className="home-portrait"
+              src={editorialPortrait640}
+              srcSet={`${editorialPortrait384} 384w, ${editorialPortrait640} 640w, ${editorialPortrait768} 768w, ${editorialPortrait960} 960w`}
+              sizes="(min-width: 62rem) min(26rem, 32vw), (min-width: 43.01rem) 38vw, min(22rem, 88vw)"
+              width="640" height="640" decoding="async" alt="Portrait of Mohammad Ali Keshavarz" />
+          )}
           <dl className="home-facts">
             <div><dt>Current work</dt><dd>I design and build websites at BonyanX.</dd></div>
             <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran Branch, with a focus on Soft Computing and AI.</dd></div>
@@ -193,6 +206,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && storyOnly) params.set('story-action', 'only')
   if (from !== 'work' && staticArrival) params.set('arrival', 'static')
   if (from !== 'work' && splitIntro) params.set('intro', 'split')
+  if (from !== 'work' && editorialPortrait) params.set('portrait', 'editorial')
   if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
