@@ -156,7 +156,9 @@ function Home() {
 
 function CaseReturn({ id }: { id: string }) {
   const from = query.get('from')
-  if (from === 'case') {
+  // Older Home comparisons carried their treatment in the URL without a source.
+  const directEntry = !from && !abilityLabels && !homeJourney
+  if (from === 'case' || directEntry) {
     return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
