@@ -69,7 +69,19 @@ function Home() {
   const [destination, setDestination] = useState(() => location.hash)
 
   useLayoutEffect(() => {
-    const syncDestination = () => setDestination(location.hash)
+    const syncDestination = () => {
+      const hash = location.hash
+      setDestination(hash)
+      if (hash !== '#work' && hash !== '#home-story') return
+
+      // Same-page history can update the fragment without moving focus or scroll.
+      const heading = document.getElementById(hash.slice(1))
+      if (!heading) return
+      const needsFocus = document.activeElement !== heading
+      if (needsFocus) heading.focus({ preventScroll: true })
+      const { top } = heading.getBoundingClientRect()
+      if (needsFocus || top < 0 || top >= innerHeight) heading.scrollIntoView()
+    }
     addEventListener('hashchange', syncDestination)
     return () => removeEventListener('hashchange', syncDestination)
   }, [])

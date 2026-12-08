@@ -145,9 +145,22 @@ try {
   }
   await direct.getByRole('link', { name: 'See how I work', exact: true }).press('Enter')
   await direct.waitForFunction(() => document.querySelector('[data-arrival-target]')?.id === 'home-story')
-  await direct.goBack()
-  await direct.waitForFunction(() => document.querySelector('[data-arrival-target]')?.id === 'work')
-  console.log('Direct Home fragments and same-page history show the matching arrival marker.')
+  for (const [action, headingId, nextLinkId] of [
+    ['goBack', 'work', 'case-link'],
+    ['goForward', 'home-story', 'kala-story-link'],
+  ]) {
+    await direct[action]()
+    await focused(direct, headingId)
+    await direct.waitForFunction(id => {
+      const heading = document.querySelector('[data-arrival-target]')
+      if (heading?.id !== id) return false
+      const { top } = heading.getBoundingClientRect()
+      return top >= 0 && top < innerHeight
+    }, headingId)
+    await direct.keyboard.press('Tab')
+    await focused(direct, nextLinkId)
+  }
+  console.log('Direct Home fragments and same-page history keep the destination visible and focused.')
 } finally {
   await browser?.close()
   await server.close()
