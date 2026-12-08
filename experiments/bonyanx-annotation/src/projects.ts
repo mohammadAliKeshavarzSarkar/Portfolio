@@ -71,16 +71,21 @@ export function projectLinkId(id: string) {
 export function projectHref(
   project: typeof projects[number],
   source: 'home' | 'reveal' | 'work' | 'about' | 'case',
-  options: { abilityLabels?: boolean; journey?: 'story' | 'collaboration'; storyOnly?: boolean; reflectionEntry?: boolean } = {},
+  options: {
+    abilityLabels?: boolean
+    journey?: 'story' | 'collaboration'
+    storyOnly?: boolean
+    staticArrival?: boolean
+    reflectionEntry?: boolean
+  } = {},
 ) {
   const prefix = source === 'home' || source === 'reveal' ? './' : '../'
-  const params = new URLSearchParams()
-  if (source !== 'home') params.set('from', source)
+  const params = new URLSearchParams({ from: source })
   if (options.abilityLabels) params.set('labels', 'abilities')
   if (options.journey) params.set('journey', options.journey)
   if (options.storyOnly) params.set('story-action', 'only')
+  if (options.staticArrival) params.set('arrival', 'static')
   if (options.reflectionEntry) params.set('entry', 'reflection')
-  const search = params.size ? `?${params}` : ''
   const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'
-  return `${prefix}${project.caseUrl}${search}${fragment}`
+  return `${prefix}${project.caseUrl}?${params}${fragment}`
 }

@@ -9,7 +9,7 @@ const engine = engines[engineName]
 const executablePath = engineName === 'chromium' ? process.env.CHROMIUM_BIN : undefined
 
 const entries = [
-  { url: '/', from: null, returnPath: '/index.html', returnQuery: '', returnLabel: 'Back to featured project' },
+  { url: '/', from: 'home', returnPath: '/index.html', returnQuery: '', returnLabel: 'Back to featured project' },
   { url: '/?annotation=reveal', from: 'reveal', returnPath: '/index.html', returnQuery: '?annotation=reveal', returnLabel: 'Back to featured project' },
   { url: '/work/index.html', from: 'work', returnPath: '/work/index.html', returnQuery: '', returnLabel: 'Back to all projects' },
 ]
@@ -17,6 +17,13 @@ const profiles = [
   { width: 320, height: 620, touch: false, reducedMotion: 'no-preference' },
   { width: 390, height: 620, touch: true, reducedMotion: 'reduce' },
   { width: 1440, height: 800, touch: false, reducedMotion: 'no-preference' },
+]
+const directCases = [
+  ['/case/index.html', 'case-link'],
+  ['/work/poushesh-caspian.html', 'project-link-poushesh-caspian'],
+  ['/work/kala-chemie.html', 'project-link-kala-chemie'],
+  ['/work/ghahveh-khavarmiane.html', 'project-link-ghahveh-khavarmiane'],
+  ['/work/toolgostar.html', 'project-link-toolgostar'],
 ]
 
 async function focused(page, id) {
@@ -94,6 +101,18 @@ try {
         assert.deepEqual(pageErrors, [])
         console.log(`${width}px ${url}: Back ${initialY} → ${restoredY}px, explicit return ${destination.pathname}${destination.search} focuses origin`)
       }
+
+      for (const [path, linkId] of directCases) {
+        await page.goto(base + path)
+        const directory = page.getByRole('navigation', { name: 'Case navigation' })
+          .getByRole('link', { name: 'View all projects', exact: true })
+        if (touch) await directory.tap()
+        else await directory.press('Enter')
+        await focused(page, linkId)
+        assert.equal(page.url(), `${base}/work/index.html#${linkId}`)
+      }
+      assert.deepEqual(pageErrors, [])
+      console.log(`${width}px: all five source-free cases lead to their entries in All projects`)
     } finally {
       await page.close()
     }
@@ -106,6 +125,12 @@ try {
   await focused(direct, 'case-link')
   assert.equal(direct.url(), base + '/index.html#case-link')
   console.log('Unrecognized case entry returns to the featured project.')
+
+  await direct.goto(base + '/work/kala-chemie.html?labels=abilities&journey=story&story-action=only&entry=reflection#project-story')
+  await direct.getByRole('link', { name: 'Back to the Home story', exact: true }).press('Enter')
+  await focused(direct, 'kala-story-link')
+  assert.equal(direct.url(), base + '/index.html?labels=abilities&journey=story&story-action=only#kala-story-link')
+  console.log('Legacy Home story links retain their original treatment and focus.')
 } finally {
   await browser?.close()
   await server.close()
