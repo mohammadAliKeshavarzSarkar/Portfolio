@@ -26,7 +26,6 @@ const splitIntro = query.get('intro') === 'split'
 const editorialPortrait = query.get('portrait') === 'editorial'
 const homePortrait = splitIntro && editorialPortrait
 const aboutInk = query.get('surface') === 'ink'
-if (isAbout && aboutInk) document.documentElement.dataset.surface = 'ink'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'

@@ -30,6 +30,7 @@
   --line: #66615a;
 }
 :root[data-surface='ink'] .skip { color: var(--ink); }
+:root[data-surface='ink'] .brand img { content: url('../../../assets/brand/logo-secondary.svg'); }
 :root[data-surface='ink'] .contact { box-shadow: inset 0 0 0 1px var(--line); }
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
