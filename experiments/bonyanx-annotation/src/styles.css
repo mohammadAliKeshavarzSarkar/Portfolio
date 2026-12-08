@@ -83,6 +83,16 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   padding-bottom: 3rem;
 }
 #work, #services-detail, #home-story { scroll-margin-block-start: 1.25rem; }
+.home-section > :is(#work, #home-story):target { position: relative; }
+.home-section > :is(#work, #home-story):target::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: max(-4.5vw, -.85rem);
+  inset-block-start: .1em;
+  inline-size: .1875rem;
+  block-size: .85em;
+  background: var(--signal);
+}
 
 @media (max-width: 43rem) {
   .project { grid-template-columns: minmax(0, 1fr); }

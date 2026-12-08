@@ -143,3 +143,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Mobile Home introduction spacing comparison](runs/2026-12-08-1400.md)
 
 [Home action hierarchy and interaction checks](runs/2026-12-08-1500.md)
+
+[Home shortcut destination and focus comparison](runs/2026-12-08-1600.md)
