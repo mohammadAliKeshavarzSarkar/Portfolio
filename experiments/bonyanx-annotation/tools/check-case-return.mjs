@@ -131,6 +131,23 @@ try {
   await focused(direct, 'kala-story-link')
   assert.equal(direct.url(), base + '/index.html?labels=abilities&journey=story&story-action=only#kala-story-link')
   console.log('Legacy Home story links retain their original treatment and focus.')
+
+  const homeStudy = base + '/?labels=abilities&journey=story&arrival=static'
+  for (const id of ['home-story', 'work']) {
+    await direct.goto(base + '/about/index.html')
+    await direct.goto(`${homeStudy}#${id}`)
+    await focused(direct, id)
+    const marker = await direct.locator(`#${id}`).evaluate(heading => {
+      const style = getComputedStyle(heading, '::before')
+      return { content: style.content, animation: style.animationName }
+    })
+    assert.deepEqual(marker, { content: '""', animation: 'none' })
+  }
+  await direct.getByRole('link', { name: 'See how I work', exact: true }).press('Enter')
+  await direct.waitForFunction(() => document.querySelector('[data-arrival-target]')?.id === 'home-story')
+  await direct.goBack()
+  await direct.waitForFunction(() => document.querySelector('[data-arrival-target]')?.id === 'work')
+  console.log('Direct Home fragments and same-page history show the matching arrival marker.')
 } finally {
   await browser?.close()
   await server.close()
