@@ -46,3 +46,5 @@ The original dark and light SVG fills measure 16.17:1 against Paper and 16.46:1 
 This review inspected the source files, sampled image encoding, and rendered the logo specimens in Chromium. No portfolio pages or live deployments were changed, and no reader sessions took place.
 
 [Home portrait prototype, layout measurements, and browser results](runs/2026-12-08-manual-home-portrait.md)
+
+[About portrait prototype, layout measurements, and browser results](runs/2026-12-08-2300.md)

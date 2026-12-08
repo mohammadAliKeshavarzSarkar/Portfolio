@@ -1,22 +1,31 @@
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
+import { EditorialPortrait } from './EditorialPortrait'
 import { projects, projectHref, projectLinkId } from './projects'
 
 const kalaChemie = projects.find(project => project.id === 'kala-chemie')
 const linkedIn = 'https://www.linkedin.com/in/mohammad-ali-keshavarz-202996449/'
 
 export function About() {
+  const editorialPortrait = new URLSearchParams(location.search).get('portrait') === 'editorial'
+
   return (
     <main id="main" className="frame" tabIndex={-1}>
-      <section className="intro about-intro" aria-labelledby="about-title">
-        <h1 id="about-title">About<span className="dot">.</span></h1>
-        <p className="about-lede">
-          I’m Mohammad Ali Keshavarz, a UI/UX designer and front-end developer at BonyanX.
-        </p>
-        <p className="about-summary">
-          My work takes me from the first conversations about a website to building the interface.
-          Alongside that, I’m studying soft computing and AI. I’m interested in how software systems
-          fit together, what is worth prototyping, and where AI can help in practice.
-        </p>
+      <section className={editorialPortrait ? 'intro about-intro about-intro--portrait' : 'intro about-intro'} aria-labelledby="about-title">
+        <div>
+          <h1 id="about-title">About<span className="dot">.</span></h1>
+          <p className="about-lede">
+            I’m Mohammad Ali Keshavarz, a UI/UX designer and front-end developer at BonyanX.
+          </p>
+          <p className="about-summary">
+            My work takes me from the first conversations about a website to building the interface.
+            Alongside that, I’m studying soft computing and AI. I’m interested in how software systems
+            fit together, what is worth prototyping, and where AI can help in practice.
+          </p>
+        </div>
+        {editorialPortrait && (
+          <EditorialPortrait className="about-portrait"
+            sizes="(min-width: 48rem) min(24rem, 33vw), min(22rem, 88vw)" />
+        )}
       </section>
       <section className="home-section" aria-labelledby="working-style">
         <h2 id="working-style">What I like about the work</h2>
@@ -24,7 +33,7 @@ export function About() {
           <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
           <p>I also learn by working through different ideas with the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me think about what staff needed to manage the catalog.</p>
           {kalaChemie && (
-            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about')}>
+            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { editorialPortrait })}>
               Read the Kala Chemie case
             </a>
           )}

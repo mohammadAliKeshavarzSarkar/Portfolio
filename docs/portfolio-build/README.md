@@ -163,3 +163,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Manual portfolio audit and reproducible Wasmer release](runs/2026-12-08-manual-release-review.md)
 
 [Manual editorial portrait comparison on Home](runs/2026-12-08-manual-home-portrait.md)
+
+[Editorial portrait placement comparison on About](runs/2026-12-08-2300.md)
