@@ -19,6 +19,7 @@ const journey = query.get('journey')
 const homeJourney = journey === 'story' || journey === 'collaboration' ? journey : undefined
 const storyJourney = homeJourney === 'story'
 const storyOnly = storyJourney && query.get('story-action') === 'only'
+const staticArrival = query.get('arrival') === 'static'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -63,11 +64,11 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly } as const
+  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
 
   return (
-    <main id="main" className="frame" tabIndex={-1}>
+    <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
       <section className="intro home-intro" aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
         <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
@@ -170,6 +171,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && abilityLabels) params.set('labels', 'abilities')
   if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
   if (from !== 'work' && storyOnly) params.set('story-action', 'only')
+  if (from !== 'work' && staticArrival) params.set('arrival', 'static')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'

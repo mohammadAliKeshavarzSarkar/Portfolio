@@ -149,3 +149,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Manual direct case navigation and focus checks](runs/2026-12-08-manual-direct-case-navigation.md)
 
 [Static and animated Home arrival cue comparison](runs/2026-12-08-1700.md)
+
+[Same-build static and animated Home arrival routes](runs/2026-12-08-1800.md)

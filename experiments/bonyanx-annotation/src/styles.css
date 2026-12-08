@@ -95,7 +95,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-section > :is(#work, #home-story):target::before {
+  main:not([data-arrival='static']) .home-section > :is(#work, #home-story):target::before {
     transform-origin: top;
     animation: mark-home-arrival 160ms ease-out;
   }

@@ -12,6 +12,7 @@ try {
   const routes = [
     '/', '/?annotation=reveal',
     '/?labels=abilities&journey=story', '/?labels=abilities&journey=story&story-action=only',
+    '/?labels=abilities&journey=story&arrival=static',
     '/work/index.html', '/case/index.html', '/about/index.html',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
