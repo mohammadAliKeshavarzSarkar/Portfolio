@@ -191,6 +191,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
   if (from !== 'work' && storyOnly) params.set('story-action', 'only')
   if (from !== 'work' && staticArrival) params.set('arrival', 'static')
+  if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
