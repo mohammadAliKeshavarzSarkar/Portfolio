@@ -13,6 +13,7 @@ try {
     '/', '/?annotation=reveal',
     '/?labels=abilities&journey=story', '/?labels=abilities&journey=story&story-action=only',
     '/?labels=abilities&journey=story&arrival=static',
+    '/?labels=abilities&journey=story&intro=split',
     '/work/index.html', '/case/index.html', '/about/index.html',
     '/work/index.html?layout=grid',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',

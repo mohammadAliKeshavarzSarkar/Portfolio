@@ -157,3 +157,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Home Back and Forward focus and scroll checks](runs/2026-12-08-2000.md)
 
 [Desktop project directory layout comparison](runs/2026-12-08-2100.md)
+
+[Desktop Home introduction composition comparison](runs/2026-12-08-2200.md)

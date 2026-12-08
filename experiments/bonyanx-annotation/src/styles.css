@@ -311,6 +311,28 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-facts > div { border-top: 1px solid var(--line); padding-top: .75rem; }
 .home-facts dt { font-weight: 650; }
 .home-facts dd { margin: .25rem 0 0; color: var(--muted); }
+
+@media (min-width: 62rem) {
+  .home-intro--split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    gap: 1rem clamp(2rem, 6vw, 6rem);
+  }
+  .home-intro--split > .label { grid-column: 1 / -1; }
+  .home-intro--split h1 {
+    margin-top: 0;
+    font-size: clamp(2.1rem, 7.5vw, 7rem);
+  }
+  .home-intro--split .home-intro-detail { display: contents; }
+  .home-intro--split .home-intro-copy { align-self: center; }
+  .home-intro--split .home-facts {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 3rem);
+    margin-top: 1.5rem;
+  }
+}
+
 .home-section {
   border-top: 1px solid var(--line);
   padding-block: clamp(2.25rem, 7vw, 5rem);
