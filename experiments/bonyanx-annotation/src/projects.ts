@@ -76,6 +76,7 @@ export function projectHref(
     journey?: 'story' | 'collaboration'
     storyOnly?: boolean
     staticArrival?: boolean
+    splitIntro?: boolean
     workGrid?: boolean
     reflectionEntry?: boolean
   } = {},
@@ -86,6 +87,7 @@ export function projectHref(
   if (options.journey) params.set('journey', options.journey)
   if (options.storyOnly) params.set('story-action', 'only')
   if (options.staticArrival) params.set('arrival', 'static')
+  if (options.splitIntro) params.set('intro', 'split')
   if (options.workGrid) params.set('layout', 'grid')
   if (options.reflectionEntry) params.set('entry', 'reflection')
   const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'

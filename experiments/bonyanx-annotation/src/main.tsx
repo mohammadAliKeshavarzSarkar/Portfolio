@@ -20,6 +20,7 @@ const homeJourney = journey === 'story' || journey === 'collaboration' ? journey
 const storyJourney = homeJourney === 'story'
 const storyOnly = storyJourney && query.get('story-action') === 'only'
 const staticArrival = query.get('arrival') === 'static'
+const splitIntro = query.get('intro') === 'split'
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -64,7 +65,7 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival } as const
+  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
   const [destination, setDestination] = useState(() => location.hash)
 
@@ -88,11 +89,11 @@ function Home() {
 
   return (
     <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
-      <section className="intro home-intro" aria-labelledby="name">
+      <section className={splitIntro ? 'intro home-intro home-intro--split' : 'intro home-intro'} aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
         <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
         <div className="home-intro-detail">
-          <div>
+          <div className="home-intro-copy">
             <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
             <div className="home-intro-actions">
               <a className="action home-intro-primary" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
@@ -191,6 +192,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
   if (from !== 'work' && storyOnly) params.set('story-action', 'only')
   if (from !== 'work' && staticArrival) params.set('arrival', 'static')
+  if (from !== 'work' && splitIntro) params.set('intro', 'split')
   if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
