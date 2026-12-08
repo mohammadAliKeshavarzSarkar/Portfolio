@@ -31,7 +31,7 @@ function Header() {
           <img src={logo} width="45" height="29" alt="" />
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href={isHome ? '#work' : `${homeUrl}#work`}>Featured project</a>
+          <a href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
           <a href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
           <a href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
           <a href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>

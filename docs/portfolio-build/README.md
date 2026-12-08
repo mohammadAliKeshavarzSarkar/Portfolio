@@ -121,3 +121,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Five-case evidence and reader review checklist](runs/2026-12-08-0500.md)
 
 [Ability-led and story-led visitor journey rehearsal](runs/2026-12-08-0600.md)
+
+[Selected work navigation label and route checks](runs/2026-12-08-0700.md)
