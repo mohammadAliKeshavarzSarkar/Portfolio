@@ -13,15 +13,16 @@ export function About() {
           I’m Mohammad Ali Keshavarz, a UI/UX designer and front-end developer at BonyanX.
         </p>
         <p className="about-summary">
-          I design and build websites, from working through business requirements to implementing
-          the interface. My interests include systems analysis, rapid prototyping, and applied AI.
+          My work takes me from the first conversations about a website to building the interface.
+          Alongside that, I’m studying soft computing and AI. I’m interested in how software systems
+          fit together, what is worth prototyping, and where AI can help in practice.
         </p>
       </section>
       <section className="home-section" aria-labelledby="working-style">
         <h2 id="working-style">What I like about the work</h2>
         <div>
-          <p>I like figuring out how a site fits together before I change it. On Kala Chemie, I read through another developer’s code to work out where a new product catalog page belonged.</p>
-          <p>On Poushesh Caspian, I worked through different ideas about the interface with the client’s team. That project showed me how understanding what a team needs can shape the design.</p>
+          <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
+          <p>I also learn by working through different ideas with the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me think about what staff needed to manage the catalog.</p>
           {kalaChemie && (
             <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about')}>
               Read the Kala Chemie case
@@ -46,6 +47,7 @@ export function About() {
       <section className="contact" aria-labelledby="contact">
         <div className="contact-copy">
           <h2 id="contact" tabIndex={-1}>Contact</h2>
+          <p>For a web project, a collaboration, or a conversation about my work, reach me on LinkedIn.</p>
           <a className="action" href={linkedIn}>Connect on LinkedIn</a>
         </div>
         <img className="contact-mark" src={inverseLogo} width="106" height="69" alt="" />
