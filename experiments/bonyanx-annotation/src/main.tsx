@@ -76,9 +76,9 @@ function Home() {
             <a className="action" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
           </div>
           <dl className="home-facts">
-            <div><dt>Current work</dt><dd>UI/UX and front-end development at BonyanX</dd></div>
-            <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran · Soft Computing and AI</dd></div>
-            <div><dt>Exploring</dt><dd>Systems analysis, solution architecture, and applied AI</dd></div>
+            <div><dt>Current work</dt><dd>I design and build websites at BonyanX.</dd></div>
+            <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran Branch, with a focus on Soft Computing and AI.</dd></div>
+            <div><dt>Exploring</dt><dd>Working in an existing codebase got me interested in how systems fit together. I’m exploring systems analysis, solution architecture, and applied AI.</dd></div>
           </dl>
         </div>
       </section>

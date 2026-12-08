@@ -115,3 +115,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [BonyanX brief, contribution, and case-return checks](runs/2026-12-08-0200.md)
 
 [Work summary copy and five-case navigation checks](runs/2026-12-08-0300.md)
+
+[Home introduction and future direction checks](runs/2026-12-08-0400.md)
