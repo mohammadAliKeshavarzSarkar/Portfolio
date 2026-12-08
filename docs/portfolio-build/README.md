@@ -117,3 +117,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Work summary copy and five-case navigation checks](runs/2026-12-08-0300.md)
 
 [Home introduction and future direction checks](runs/2026-12-08-0400.md)
+
+[Five-case evidence and reader review checklist](runs/2026-12-08-0500.md)
