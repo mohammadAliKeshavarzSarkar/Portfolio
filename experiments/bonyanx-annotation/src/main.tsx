@@ -185,6 +185,7 @@ function CaseNavigation({ id }: { id: string }) {
       {next && (
         <a className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
       )}
+      <a className="action" href="../about/index.html#contact">Get in touch</a>
     </nav>
   )
 }
