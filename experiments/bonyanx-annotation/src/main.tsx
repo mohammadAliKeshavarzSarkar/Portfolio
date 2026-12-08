@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
 import { About } from './About'
@@ -66,6 +66,25 @@ function Home() {
   const source = revealAnnotation ? 'reveal' : 'home'
   const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
+  const [destination, setDestination] = useState(() => location.hash)
+
+  useLayoutEffect(() => {
+    const syncDestination = () => {
+      const hash = location.hash
+      setDestination(hash)
+      if (hash !== '#work' && hash !== '#home-story') return
+
+      // Same-page history can update the fragment without moving focus or scroll.
+      const heading = document.getElementById(hash.slice(1))
+      if (!heading) return
+      const needsFocus = document.activeElement !== heading
+      if (needsFocus) heading.focus({ preventScroll: true })
+      const { top } = heading.getBoundingClientRect()
+      if (needsFocus || top < 0 || top >= innerHeight) heading.scrollIntoView()
+    }
+    addEventListener('hashchange', syncDestination)
+    return () => removeEventListener('hashchange', syncDestination)
+  }, [])
 
   return (
     <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
@@ -90,7 +109,7 @@ function Home() {
 
       {storyJourney && kalaChemie ? (
         <section className="home-section home-approach" aria-labelledby="home-story">
-          <h2 id="home-story" tabIndex={-1}>Before I built the catalog, I read the code</h2>
+          <h2 id="home-story" data-arrival-target={destination === '#home-story' || undefined} tabIndex={-1}>Before I built the catalog, I read the code</h2>
           <div>
             <p>Kala Chemie needed a product catalog page, and it was my first time extending another developer’s site. I read the code to see how its parts worked together, then built the page within the existing structure.</p>
             <p>I enjoyed figuring out where the page belonged. It made me more curious about how software systems are organized.</p>
@@ -116,7 +135,7 @@ function Home() {
 
       <section aria-labelledby="work">
         <div className="home-section home-work-title">
-          <h2 id="work" tabIndex={-1}>Selected work</h2>
+          <h2 id="work" data-arrival-target={destination === '#work' || undefined} tabIndex={-1}>Selected work</h2>
           <p>See how I approached company websites, product catalogs, and the different constraints behind each project.</p>
         </div>
         <article className="project project--featured" aria-labelledby="project-title">
@@ -172,6 +191,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
   if (from !== 'work' && storyOnly) params.set('story-action', 'only')
   if (from !== 'work' && staticArrival) params.set('arrival', 'static')
+  if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'

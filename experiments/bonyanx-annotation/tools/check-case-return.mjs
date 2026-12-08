@@ -131,6 +131,36 @@ try {
   await focused(direct, 'kala-story-link')
   assert.equal(direct.url(), base + '/index.html?labels=abilities&journey=story&story-action=only#kala-story-link')
   console.log('Legacy Home story links retain their original treatment and focus.')
+
+  const homeStudy = base + '/?labels=abilities&journey=story&arrival=static'
+  for (const id of ['home-story', 'work']) {
+    await direct.goto(base + '/about/index.html')
+    await direct.goto(`${homeStudy}#${id}`)
+    await focused(direct, id)
+    const marker = await direct.locator(`#${id}`).evaluate(heading => {
+      const style = getComputedStyle(heading, '::before')
+      return { content: style.content, animation: style.animationName }
+    })
+    assert.deepEqual(marker, { content: '""', animation: 'none' })
+  }
+  await direct.getByRole('link', { name: 'See how I work', exact: true }).press('Enter')
+  await direct.waitForFunction(() => document.querySelector('[data-arrival-target]')?.id === 'home-story')
+  for (const [action, headingId, nextLinkId] of [
+    ['goBack', 'work', 'case-link'],
+    ['goForward', 'home-story', 'kala-story-link'],
+  ]) {
+    await direct[action]()
+    await focused(direct, headingId)
+    await direct.waitForFunction(id => {
+      const heading = document.querySelector('[data-arrival-target]')
+      if (heading?.id !== id) return false
+      const { top } = heading.getBoundingClientRect()
+      return top >= 0 && top < innerHeight
+    }, headingId)
+    await direct.keyboard.press('Tab')
+    await focused(direct, nextLinkId)
+  }
+  console.log('Direct Home fragments and same-page history keep the destination visible and focused.')
 } finally {
   await browser?.close()
   await server.close()

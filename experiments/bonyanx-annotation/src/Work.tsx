@@ -1,12 +1,14 @@
 import { projects, projectHref, projectLinkId } from './projects'
 
 export function Work() {
+  const workGrid = new URLSearchParams(location.search).get('layout') === 'grid'
+
   return (
     <main id="main" className="frame" tabIndex={-1}>
       <div className="intro work-intro">
         <h1>All projects<span className="dot">.</span></h1>
       </div>
-      <ul className="work-list" role="list">
+      <ul className={workGrid ? 'work-list work-list--grid' : 'work-list'} role="list">
         {projects.map(project => {
           const { id, name, role, date, summary } = project
           return (
@@ -19,7 +21,7 @@ export function Work() {
                 <div className="work-item-detail">
                   {date && <p className="label">{date}</p>}
                   <p>{summary}</p>
-                  <a id={projectLinkId(id)} data-project-link className="action" href={projectHref(project, 'work')}>
+                  <a id={projectLinkId(id)} data-project-link className="action" href={projectHref(project, 'work', { workGrid })}>
                     {`Read the ${name} case study`}
                   </a>
                 </div>

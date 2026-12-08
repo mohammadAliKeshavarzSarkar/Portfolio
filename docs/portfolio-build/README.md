@@ -151,3 +151,9 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Static and animated Home arrival cue comparison](runs/2026-12-08-1700.md)
 
 [Same-build static and animated Home arrival routes](runs/2026-12-08-1800.md)
+
+[Cross-browser Home arrival and direct fragment checks](runs/2026-12-08-1900.md)
+
+[Home Back and Forward focus and scroll checks](runs/2026-12-08-2000.md)
+
+[Desktop project directory layout comparison](runs/2026-12-08-2100.md)
