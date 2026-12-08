@@ -18,6 +18,7 @@ try {
     '/work/index.html', '/case/index.html', '/about/index.html',
     '/about/index.html?portrait=editorial',
     '/about/index.html?portrait=editorial&surface=ink',
+    '/about/index.html?portrait=studio&surface=ink',
     '/work/index.html?layout=grid',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',

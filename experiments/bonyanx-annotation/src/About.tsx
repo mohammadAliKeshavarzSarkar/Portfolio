@@ -1,5 +1,5 @@
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
-import { EditorialPortrait } from './EditorialPortrait'
+import { ProfilePortrait, readPortrait } from './ProfilePortrait'
 import { projects, projectHref, projectLinkId } from './projects'
 
 const kalaChemie = projects.find(project => project.id === 'kala-chemie')
@@ -7,12 +7,12 @@ const linkedIn = 'https://www.linkedin.com/in/mohammad-ali-keshavarz-202996449/'
 
 export function About() {
   const query = new URLSearchParams(location.search)
-  const editorialPortrait = query.get('portrait') === 'editorial'
+  const portrait = readPortrait(query.get('portrait'))
   const aboutInk = query.get('surface') === 'ink'
 
   return (
     <main id="main" className="frame" tabIndex={-1}>
-      <section className={editorialPortrait ? 'intro about-intro about-intro--portrait' : 'intro about-intro'} aria-labelledby="about-title">
+      <section className={portrait ? 'intro about-intro about-intro--portrait' : 'intro about-intro'} aria-labelledby="about-title">
         <div>
           <h1 id="about-title">About<span className="dot">.</span></h1>
           <p className="about-lede">
@@ -24,8 +24,8 @@ export function About() {
             fit together, what is worth prototyping, and where AI can help in practice.
           </p>
         </div>
-        {editorialPortrait && (
-          <EditorialPortrait className="about-portrait"
+        {portrait && (
+          <ProfilePortrait variant={portrait} className="about-portrait"
             sizes="(min-width: 48rem) min(24rem, 33vw), min(22rem, 88vw)" />
         )}
       </section>
@@ -35,7 +35,7 @@ export function About() {
           <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
           <p>I also learn by working through different ideas with the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me think about what staff needed to manage the catalog.</p>
           {kalaChemie && (
-            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { editorialPortrait, aboutInk })}>
+            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { portrait, aboutInk })}>
               Read the Kala Chemie case
             </a>
           )}

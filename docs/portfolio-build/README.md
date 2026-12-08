@@ -169,3 +169,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Paper and Ink About comparison](runs/2026-12-09-0000.md)
 
 [Ink About first paint and portable static artwork](runs/2026-12-09-0100.md)
+
+[Editorial and studio portrait comparison on Ink About](runs/2026-12-09-0200.md)

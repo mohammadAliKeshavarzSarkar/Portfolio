@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { About } from './About'
-import { EditorialPortrait } from './EditorialPortrait'
+import { ProfilePortrait, readPortrait } from './ProfilePortrait'
 import { Work } from './Work'
 import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
@@ -23,8 +23,8 @@ const storyJourney = homeJourney === 'story'
 const storyOnly = storyJourney && query.get('story-action') === 'only'
 const staticArrival = query.get('arrival') === 'static'
 const splitIntro = query.get('intro') === 'split'
-const editorialPortrait = query.get('portrait') === 'editorial'
-const homePortrait = splitIntro && editorialPortrait
+const portrait = readPortrait(query.get('portrait'))
+const homePortrait = splitIntro && portrait === 'editorial' ? portrait : undefined
 const aboutInk = query.get('surface') === 'ink'
 
 function Header() {
@@ -70,7 +70,7 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, editorialPortrait: homePortrait } as const
+  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, portrait: homePortrait } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
   const [destination, setDestination] = useState(() => location.hash)
 
@@ -107,7 +107,7 @@ function Home() {
             </div>
           </div>
           {homePortrait && (
-            <EditorialPortrait className="home-portrait"
+            <ProfilePortrait variant={homePortrait} className="home-portrait"
               sizes="(min-width: 62rem) min(26rem, 32vw), (min-width: 43.01rem) 38vw, min(22rem, 88vw)" />
           )}
           <dl className="home-facts">
@@ -194,7 +194,7 @@ function CaseReturn({ id }: { id: string }) {
   }
   if (from === 'about' && id === 'kala-chemie') {
     const options = new URLSearchParams()
-    if (editorialPortrait) options.set('portrait', 'editorial')
+    if (portrait) options.set('portrait', portrait)
     if (aboutInk) options.set('surface', 'ink')
     const treatment = options.size ? `?${options}` : ''
     return <a className="return-link" href={`../about/index.html${treatment}#${projectLinkId(id)}`}>Back to About</a>
