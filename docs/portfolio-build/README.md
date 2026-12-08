@@ -129,3 +129,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Manual story-led Home shortcut and browser checks](runs/2026-12-08-manual-story-shortcut.md)
 
 [Measured comparison of the story-led Home shortcut](runs/2026-12-08-0900.md)
+
+[Story-led Home reader-test protocol](runs/2026-12-08-1000.md)
