@@ -3,7 +3,7 @@ export const projects = [
     id: 'bonyanx',
     name: 'BonyanX',
     role: 'UI/UX design and front-end development',
-    summary: 'Designed and developed a technology company website that balances its brand identity with clear service information, usability, and SEO.',
+    summary: 'I worked on the design and front end of the BonyanX website to help visitors understand the company and its services.',
     caseUrl: 'case/index.html',
   },
   {
@@ -17,49 +17,49 @@ export const projects = [
     },
     name: 'Bonyan Poushesh Caspian',
     role: 'Web design and development',
-    summary: 'Worked with the client’s team on a large product catalog and its administration panel. The site used Next.js and Django and was deployed on cPanel.',
+    summary: 'I worked with the client’s team on a large product catalog and explored how they could manage it through an administration panel.',
   },
   {
     id: 'kala-chemie',
     caseUrl: 'work/kala-chemie.html',
     story: {
-      title: 'Extend a site I did not build',
-      problem: 'I needed to add a product catalog to an existing codebase without disrupting its structure.',
-      contribution: 'I reviewed the inherited code, traced how its parts fit together, and built the catalog page using the existing project structure.',
-      lesson: 'It was my first time extending another developer’s codebase. Reading the system before changing it became an approach I wanted to take further.',
+      title: 'Find where a new catalog fits in an existing site',
+      problem: 'Kala Chemie needed a product catalog page. Another developer had already built the site, so my brief was to add the page within the existing codebase.',
+      contribution: 'I read through the code and traced how the existing parts worked together. That helped me work out where the catalog page belonged. I then built the page within that structure.',
+      lesson: 'This was my first time extending another developer’s codebase. I enjoyed working out how the site was organized, and it made me want to learn more about how software systems fit together.',
     },
     name: 'Bonyan Kala Chemie',
     role: 'Product catalog development',
     date: 'December 2025',
-    summary: 'Traced how an existing codebase fit together and added a product catalog page that followed its established structure.',
+    summary: 'I traced how another developer’s code fit together before adding a catalog page within the existing structure.',
   },
   {
     id: 'ghahveh-khavarmiane',
     caseUrl: 'work/ghahveh-khavarmiane.html',
     story: {
-      title: 'Build a corporate site in one day',
-      problem: 'A coffee-cup manufacturer needed a simple corporate website, with one day to design and build it.',
-      contribution: 'I prioritized the essential information and pages, used vanilla web technologies, and added subtle linear motion to support the presentation.',
-      lesson: 'The deadline made scope the most important design decision. A small site gave the client space to communicate what mattered.',
+      title: 'What I prioritized in a one-day website build',
+      problem: 'I had one day to design and build a corporate website for a coffee-cup manufacturer. The brief called for a simple site that presented the company clearly.',
+      contribution: 'I focused on the essential information and pages first. I built the site with plain HTML, CSS, and JavaScript, kept the layout simple, and used subtle linear motion to support the presentation.',
+      lesson: 'The deadline made me decide what visitors needed to learn about the company first. That gave me a way to judge how much design and motion the brief called for.',
     },
     name: 'Bonyan Ghahveh Khavarmiane',
     role: 'Web design and development',
     date: 'October 2025',
-    summary: 'Designed and built a corporate website for a coffee-cup manufacturer in one day, using vanilla web technologies and subtle motion.',
+    summary: 'I chose which pages and information to prioritize while designing and building a coffee-cup manufacturer’s website in one day.',
   },
   {
     id: 'toolgostar',
     caseUrl: 'work/toolgostar.html',
     story: {
-      title: 'Design for a formal corporate brief',
-      problem: 'My first professional web project called for a formal, text-focused corporate website.',
-      contribution: 'I adapted the interface to the content, built the site, and gained practical experience with cPanel, hosting support tickets, and technical follow-up.',
-      lesson: 'The project helped me understand how web design continues into hosting, troubleshooting, and working with technical support.',
+      title: 'A text-focused website, from design to hosting support',
+      problem: 'ToolGostar was my first professional web project. The brief called for a formal corporate website with a focus on written information, so I adapted my visual approach to suit the content.',
+      contribution: 'I designed and built the site. I also worked with cPanel, filed tickets with hosting support, and followed up on technical issues.',
+      lesson: 'I learned how much communication goes into getting a website online. Filing a ticket was one step. Following up with support was part of the work, too.',
     },
     name: 'ToolGostar',
     role: 'Web design and development',
     date: 'August–October 2025',
-    summary: 'Built a formal, text-focused corporate website and gained hands-on experience with cPanel, hosting support, and issue follow-up.',
+    summary: 'I adapted my design to a formal, text-focused brief, built the site, and worked with hosting support to follow up on technical issues.',
   },
 ]
 
@@ -70,10 +70,10 @@ export function projectLinkId(id: string) {
 
 export function projectHref(
   project: typeof projects[number],
-  source: 'home' | 'reveal' | 'work',
+  source: 'home' | 'reveal' | 'work' | 'about' | 'case',
   options: { abilityLabels?: boolean; journey?: 'story' | 'collaboration'; reflectionEntry?: boolean } = {},
 ) {
-  const prefix = source === 'work' ? '../' : './'
+  const prefix = source === 'home' || source === 'reveal' ? './' : '../'
   const params = new URLSearchParams()
   if (source !== 'home') params.set('from', source)
   if (options.abilityLabels) params.set('labels', 'abilities')

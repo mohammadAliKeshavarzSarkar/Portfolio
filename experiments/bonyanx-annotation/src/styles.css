@@ -76,7 +76,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .annotation small { color: #d3cfc6; }
 .case-intro { padding-bottom: 3rem; }
 .lede { margin-top: 1.5rem; }
-.return-link { margin-bottom: 3rem; }
+.case-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 4vw, 3rem);
+  padding-bottom: 3rem;
+}
 #work, #services-detail, #home-story { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {

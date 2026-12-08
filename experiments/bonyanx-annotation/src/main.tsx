@@ -31,7 +31,7 @@ function Header() {
           <img src={logo} width="45" height="29" alt="" />
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href={isHome ? '#work' : `${homeUrl}#work`}>Featured project</a>
+          <a href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
           <a href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
           <a href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
           <a href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
@@ -76,9 +76,9 @@ function Home() {
             <a className="action" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
           </div>
           <dl className="home-facts">
-            <div><dt>Current work</dt><dd>UI/UX and front-end development at BonyanX</dd></div>
-            <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran · Soft Computing and AI</dd></div>
-            <div><dt>Exploring</dt><dd>Systems analysis, solution architecture, and applied AI</dd></div>
+            <div><dt>Current work</dt><dd>I design and build websites at BonyanX.</dd></div>
+            <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran Branch, with a focus on Soft Computing and AI.</dd></div>
+            <div><dt>Exploring</dt><dd>Working in an existing codebase got me interested in how systems fit together. I’m exploring systems analysis, solution architecture, and applied AI.</dd></div>
           </dl>
         </div>
       </section>
@@ -152,6 +152,12 @@ function Home() {
 
 function CaseReturn({ id }: { id: string }) {
   const from = query.get('from')
+  if (from === 'case') {
+    return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
+  }
+  if (from === 'about' && id === 'kala-chemie') {
+    return <a className="return-link" href={`../about/index.html#${projectLinkId(id)}`}>Back to About</a>
+  }
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const params = new URLSearchParams()
   if (from === 'reveal') params.set('annotation', 'reveal')
@@ -164,6 +170,20 @@ function CaseReturn({ id }: { id: string }) {
   return <a className="return-link" href={`${destination}${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
 }
 
+function CaseNavigation({ id }: { id: string }) {
+  const index = projects.findIndex(project => project.id === id)
+  const next = projects[index + 1]
+
+  return (
+    <nav className="case-navigation" aria-label="Case navigation">
+      <CaseReturn id={id} />
+      {next && (
+        <a className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
+      )}
+    </nav>
+  )
+}
+
 function CaseStudy() {
   const showRoleAtServices = query.get('role') !== 'opening'
 
@@ -173,8 +193,8 @@ function CaseStudy() {
         <p className="label">UI/UX design &amp; front-end development</p>
         <h1 id="case-title">BonyanX<span className="dot">.</span></h1>
         <p className="lede">
-          I worked on the website’s UI/UX and front end. One goal was to express the
-          character of a technology company while making its work easy to explain.
+          BonyanX needed a site that felt like a technology company and made its services
+          easy to understand. I worked on the website’s UI/UX and front end.
         </p>
       </section>
       <section className="project" aria-labelledby="services-detail">
@@ -183,16 +203,16 @@ function CaseStudy() {
           {showRoleAtServices && (
             <p id="services-role"><strong>My role:</strong> UI/UX design and front-end development for the BonyanX website.</p>
           )}
-          <p>The public services entry gives AI a concrete use by pairing the offering with an example a team can recognize.</p>
+          <p>In BonyanX’s public services section, the AI offering is paired with a task a team can recognize, such as automating repetitive work.</p>
           <a className="action" href={servicesUrl}>View the public services entry</a>
         </div>
         <ServicesDetail />
       </section>
       <section className="home-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <p>I worked across page structure, visual design, user experience, content, and SEO. The challenge was to keep the technology brand’s character while making the information easier for visitors to find and understand.</p>
+        <p>I worked on how the pages were organized, how they looked, and how visitors moved through them. My work also included content and SEO. The website had to help people find and understand the services while still feeling like BonyanX.</p>
       </section>
-      <CaseReturn id="bonyanx" />
+      <CaseNavigation id="bonyanx" />
     </main>
   )
 }
@@ -217,7 +237,7 @@ function ProjectStory() {
       <section className="home-section" aria-labelledby="project-lesson">
         <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>
       </section>
-      <CaseReturn id={project.id} />
+      <CaseNavigation id={project.id} />
     </main>
   )
 }
@@ -226,7 +246,7 @@ function App() {
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
-    if (isCase || isAbout || isProject) {
+    if (isCase || isProject || (isAbout && location.hash === '#contact')) {
       const targetId = isCase ? 'services-detail' : isAbout ? 'contact' : 'project-story'
       if (location.hash === `#${targetId}`) {
         const heading = document.getElementById(targetId)
