@@ -152,6 +152,9 @@ function Home() {
 
 function CaseReturn({ id }: { id: string }) {
   const from = query.get('from')
+  if (from === 'case') {
+    return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
+  }
   if (from === 'about' && id === 'kala-chemie') {
     return <a className="return-link" href={`../about/index.html#${projectLinkId(id)}`}>Back to About</a>
   }
@@ -165,6 +168,20 @@ function CaseReturn({ id }: { id: string }) {
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
 
   return <a className="return-link" href={`${destination}${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
+}
+
+function CaseNavigation({ id }: { id: string }) {
+  const index = projects.findIndex(project => project.id === id)
+  const next = projects[index + 1]
+
+  return (
+    <nav className="case-navigation" aria-label="Case navigation">
+      <CaseReturn id={id} />
+      {next && (
+        <a className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
+      )}
+    </nav>
+  )
 }
 
 function CaseStudy() {
@@ -195,7 +212,7 @@ function CaseStudy() {
         <h2 id="contribution">My contribution</h2>
         <p>I worked on how the pages were organized, how they looked, and how visitors moved through them. My work also included content and SEO. The website had to help people find and understand the services while still feeling like BonyanX.</p>
       </section>
-      <CaseReturn id="bonyanx" />
+      <CaseNavigation id="bonyanx" />
     </main>
   )
 }
@@ -220,7 +237,7 @@ function ProjectStory() {
       <section className="home-section" aria-labelledby="project-lesson">
         <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>
       </section>
-      <CaseReturn id={project.id} />
+      <CaseNavigation id={project.id} />
     </main>
   )
 }
