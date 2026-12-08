@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
 import { About } from './About'
+import { EditorialPortrait } from './EditorialPortrait'
 import { Work } from './Work'
 import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
@@ -21,6 +22,8 @@ const storyJourney = homeJourney === 'story'
 const storyOnly = storyJourney && query.get('story-action') === 'only'
 const staticArrival = query.get('arrival') === 'static'
 const splitIntro = query.get('intro') === 'split'
+const editorialPortrait = query.get('portrait') === 'editorial'
+const homePortrait = splitIntro && editorialPortrait
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
@@ -65,7 +68,7 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 function Home() {
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
-  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro } as const
+  const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, editorialPortrait: homePortrait } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
   const [destination, setDestination] = useState(() => location.hash)
 
@@ -89,7 +92,8 @@ function Home() {
 
   return (
     <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
-      <section className={splitIntro ? 'intro home-intro home-intro--split' : 'intro home-intro'} aria-labelledby="name">
+      <section className={splitIntro ? 'intro home-intro home-intro--split' : 'intro home-intro'}
+        data-portrait={homePortrait ? 'editorial' : undefined} aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
         <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
         <div className="home-intro-detail">
@@ -100,6 +104,10 @@ function Home() {
               {storyJourney && !storyOnly && <a className="action" href="#work">Browse projects</a>}
             </div>
           </div>
+          {homePortrait && (
+            <EditorialPortrait className="home-portrait"
+              sizes="(min-width: 62rem) min(26rem, 32vw), (min-width: 43.01rem) 38vw, min(22rem, 88vw)" />
+          )}
           <dl className="home-facts">
             <div><dt>Current work</dt><dd>I design and build websites at BonyanX.</dd></div>
             <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran Branch, with a focus on Soft Computing and AI.</dd></div>
@@ -183,7 +191,8 @@ function CaseReturn({ id }: { id: string }) {
     return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
-    return <a className="return-link" href={`../about/index.html#${projectLinkId(id)}`}>Back to About</a>
+    const treatment = editorialPortrait ? '?portrait=editorial' : ''
+    return <a className="return-link" href={`../about/index.html${treatment}#${projectLinkId(id)}`}>Back to About</a>
   }
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const params = new URLSearchParams()
@@ -193,6 +202,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && storyOnly) params.set('story-action', 'only')
   if (from !== 'work' && staticArrival) params.set('arrival', 'static')
   if (from !== 'work' && splitIntro) params.set('intro', 'split')
+  if (from !== 'work' && homePortrait) params.set('portrait', 'editorial')
   if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''

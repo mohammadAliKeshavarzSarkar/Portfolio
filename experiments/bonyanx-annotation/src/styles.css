@@ -233,6 +233,23 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   letter-spacing: -.035em;
 }
 .about-summary { max-width: 56ch; margin-top: 1rem; color: var(--muted); }
+.about-intro--portrait {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+.about-portrait {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+}
+@media (min-width: 48rem) {
+  .about-intro--portrait { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  .about-portrait {
+    justify-self: end;
+    width: min(100%, 24rem);
+  }
+}
 .about-education {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -311,6 +328,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-facts > div { border-top: 1px solid var(--line); padding-top: .75rem; }
 .home-facts dt { font-weight: 650; }
 .home-facts dd { margin: .25rem 0 0; color: var(--muted); }
+.home-portrait {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+}
+[data-portrait='editorial'] .home-facts { grid-column: 1 / -1; }
 
 @media (min-width: 62rem) {
   .home-intro--split {
@@ -330,6 +353,19 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1.25rem, 3vw, 3rem);
     margin-top: 1.5rem;
+  }
+  .home-intro--split[data-portrait='editorial'] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+  [data-portrait='editorial'] > .label,
+  [data-portrait='editorial'] > h1,
+  [data-portrait='editorial'] .home-intro-copy { grid-column: 1; }
+  .home-portrait {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 26rem);
   }
 }
 
