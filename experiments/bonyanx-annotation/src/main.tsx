@@ -75,7 +75,7 @@ function Home() {
           <div>
             <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
             <div className="home-intro-actions">
-              <a className="action" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
+              <a className="action home-intro-primary" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
               {storyJourney && !storyOnly && <a className="action" href="#work">Browse projects</a>}
             </div>
           </div>
