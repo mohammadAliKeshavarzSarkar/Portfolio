@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:static": "npm run build && node tools/prerender.mjs",
     "preview": "vite preview",
     "measure:annotation": "node tools/measure-annotation.mjs",
     "test:case-return": "node tools/check-case-return.mjs",

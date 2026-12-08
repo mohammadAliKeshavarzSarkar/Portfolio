@@ -159,3 +159,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Desktop project directory layout comparison](runs/2026-12-08-2100.md)
 
 [Desktop Home introduction composition comparison](runs/2026-12-08-2200.md)
+
+[Manual portfolio audit and reproducible Wasmer release](runs/2026-12-08-manual-release-review.md)
