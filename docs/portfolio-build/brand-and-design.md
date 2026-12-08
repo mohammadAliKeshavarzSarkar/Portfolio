@@ -16,3 +16,5 @@ Use a responsive grid, repeatable spacing, and a clear focal point for each pass
 Apply the [MAK design-learning workflow](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-learning/SKILL.md) and [motion guidance](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-motion/SKILL.md) through small comparisons. Define what the visitor should notice, change one variable where practical, and compare the ordinary and reduced-motion states. Keep content readable, landmarks stable, and the same actions available to touch and keyboard users. Document sources, the decision, and what was observed in the target browser.
 
 For any requested presentation or PDF, use the relevant FRAME production workflow and inspect the actual exported file. Use the portfolio’s corrected professional records for personal facts and the MAK source-integrity guidance for citations and attribution.
+
+[Portrait and logo placement plan, browser samples, and implementation order](portrait-and-logo-plan.md)
