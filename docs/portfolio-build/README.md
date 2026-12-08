@@ -125,3 +125,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Selected work navigation label and route checks](runs/2026-12-08-0700.md)
 
 [Case-to-case navigation and focus checks](runs/2026-12-08-0800.md)
+
+[Manual story-led Home shortcut and browser checks](runs/2026-12-08-manual-story-shortcut.md)

@@ -251,7 +251,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   font-weight: 600;
   letter-spacing: -.035em;
 }
-.home-intro-detail .action { margin-top: 1rem; }
+.home-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.home-intro-actions .action { margin-top: 1rem; }
 .home-facts { display: grid; gap: .9rem; align-content: start; margin: 0; }
 .home-facts > div { border-top: 1px solid var(--line); padding-top: .75rem; }
 .home-facts dt { font-weight: 650; }
