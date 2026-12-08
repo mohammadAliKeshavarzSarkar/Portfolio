@@ -135,3 +135,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Manual site-wide content and tone review](runs/2026-12-08-manual-content-review.md)
 
 [Same-build reader-test routes after the copy review](runs/2026-12-08-1100.md)
+
+[Enlarged-text checks for the two reader-test routes](runs/2026-12-08-1200.md)
