@@ -179,3 +179,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [About and Contact browser history](runs/2026-12-09-0500.md)
 
 [Case title scale and brief placement comparison](runs/2026-12-09-0600.md)
+
+[Compact case titles on first paint](runs/2026-12-09-0700.md)

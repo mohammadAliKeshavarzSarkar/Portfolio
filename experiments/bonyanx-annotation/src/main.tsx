@@ -271,11 +271,10 @@ function CaseStudy() {
 function ProjectStory() {
   const project = projects.find(item => item.id === document.body.dataset.project)
   if (!project?.story) return <Work />
-  const compactTitle = query.get('case-type') === 'compact'
 
   return (
     <main id="main" className="frame" tabIndex={-1}>
-      <section className="intro case-intro" data-case-type={compactTitle ? 'compact' : undefined} aria-labelledby="project-story">
+      <section className="intro case-intro" aria-labelledby="project-story">
         <p className="label">{project.role}{project.date && ` · ${project.date}`}</p>
         <h1 id="project-story" tabIndex={-1}>{project.name}<span className="dot">.</span></h1>
         <p className="home-lead">{project.story.title}</p>

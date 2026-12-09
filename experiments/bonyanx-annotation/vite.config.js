@@ -5,6 +5,20 @@ const local = (path) => fileURLToPath(new URL(path, import.meta.url))
 
 export default defineConfig({
   base: './',
+  plugins: [{
+    name: 'project-title-first-paint',
+    transformIndexHtml(html) {
+      if (!html.includes('<body data-page="project"')) return
+
+      return [{
+        tag: 'script',
+        children: `if (new URLSearchParams(location.search).get('case-type') === 'compact') {
+          document.documentElement.dataset.caseType = 'compact';
+        }`,
+        injectTo: 'head-prepend',
+      }]
+    },
+  }],
   server: { fs: { allow: [local('../..')] } },
   build: {
     rollupOptions: {

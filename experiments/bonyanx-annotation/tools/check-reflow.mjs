@@ -9,6 +9,20 @@ try {
   assert(address && typeof address !== 'string')
   const base = `http://127.0.0.1:${address.port}`
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN })
+
+  const beforeApp = await browser.newPage()
+  try {
+    await beforeApp.route('**/assets/main-*.js', route => route.abort())
+    const caseUrl = `${base}/work/ghahveh-khavarmiane.html`
+    await beforeApp.goto(caseUrl)
+    assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), null)
+    await beforeApp.goto(`${caseUrl}?case-type=compact`)
+    assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), 'compact')
+    console.log('The case selects the compact title before the application bundle runs.')
+  } finally {
+    await beforeApp.close()
+  }
+
   const routes = [
     '/', '/?annotation=reveal',
     '/?labels=abilities&journey=story', '/?labels=abilities&journey=story&story-action=only',
