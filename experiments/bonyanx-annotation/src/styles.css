@@ -263,9 +263,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   }
 }
 .about-education {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(1rem, 5vw, 5rem);
   padding-block: clamp(2rem, 5vw, 4rem);
   border-top: 1px solid var(--line);
 }
@@ -308,7 +305,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 #contact { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
-  .about-education { grid-template-columns: minmax(0, 1fr); }
   .site-nav { padding-block: .25rem; }
 }
 
@@ -322,12 +318,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   }
 }
 
-.home-intro-detail, .home-section {
+.home-intro-detail {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
   gap: clamp(1.5rem, 6vw, 7rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
 }
-.home-intro-detail { margin-top: clamp(2rem, 5vw, 4rem); }
 .home-lead {
   max-width: 32ch;
   font-size: clamp(1.25rem, 3vw, 2.5rem);
@@ -400,6 +396,11 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   }
 }
 
+.home-section, .about-education {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(.875rem, 3vw, 1.25rem);
+}
 .home-section {
   border-top: 1px solid var(--line);
   padding-block: clamp(2.25rem, 7vw, 5rem);
@@ -448,6 +449,5 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 
 @media (max-width: 43rem) {
   .home-intro { padding-block-start: clamp(1.5rem, 6vw, 2.5rem); }
-  .home-intro-detail, .home-section, .home-projects li { grid-template-columns: minmax(0, 1fr); }
-  .home-section, .about-education { row-gap: clamp(.875rem, 3vw, 1.25rem); }
+  .home-intro-detail, .home-projects li { grid-template-columns: minmax(0, 1fr); }
 }
