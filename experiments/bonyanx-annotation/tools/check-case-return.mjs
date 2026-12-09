@@ -45,6 +45,25 @@ try {
     try {
       const pageErrors = []
       page.on('pageerror', error => pageErrors.push(error.message))
+      const workEntry = `${base}/work/index.html`
+      await page.goto(workEntry)
+      await page.evaluate(() => document.fonts.ready)
+      await page.keyboard.press('Tab')
+      await focused(page, 'skip-link')
+      await page.keyboard.press('Enter')
+      await focused(page, 'main')
+      await page.keyboard.press('Tab')
+      assert(await page.evaluate(() => Boolean(document.activeElement.closest('main'))))
+      await page.goBack()
+      await focused(page, 'skip-link')
+      await page.goForward()
+      await focused(page, 'main')
+      await page.goto(`${base}/index.html`)
+      await page.goto(`${workEntry}#main`)
+      await focused(page, 'main')
+      await page.keyboard.press('Tab')
+      assert(await page.evaluate(() => Boolean(document.activeElement.closest('main'))))
+
       for (const { url, from, returnPath, returnQuery, returnLabel } of entries) {
         await page.goto(base + url)
         const link = page.locator('#case-link')

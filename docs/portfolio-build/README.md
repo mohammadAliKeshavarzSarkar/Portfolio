@@ -213,3 +213,7 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [BonyanX services example link and history comparison](runs/2026-12-09-1800.md)
 
 [Restore the marker on shared contribution links](runs/2026-12-09-1900.md)
+
+[20:00 sprint fetch and handoff](runs/2026-12-09-2000.md)
+
+[Main-content focus on shared links and browser history](runs/2026-12-09-2100.md)
