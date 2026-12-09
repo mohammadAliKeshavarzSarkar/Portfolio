@@ -219,3 +219,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Main-content focus on shared links and browser history](runs/2026-12-09-2100.md)
 
 [Focus restoration through the shared case and Contact journey](runs/2026-12-09-2200.md)
+
+[Preserve the shared case history entry in WebKit](runs/2026-12-09-2300.md)

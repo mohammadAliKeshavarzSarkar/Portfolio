@@ -406,9 +406,16 @@ function App() {
       const activeLink = document.activeElement?.matches(historyLink) ? document.activeElement.id : null
       history.replaceState({
         ...history.state,
+        portfolioLocation: location.href,
         portfolioScroll: scrollY,
         portfolioProjectLink: contactDeparture ?? activeLink,
       }, '')
+    }
+    const rememberPageExit = () => {
+      // WebKit can expose the incoming entry's state during the old page's pagehide.
+      const savedLocation = history.state?.portfolioLocation
+      if (savedLocation && savedLocation !== location.href) return
+      rememberScroll()
     }
     const rememberContactDeparture = (event: globalThis.MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -433,7 +440,7 @@ function App() {
     }
 
     document.addEventListener('click', rememberContactDeparture)
-    addEventListener('pagehide', rememberScroll)
+    addEventListener('pagehide', rememberPageExit)
     addEventListener('pageshow', restoreCachedPage)
 
     if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
@@ -448,7 +455,7 @@ function App() {
 
     return () => {
       document.removeEventListener('click', rememberContactDeparture)
-      removeEventListener('pagehide', rememberScroll)
+      removeEventListener('pagehide', rememberPageExit)
       removeEventListener('pageshow', restoreCachedPage)
     }
   }, [])
