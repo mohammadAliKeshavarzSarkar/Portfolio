@@ -177,3 +177,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Contact continuity from the About case](runs/2026-12-09-0400.md)
 
 [About and Contact browser history](runs/2026-12-09-0500.md)
+
+[Case title scale and brief placement comparison](runs/2026-12-09-0600.md)

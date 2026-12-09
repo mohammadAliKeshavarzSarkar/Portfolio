@@ -85,6 +85,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .annotation p { margin: .35rem 0; font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 550; }
 .annotation small { color: #d3cfc6; }
 .case-intro { padding-bottom: 3rem; }
+.case-intro[data-case-type='compact'] h1 { font-size: clamp(1.85rem, 6.4vw, 5.5rem); }
 .lede { margin-top: 1.5rem; }
 .case-navigation {
   display: flex;

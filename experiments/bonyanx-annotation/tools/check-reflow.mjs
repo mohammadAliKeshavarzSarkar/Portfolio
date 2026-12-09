@@ -23,6 +23,7 @@ try {
     '/work/index.html?layout=grid',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
+    '/work/ghahveh-khavarmiane.html?case-type=compact#project-story',
   ]
 
   for (const width of [320, 390, 480, 768, 1440]) {
