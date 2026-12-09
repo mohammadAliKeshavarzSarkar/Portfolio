@@ -225,3 +225,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Restore focus to Contact me on Home](runs/2026-12-10-0000.md)
 
 [Return from the public BonyanX example](runs/2026-12-10-0100.md)
+
+[Show the Selected work cue before React loads](runs/2026-12-10-0200.md)

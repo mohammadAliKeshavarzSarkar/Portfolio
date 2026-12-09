@@ -95,9 +95,9 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   padding-bottom: 3rem;
 }
 #work, #services-detail, #home-story { scroll-margin-block-start: 1.25rem; }
-.home-section > [data-arrival-target],
+.home-section > :is([data-arrival-target], #work:target),
 :root[data-case-arrival] .contribution-heading:is(:target, [data-case-arrived]) { position: relative; }
-.home-section > [data-arrival-target]::before,
+.home-section > :is([data-arrival-target], #work:target)::before,
 :root[data-case-arrival] .contribution-heading:is(:target, [data-case-arrived])::before {
   content: '';
   position: absolute;
@@ -109,6 +109,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the native Home target static until the app marks the arrival. */
   main:not([data-arrival='static']) .home-section > [data-arrival-target]::before,
   :root[data-case-arrival='settle'] .contribution-heading:is(:target, [data-case-arrived])::before {
     transform-origin: top;

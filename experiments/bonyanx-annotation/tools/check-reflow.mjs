@@ -13,6 +13,12 @@ try {
   const beforeApp = await browser.newPage()
   try {
     await beforeApp.route('**/assets/main-*.js', route => route.abort())
+    await beforeApp.goto(`${base}/index.html#work`)
+    const marker = await beforeApp.locator('#work').evaluate(heading => {
+      const cue = getComputedStyle(heading, '::before')
+      return [cue.content, cue.animationName]
+    })
+    assert.deepEqual(marker, ['""', 'none'])
     const caseUrl = `${base}/work/ghahveh-khavarmiane.html`
     await beforeApp.goto(caseUrl)
     assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), null)
