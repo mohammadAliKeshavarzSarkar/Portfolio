@@ -405,6 +405,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-section p { max-width: 58ch; color: var(--muted); }
 .home-section p + p { margin-top: .85rem; }
 .home-section .action { margin-top: .8rem; }
+
+@media (min-width: 56rem) {
+  :root[data-case-layout='reading'] .home-section {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  }
+}
 .home-work-title { padding-bottom: clamp(1.25rem, 4vw, 3rem); }
 .project--featured h3 {
   margin: 0;

@@ -181,3 +181,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Case title scale and brief placement comparison](runs/2026-12-09-0600.md)
 
 [Compact case titles on first paint](runs/2026-12-09-0700.md)
+
+[Heading and paragraph alignment on desktop cases](runs/2026-12-09-0800.md)

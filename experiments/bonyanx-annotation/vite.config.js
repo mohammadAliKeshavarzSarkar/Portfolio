@@ -6,14 +6,17 @@ const local = (path) => fileURLToPath(new URL(path, import.meta.url))
 export default defineConfig({
   base: './',
   plugins: [{
-    name: 'project-title-first-paint',
+    name: 'project-layout-first-paint',
     transformIndexHtml(html) {
       if (!html.includes('<body data-page="project"')) return
 
       return [{
         tag: 'script',
-        children: `if (new URLSearchParams(location.search).get('case-type') === 'compact') {
-          document.documentElement.dataset.caseType = 'compact';
+        children: `{
+          const options = new URLSearchParams(location.search);
+          const root = document.documentElement;
+          if (options.get('case-type') === 'compact') root.dataset.caseType = 'compact';
+          if (options.get('case-layout') === 'reading') root.dataset.caseLayout = 'reading';
         }`,
         injectTo: 'head-prepend',
       }]
