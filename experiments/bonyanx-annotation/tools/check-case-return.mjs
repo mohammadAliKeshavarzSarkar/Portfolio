@@ -45,6 +45,25 @@ try {
     try {
       const pageErrors = []
       page.on('pageerror', error => pageErrors.push(error.message))
+      const workEntry = `${base}/work/index.html`
+      await page.goto(workEntry)
+      await page.evaluate(() => document.fonts.ready)
+      await page.keyboard.press('Tab')
+      await focused(page, 'skip-link')
+      await page.keyboard.press('Enter')
+      await focused(page, 'main')
+      await page.keyboard.press('Tab')
+      assert(await page.evaluate(() => Boolean(document.activeElement.closest('main'))))
+      await page.goBack()
+      await focused(page, 'skip-link')
+      await page.goForward()
+      await focused(page, 'main')
+      await page.goto(`${base}/index.html`)
+      await page.goto(`${workEntry}#main`)
+      await focused(page, 'main')
+      await page.keyboard.press('Tab')
+      assert(await page.evaluate(() => Boolean(document.activeElement.closest('main'))))
+
       for (const { url, from, returnPath, returnQuery, returnLabel } of entries) {
         await page.goto(base + url)
         const link = page.locator('#case-link')
@@ -117,6 +136,7 @@ try {
       for (const [path, linkId, nextFocus] of [
         ['/case/index.html?from=work#services-detail', 'case-next', 'project-story'],
         ['/work/kala-chemie.html?from=case#project-story', 'case-contact', 'contact'],
+        ['/case/index.html#contribution', 'contact-nav', 'contact'],
       ]) {
         await page.goto(base + path)
         const link = page.locator(`#${linkId}`)
@@ -130,7 +150,7 @@ try {
         await focused(page, linkId)
         await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, initialY)
       }
-      console.log(`${width}px: Back restores the case footer link and scroll after Next project and Contact`)
+      console.log(`${width}px: Back restores the case link and scroll after Next project or either Contact link`)
 
       const directoryVariant = `${base}/work/index.html?layout=grid&link=title`
       await page.goto(directoryVariant)
@@ -300,6 +320,16 @@ try {
       console.log(`${width}px: About Contact Back restores the header; Forward restores the heading and LinkedIn tab order`)
 
       await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
+      const linkedIn = page.locator('#contact-link')
+      const linkedInUrl = 'https://www.linkedin.com/in/mohammad-ali-keshavarz-202996449/'
+      assert.equal(await linkedIn.getAttribute('href'), linkedInUrl)
+      await page.route(linkedInUrl, route => route.fulfill({ body: '<h1>External destination fixture</h1>', contentType: 'text/html' }))
+      if (touch) await linkedIn.tap()
+      else await linkedIn.press('Enter')
+      await page.waitForURL(linkedInUrl)
+      await page.goBack()
+      await focused(page, 'contact-link')
+
       const aboutCase = page.getByRole('link', { name: 'Read the Kala Chemie case', exact: true })
       await aboutCase.focus()
       const caseEntryScroll = await page.evaluate(() => scrollY)

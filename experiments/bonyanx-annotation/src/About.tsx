@@ -60,7 +60,7 @@ export function About() {
         <div className="contact-copy">
           <h2 id="contact" tabIndex={-1}>Contact</h2>
           <p>Reach me on LinkedIn to discuss a web project, a collaboration, or any of the work shown here.</p>
-          <a className="action" href={linkedIn}>Connect on LinkedIn</a>
+          <a id="contact-link" className="action" href={linkedIn}>Connect on LinkedIn</a>
         </div>
         {contactSignature ? (
           <div className="contact-signature">
