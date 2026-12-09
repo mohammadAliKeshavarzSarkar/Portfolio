@@ -27,11 +27,15 @@ const portrait = readPortrait(query.get('portrait'))
 const homePortrait = splitIntro && portrait === 'editorial' ? portrait : undefined
 const aboutInk = query.get('surface') === 'ink'
 const caseSource = query.get('from')
-const hasWorkContext = caseSource === 'work' || caseSource === 'case'
-const workCaseOptions = {
-  workGrid: hasWorkContext && query.get('layout') === 'grid',
-  workTitleLink: hasWorkContext && query.get('link') === 'title',
+const hasWorkContext = (isCase || isProject) && (caseSource === 'work' || caseSource === 'case')
+const workViewOptions = {
+  workGrid: (isWork || hasWorkContext) && query.get('layout') === 'grid',
+  workTitleLink: (isWork || hasWorkContext) && query.get('link') === 'title',
 }
+const workParams = new URLSearchParams()
+if (workViewOptions.workGrid) workParams.set('layout', 'grid')
+if (workViewOptions.workTitleLink) workParams.set('link', 'title')
+const workUrl = `${isHome ? './' : '../'}work/index.html${workParams.size ? `?${workParams}` : ''}`
 
 const aboutCase = isProject && document.body.dataset.project === 'kala-chemie' && query.get('from') === 'about'
 const aboutOptions = new URLSearchParams()
@@ -44,7 +48,6 @@ const aboutUrl = `${isHome ? './' : '../'}about/index.html${aboutOptions.size ? 
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
-  const workUrl = isHome ? './work/index.html' : '../work/index.html'
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -54,7 +57,7 @@ function Header() {
         </a>
         <nav className="site-nav" aria-label="Main navigation">
           <a href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
-          <a href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
+          <a id="projects-nav" href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
           <a href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
           <a href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
         </nav>
@@ -204,12 +207,8 @@ function CaseReturn({ id }: { id: string }) {
   // Older Home comparisons carried their treatment in the URL without a source.
   const directEntry = !from && !abilityLabels && !homeJourney
   if (hasWorkContext || directEntry) {
-    const options = new URLSearchParams()
-    if (workCaseOptions.workGrid) options.set('layout', 'grid')
-    if (workCaseOptions.workTitleLink) options.set('link', 'title')
-    const treatment = options.size ? `?${options}` : ''
     const label = from === 'work' ? 'Back to all projects' : 'View all projects'
-    return <a id="case-return" className="return-link" href={`../work/index.html${treatment}#${projectLinkId(id)}`}>{label}</a>
+    return <a id="case-return" className="return-link" href={`${workUrl}#${projectLinkId(id)}`}>{label}</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
     return <a id="case-return" className="return-link" href={`${aboutUrl}#${projectLinkId(id)}`}>Back to About</a>
@@ -237,7 +236,7 @@ function CaseNavigation({ id }: { id: string }) {
     <nav className="case-navigation" aria-label="Case navigation">
       <CaseReturn id={id} />
       {next && (
-        <a id="case-next" className="action" href={projectHref(next, 'case', workCaseOptions)}>Next project · {next.name}</a>
+        <a id="case-next" className="action" href={projectHref(next, 'case', workViewOptions)}>Next project · {next.name}</a>
       )}
       <a id="case-contact" className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
     </nav>
@@ -332,7 +331,7 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     // About also uses native restoration for its same-document Contact link.
     if (!isAbout) history.scrollRestoration = 'manual'
-    const historyLink = '[data-project-link], .case-navigation a[id], #case-source'
+    const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav'
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTarget = isCase ? 'services-detail' : isProject ? 'project-story' : isAbout ? 'contact' : null
     const rememberScroll = () => {

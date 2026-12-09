@@ -145,6 +145,14 @@ try {
         await page.waitForURL(`${base}${path}?from=case&layout=grid&link=title#project-story`)
         await focused(page, 'project-story')
       }
+      const headerProjects = page.locator('#projects-nav[href*="layout=grid&link=title"]')
+      if (touch) await headerProjects.tap()
+      else await headerProjects.press('Enter')
+      await page.waitForURL(directoryVariant)
+      await featuredTitle.waitFor()
+      assert.equal(await page.locator('#projects-nav').getAttribute('href'), '../work/index.html?layout=grid&link=title')
+      await page.goBack()
+      await focused(page, 'projects-nav')
       const viewProjects = page.locator('#case-return[href*="layout=grid&link=title"]')
       if (touch) await viewProjects.tap()
       else await viewProjects.press('Enter')
@@ -152,7 +160,7 @@ try {
       await featuredTitle.waitFor()
       await focused(page, 'project-link-toolgostar')
       assert.equal(await page.locator('#project-link-toolgostar').innerText(), 'ToolGostar')
-      console.log(`${width}px: Next project preserves the grid and title links through all five cases and back to the directory`)
+      console.log(`${width}px: Next project and both directory links preserve the grid and title links through all five cases`)
 
       const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
       const treatedAbout = `${base}/about/index.html${aboutTreatment}`
