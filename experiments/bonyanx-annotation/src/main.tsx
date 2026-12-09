@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect, useState, type MouseEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
@@ -17,6 +17,7 @@ const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
 const contributionId = isCase ? 'contribution' : 'project-contribution'
 const caseContributionShortcut = (isCase || isProject) && query.get('case-jump') === 'contribution'
+const caseEvidenceLink = isCase && caseContributionShortcut && query.get('case-evidence') === 'link'
 const revealAnnotation = query.get('annotation') === 'reveal'
 const abilityLabels = query.get('labels') === 'abilities'
 const journey = query.get('journey')
@@ -245,9 +246,17 @@ function CaseNavigation({ id }: { id: string }) {
   )
 }
 
+function rememberCaseJump(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  history.replaceState({
+    ...history.state,
+    caseJumpOrigin: { id: event.currentTarget.id, scroll: scrollY },
+  }, '')
+}
+
 function ContributionShortcut() {
   if (!caseContributionShortcut) return null
-  return <a id="case-contribution-link" className="action case-contribution-link" href={`#${contributionId}`}>Jump to my contribution</a>
+  return <a id="case-contribution-link" className="action case-contribution-link" href={`#${contributionId}`} onClick={rememberCaseJump}>Jump to my contribution</a>
 }
 
 function CaseStudy() {
@@ -277,7 +286,12 @@ function CaseStudy() {
       </section>
       <section className="home-section" aria-labelledby="contribution">
         <h2 id="contribution" tabIndex={-1}>My contribution</h2>
-        <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The goal was to make the site easy to use while keeping BonyanX’s visual identity recognizable.</p>
+        <div>
+          <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The goal was to make the site easy to use while keeping BonyanX’s visual identity recognizable.</p>
+          {caseEvidenceLink && (
+            <a id="case-evidence-link" className="action" href="#services-detail" onClick={rememberCaseJump}>Read the services example</a>
+          )}
+        </div>
       </section>
       <CaseNavigation id="bonyanx" />
     </main>
@@ -315,34 +329,41 @@ function App() {
     const targetId = isAbout ? 'contact' : caseContributionShortcut ? contributionId : null
     if (!targetId) return
 
-    const shortcut = caseContributionShortcut ? document.getElementById('case-contribution-link') : null
-    let shortcutScroll: number | undefined
-    const rememberShortcut = () => { shortcutScroll = scrollY }
     const targetHash = `#${targetId}`
-    const caseEntryHash = isCase ? '#services-detail' : '#project-story'
+    let caseJumpIndex = history.state?.caseJumpIndex ?? 0
+    if (caseContributionShortcut && history.state?.caseJumpIndex === undefined) {
+      history.replaceState({ ...history.state, caseJumpIndex }, '')
+    }
     const syncSection = (event: HashChangeEvent) => {
       const hash = location.hash
       const previousHash = new URL(event.oldURL).hash
-      if (hash === targetHash) {
-        const heading = document.getElementById(targetId)
+      const entryIndex = history.state?.caseJumpIndex
+      const goingBack = typeof entryIndex === 'number' && entryIndex < caseJumpIndex
+      if (caseContributionShortcut) {
+        // A native fragment link creates an entry without state. Number it so a
+        // later traversal can distinguish Back from Forward to a repeated hash.
+        caseJumpIndex = entryIndex ?? caseJumpIndex + 1
+        if (entryIndex === undefined) history.replaceState({ ...history.state, caseJumpIndex }, '')
+      }
+      const origin = history.state?.caseJumpOrigin
+      const link = goingBack && caseContributionShortcut && origin && document.getElementById(origin.id)
+      if (link instanceof HTMLAnchorElement && link.hash === previousHash) {
+        link.focus({ preventScroll: true })
+        scrollTo(0, origin.scroll)
+      } else if (hash === targetHash || (caseEvidenceLink && hash === '#services-detail')) {
+        const heading = document.getElementById(hash.slice(1))
         if (heading) {
           heading.focus({ preventScroll: true })
           const { top, bottom } = heading.getBoundingClientRect()
           if (top < 0 || bottom > innerHeight) heading.scrollIntoView()
         }
-      } else if (previousHash === targetHash && (!hash || (caseContributionShortcut && hash === caseEntryHash))) {
-        const source = isAbout ? '.site-nav a[href="#contact"]' : '#case-contribution-link'
-        document.querySelector<HTMLAnchorElement>(source)?.focus({ preventScroll: true })
-        if (shortcutScroll !== undefined) scrollTo(0, shortcutScroll)
+      } else if (isAbout && previousHash === targetHash && !hash) {
+        document.querySelector<HTMLAnchorElement>('.site-nav a[href="#contact"]')?.focus({ preventScroll: true })
       }
     }
 
-    shortcut?.addEventListener('click', rememberShortcut)
     addEventListener('hashchange', syncSection)
-    return () => {
-      shortcut?.removeEventListener('click', rememberShortcut)
-      removeEventListener('hashchange', syncSection)
-    }
+    return () => removeEventListener('hashchange', syncSection)
   }, [])
 
   useLayoutEffect(() => {
@@ -351,7 +372,7 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link'
+    const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link, #case-evidence-link'
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     const rememberScroll = () => {

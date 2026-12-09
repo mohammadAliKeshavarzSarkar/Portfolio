@@ -47,6 +47,7 @@ try {
     '/work/kala-chemie.html?case-arrival=settle#project-contribution',
     '/case/index.html?case-jump=contribution',
     '/case/index.html?case-jump=contribution&case-arrival=settle#contribution',
+    '/case/index.html?case-jump=contribution&case-evidence=link#contribution',
   ]
 
   for (const width of [320, 390, 480, 768, 1440]) {
@@ -61,7 +62,7 @@ try {
             document.documentElement.style.fontSize = `${fontScale}%`
             const viewportWidth = document.documentElement.clientWidth
             const elements = document.querySelectorAll(
-              '.site-nav a, .home-intro-actions a, .case-navigation a, .case-contribution-link, .evidence, main h1, main h2, main p',
+              '.site-nav a, .home-intro-actions a, .case-navigation a, .case-contribution-link, #case-evidence-link, .evidence, main h1, main h2, main p',
             )
             const overflow = [...elements].filter(element => {
               const box = element.getBoundingClientRect()
