@@ -191,3 +191,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Project titles as links in All projects](runs/2026-12-09-1000.md)
 
 [Full portfolio, navigation, and static release audit](runs/2026-12-09-manual-full-project-audit.md)
+
+[Directory layout continuity through Next project](runs/2026-12-09-1100.md)

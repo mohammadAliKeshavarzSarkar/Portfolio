@@ -26,6 +26,12 @@ const splitIntro = query.get('intro') === 'split'
 const portrait = readPortrait(query.get('portrait'))
 const homePortrait = splitIntro && portrait === 'editorial' ? portrait : undefined
 const aboutInk = query.get('surface') === 'ink'
+const caseSource = query.get('from')
+const hasWorkContext = caseSource === 'work' || caseSource === 'case'
+const workCaseOptions = {
+  workGrid: hasWorkContext && query.get('layout') === 'grid',
+  workTitleLink: hasWorkContext && query.get('link') === 'title',
+}
 
 const aboutCase = isProject && document.body.dataset.project === 'kala-chemie' && query.get('from') === 'about'
 const aboutOptions = new URLSearchParams()
@@ -194,31 +200,33 @@ function Home() {
 }
 
 function CaseReturn({ id }: { id: string }) {
-  const from = query.get('from')
+  const from = caseSource
   // Older Home comparisons carried their treatment in the URL without a source.
   const directEntry = !from && !abilityLabels && !homeJourney
-  if (from === 'case' || directEntry) {
-    return <a id="case-return" className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
+  if (hasWorkContext || directEntry) {
+    const options = new URLSearchParams()
+    if (workCaseOptions.workGrid) options.set('layout', 'grid')
+    if (workCaseOptions.workTitleLink) options.set('link', 'title')
+    const treatment = options.size ? `?${options}` : ''
+    const label = from === 'work' ? 'Back to all projects' : 'View all projects'
+    return <a id="case-return" className="return-link" href={`../work/index.html${treatment}#${projectLinkId(id)}`}>{label}</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
     return <a id="case-return" className="return-link" href={`${aboutUrl}#${projectLinkId(id)}`}>Back to About</a>
   }
-  const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const params = new URLSearchParams()
   if (from === 'reveal') params.set('annotation', 'reveal')
-  if (from !== 'work' && abilityLabels) params.set('labels', 'abilities')
-  if (from !== 'work' && homeJourney) params.set('journey', homeJourney)
-  if (from !== 'work' && storyOnly) params.set('story-action', 'only')
-  if (from !== 'work' && staticArrival) params.set('arrival', 'static')
-  if (from !== 'work' && splitIntro) params.set('intro', 'split')
-  if (from !== 'work' && homePortrait) params.set('portrait', 'editorial')
-  if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
-  if (from === 'work' && query.get('link') === 'title') params.set('link', 'title')
-  const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
+  if (abilityLabels) params.set('labels', 'abilities')
+  if (homeJourney) params.set('journey', homeJourney)
+  if (storyOnly) params.set('story-action', 'only')
+  if (staticArrival) params.set('arrival', 'static')
+  if (splitIntro) params.set('intro', 'split')
+  if (homePortrait) params.set('portrait', 'editorial')
+  const reflectionEntry = storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
-  const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
+  const label = id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
 
-  return <a id="case-return" className="return-link" href={`${destination}${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
+  return <a id="case-return" className="return-link" href={`../index.html${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
 }
 
 function CaseNavigation({ id }: { id: string }) {
@@ -229,7 +237,7 @@ function CaseNavigation({ id }: { id: string }) {
     <nav className="case-navigation" aria-label="Case navigation">
       <CaseReturn id={id} />
       {next && (
-        <a id="case-next" className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
+        <a id="case-next" className="action" href={projectHref(next, 'case', workCaseOptions)}>Next project · {next.name}</a>
       )}
       <a id="case-contact" className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
     </nav>
