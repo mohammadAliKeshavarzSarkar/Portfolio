@@ -205,3 +205,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Compare a static marker when opening My contribution](runs/2026-12-09-1400.md)
 
 [Compare the static marker with a short arrival animation](runs/2026-12-09-1500.md)
+
+[Contribution arrival timings and public comparison links](runs/2026-12-09-1600.md)
