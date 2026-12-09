@@ -152,6 +152,24 @@ try {
       }
       console.log(`${width}px: Back restores the case link and scroll after Next project or either Contact link`)
 
+      const homeStory = `${base}/index.html?journey=story&arrival=static#home-story`
+      await page.goto(homeStory)
+      await focused(page, 'home-story')
+      const homeContact = page.locator('#home-contact-link')
+      await page.evaluate(() => document.fonts.ready)
+      await homeContact.scrollIntoViewIfNeeded()
+      const homeContactScroll = await page.evaluate(() => scrollY)
+      if (touch) await homeContact.tap()
+      else await homeContact.press('Enter')
+      await focused(page, 'contact')
+      await page.goBack()
+      await page.waitForURL(homeStory)
+      await focused(page, 'home-contact-link')
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, homeContactScroll)
+      await page.goForward()
+      await focused(page, 'contact')
+      console.log(`${width}px: forward and back preserve focus between Home and Contact`)
+
       const directoryVariant = `${base}/work/index.html?layout=grid&link=title`
       await page.goto(directoryVariant)
       const featuredTitle = page.getByRole('link', { name: 'BonyanX', exact: true })

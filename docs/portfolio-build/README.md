@@ -221,3 +221,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Focus restoration through the shared case and Contact journey](runs/2026-12-09-2200.md)
 
 [Preserve the shared case history entry in WebKit](runs/2026-12-09-2300.md)
+
+[Restore focus to Contact me on Home](runs/2026-12-10-0000.md)

@@ -204,7 +204,7 @@ function Home() {
         <h2 id="home-contact">Get in touch</h2>
         <div>
           <p>If you’re planning a website or improving an interface, tell me what you’re working on.</p>
-          <a className="action" href="./about/index.html#contact">Contact me</a>
+          <a id="home-contact-link" className="action" href="./about/index.html#contact">Contact me</a>
         </div>
       </section>
     </main>
@@ -396,7 +396,7 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const contactLinks = '#contact-nav, #case-contact, #contact-link'
+    const contactLinks = '#contact-nav, #home-contact-link, #case-contact, #contact-link'
     const historyLink = `[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${contactLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
@@ -434,14 +434,21 @@ function App() {
       }
       if (typeof position === 'number') scrollTo(0, position)
     }
-    const restoreCachedPage = (event: PageTransitionEvent) => {
+    let restoreFocusFrame = 0
+    const restoreHistoryPage = (event: PageTransitionEvent) => {
       contactDeparture = undefined
       if (event.persisted) restoreScroll()
+      if (event.persisted || navigation?.type === 'back_forward') {
+        // Native history focus can run after the app has restored a link.
+        restoreFocusFrame = requestAnimationFrame(() => {
+          if (document.activeElement === document.body && history.state?.portfolioProjectLink) restoreScroll()
+        })
+      }
     }
 
     document.addEventListener('click', rememberContactDeparture)
     addEventListener('pagehide', rememberPageExit)
-    addEventListener('pageshow', restoreCachedPage)
+    addEventListener('pageshow', restoreHistoryPage)
 
     if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
       void document.fonts.ready.then(restoreScroll)
@@ -454,9 +461,10 @@ function App() {
     }
 
     return () => {
+      cancelAnimationFrame(restoreFocusFrame)
       document.removeEventListener('click', rememberContactDeparture)
       removeEventListener('pagehide', rememberPageExit)
-      removeEventListener('pageshow', restoreCachedPage)
+      removeEventListener('pageshow', restoreHistoryPage)
     }
   }, [])
 
