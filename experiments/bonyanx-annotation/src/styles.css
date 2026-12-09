@@ -448,7 +448,8 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-projects p { color: var(--muted); }
 .home-contact { margin-top: clamp(2.5rem, 7vw, 6rem); }
 .case-intro .home-lead { margin-top: 1.25rem; }
-#project-story { scroll-margin-block-start: 1.25rem; }
+.case-contribution-link { margin-top: .75rem; }
+#project-story, #project-contribution { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
   .home-intro { padding-block-start: clamp(1.5rem, 6vw, 2.5rem); }

@@ -42,6 +42,7 @@ try {
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
     '/work/ghahveh-khavarmiane.html?case-type=compact#project-story',
     '/work/poushesh-caspian.html?case-type=compact&case-layout=reading#project-story',
+    '/work/kala-chemie.html?case-jump=contribution#project-story',
   ]
 
   for (const width of [320, 390, 480, 768, 1440]) {
