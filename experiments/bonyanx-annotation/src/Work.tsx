@@ -24,10 +24,12 @@ export function Work() {
                       <a id={linkId} data-project-link className="action work-title-link" href={caseUrl}>{name}</a>
                     ) : name}
                   </h2>
-                  <p className="work-role">{role}</p>
+                  <div className="work-meta">
+                    <p className="work-role">{role}</p>
+                    {date && <p className="label work-date">{date}</p>}
+                  </div>
                 </div>
                 <div className="work-item-detail">
-                  {date && <p className="label">{date}</p>}
                   <p>{summary}</p>
                   {!titleLink && (
                     <a id={linkId} data-project-link className="action" href={caseUrl}>
