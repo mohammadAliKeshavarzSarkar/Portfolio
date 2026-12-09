@@ -213,6 +213,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && splitIntro) params.set('intro', 'split')
   if (from !== 'work' && homePortrait) params.set('portrait', 'editorial')
   if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
+  if (from === 'work' && query.get('link') === 'title') params.set('link', 'title')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'

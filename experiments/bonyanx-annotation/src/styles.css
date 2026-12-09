@@ -207,6 +207,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   letter-spacing: -.045em;
   overflow-wrap: anywhere;
 }
+.work-title-link { font-weight: inherit; text-underline-offset: .14em; }
 .work-item-heading, .work-item-detail { display: grid; align-content: start; gap: .6rem; }
 .work-role { font-size: .875rem; font-weight: 550; }
 .work-item-detail { max-width: 56ch; justify-items: start; }

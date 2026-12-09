@@ -1,7 +1,9 @@
 import { projects, projectHref, projectLinkId } from './projects'
 
 export function Work() {
-  const workGrid = new URLSearchParams(location.search).get('layout') === 'grid'
+  const query = new URLSearchParams(location.search)
+  const workGrid = query.get('layout') === 'grid'
+  const titleLink = query.get('link') === 'title'
 
   return (
     <main id="main" className="frame" tabIndex={-1}>
@@ -11,19 +13,27 @@ export function Work() {
       <ul className={workGrid ? 'work-list work-list--grid' : 'work-list'} role="list">
         {projects.map(project => {
           const { id, name, role, date, summary } = project
+          const linkId = projectLinkId(id)
+          const caseUrl = projectHref(project, 'work', { workGrid, workTitleLink: titleLink })
           return (
             <li className={id === 'bonyanx' ? 'work-item work-item--featured' : 'work-item'} key={id}>
               <article aria-labelledby={id}>
                 <div className="work-item-heading">
-                  <h2 id={id}>{name}</h2>
+                  <h2 id={id}>
+                    {titleLink ? (
+                      <a id={linkId} data-project-link className="action work-title-link" href={caseUrl}>{name}</a>
+                    ) : name}
+                  </h2>
                   <p className="work-role">{role}</p>
                 </div>
                 <div className="work-item-detail">
                   {date && <p className="label">{date}</p>}
                   <p>{summary}</p>
-                  <a id={projectLinkId(id)} data-project-link className="action" href={projectHref(project, 'work', { workGrid })}>
-                    {`Read the ${name} case study`}
-                  </a>
+                  {!titleLink && (
+                    <a id={linkId} data-project-link className="action" href={caseUrl}>
+                      {`Read the ${name} case study`}
+                    </a>
+                  )}
                 </div>
               </article>
             </li>
