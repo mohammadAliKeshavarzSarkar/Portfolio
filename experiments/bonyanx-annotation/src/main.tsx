@@ -15,7 +15,8 @@ const isAbout = document.body.dataset.page === 'about'
 const isProject = document.body.dataset.page === 'project'
 const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
-const caseContributionShortcut = isProject && query.get('case-jump') === 'contribution'
+const contributionId = isCase ? 'contribution' : 'project-contribution'
+const caseContributionShortcut = (isCase || isProject) && query.get('case-jump') === 'contribution'
 const revealAnnotation = query.get('annotation') === 'reveal'
 const abilityLabels = query.get('labels') === 'abilities'
 const journey = query.get('journey')
@@ -244,6 +245,11 @@ function CaseNavigation({ id }: { id: string }) {
   )
 }
 
+function ContributionShortcut() {
+  if (!caseContributionShortcut) return null
+  return <a id="case-contribution-link" className="action case-contribution-link" href={`#${contributionId}`}>Jump to my contribution</a>
+}
+
 function CaseStudy() {
   const showRoleAtServices = query.get('role') !== 'opening'
 
@@ -256,6 +262,7 @@ function CaseStudy() {
           BonyanX needed a website that reflected its identity and explained its services in
           practical terms. I contributed to the site’s UI/UX design and front-end development.
         </p>
+        <ContributionShortcut />
       </section>
       <section className="project" aria-labelledby="services-detail">
         <div className="project-summary">
@@ -269,7 +276,7 @@ function CaseStudy() {
         <ServicesDetail />
       </section>
       <section className="home-section" aria-labelledby="contribution">
-        <h2 id="contribution">My contribution</h2>
+        <h2 id="contribution" tabIndex={-1}>My contribution</h2>
         <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The goal was to make the site easy to use while keeping BonyanX’s visual identity recognizable.</p>
       </section>
       <CaseNavigation id="bonyanx" />
@@ -287,9 +294,7 @@ function ProjectStory() {
         <p className="label">{project.role}{project.date && ` · ${project.date}`}</p>
         <h1 id="project-story" tabIndex={-1}>{project.name}<span className="dot">.</span></h1>
         <p className="home-lead">{project.story.title}</p>
-        {caseContributionShortcut && (
-          <a id="case-contribution-link" className="action case-contribution-link" href="#project-contribution">Jump to my contribution</a>
-        )}
+        <ContributionShortcut />
       </section>
       <section className="home-section" aria-labelledby="project-brief">
         <h2 id="project-brief">The brief</h2><p>{project.story.problem}</p>
@@ -307,13 +312,14 @@ function ProjectStory() {
 
 function App() {
   useLayoutEffect(() => {
-    const targetId = isAbout ? 'contact' : caseContributionShortcut ? 'project-contribution' : null
+    const targetId = isAbout ? 'contact' : caseContributionShortcut ? contributionId : null
     if (!targetId) return
 
     const shortcut = caseContributionShortcut ? document.getElementById('case-contribution-link') : null
     let shortcutScroll: number | undefined
     const rememberShortcut = () => { shortcutScroll = scrollY }
     const targetHash = `#${targetId}`
+    const caseEntryHash = isCase ? '#services-detail' : '#project-story'
     const syncSection = (event: HashChangeEvent) => {
       const hash = location.hash
       const previousHash = new URL(event.oldURL).hash
@@ -324,7 +330,7 @@ function App() {
           const { top, bottom } = heading.getBoundingClientRect()
           if (top < 0 || bottom > innerHeight) heading.scrollIntoView()
         }
-      } else if (previousHash === targetHash && (!hash || (caseContributionShortcut && hash === '#project-story'))) {
+      } else if (previousHash === targetHash && (!hash || (caseContributionShortcut && hash === caseEntryHash))) {
         const source = isAbout ? '.site-nav a[href="#contact"]' : '#case-contribution-link'
         document.querySelector<HTMLAnchorElement>(source)?.focus({ preventScroll: true })
         if (shortcutScroll !== undefined) scrollTo(0, shortcutScroll)
@@ -347,7 +353,7 @@ function App() {
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
     const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link'
     const fragmentTarget = document.getElementById(location.hash.slice(1))
-    const headingTargets = isCase ? ['services-detail'] : isProject ? ['project-story', 'project-contribution'] : isAbout ? ['contact'] : []
+    const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     const rememberScroll = () => {
       history.replaceState({
         ...history.state,

@@ -163,26 +163,31 @@ try {
       console.log(`${width}px: Next project and both directory links preserve the grid and title links through all five cases`)
 
       const shortcutProject = width === 320 ? 'ghahveh-khavarmiane' : 'kala-chemie'
-      const shortcutCase = `${base}/work/${shortcutProject}.html?case-jump=contribution`
-      await page.goto(`${shortcutCase}#project-story`)
-      const shortcut = page.getByRole('link', { name: 'Jump to my contribution', exact: true })
-      await page.evaluate(async enlarge => {
-        if (enlarge) document.documentElement.style.fontSize = '200%'
-        await document.fonts.ready
-      }, width === 320)
-      await shortcut.scrollIntoViewIfNeeded()
-      const shortcutScroll = await page.evaluate(() => scrollY)
-      if (touch) await shortcut.tap()
-      else await shortcut.press('Enter')
-      await page.waitForURL(`${shortcutCase}#project-contribution`)
-      await focused(page, 'project-contribution')
-      await page.goBack()
-      await page.waitForURL(`${shortcutCase}#project-story`)
-      await focused(page, 'case-contribution-link')
-      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, shortcutScroll)
-      await page.goForward()
-      await focused(page, 'project-contribution')
-      console.log(`${width}px: case contribution shortcut keeps focus through Back and Forward`)
+      for (const [path, start, destination] of [
+        [`/work/${shortcutProject}.html`, '#project-story', 'project-contribution'],
+        ['/case/index.html', width === 1440 ? '' : '#services-detail', 'contribution'],
+      ]) {
+        const shortcutCase = `${base}${path}?case-jump=contribution`
+        await page.goto(shortcutCase + start)
+        const shortcut = page.getByRole('link', { name: 'Jump to my contribution', exact: true })
+        await page.evaluate(async enlarge => {
+          if (enlarge) document.documentElement.style.fontSize = '200%'
+          await document.fonts.ready
+        }, width === 320)
+        await shortcut.scrollIntoViewIfNeeded()
+        const shortcutScroll = await page.evaluate(() => scrollY)
+        if (touch) await shortcut.tap()
+        else await shortcut.press('Enter')
+        await page.waitForURL(`${shortcutCase}#${destination}`)
+        await focused(page, destination)
+        await page.goBack()
+        await page.waitForURL(shortcutCase + start)
+        await focused(page, 'case-contribution-link')
+        await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, shortcutScroll)
+        await page.goForward()
+        await focused(page, destination)
+        console.log(`${width}px ${path}: contribution shortcut keeps focus through Back and Forward`)
+      }
 
       const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
       const treatedAbout = `${base}/about/index.html${aboutTreatment}`

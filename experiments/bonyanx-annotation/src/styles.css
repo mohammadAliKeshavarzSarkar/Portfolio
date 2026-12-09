@@ -96,9 +96,9 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 }
 #work, #services-detail, #home-story { scroll-margin-block-start: 1.25rem; }
 .home-section > [data-arrival-target],
-:root[data-case-arrival] #project-contribution:target { position: relative; }
+:root[data-case-arrival] :is(#contribution, #project-contribution):target { position: relative; }
 .home-section > [data-arrival-target]::before,
-:root[data-case-arrival] #project-contribution:target::before {
+:root[data-case-arrival] :is(#contribution, #project-contribution):target::before {
   content: '';
   position: absolute;
   inset-inline-start: max(-4.5vw, -.85rem);
@@ -110,7 +110,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 
 @media (prefers-reduced-motion: no-preference) {
   main:not([data-arrival='static']) .home-section > [data-arrival-target]::before,
-  :root[data-case-arrival='settle'] #project-contribution:target::before {
+  :root[data-case-arrival='settle'] :is(#contribution, #project-contribution):target::before {
     transform-origin: top;
     animation: mark-home-arrival 160ms ease-out;
   }
@@ -452,7 +452,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-contact { margin-top: clamp(2.5rem, 7vw, 6rem); }
 .case-intro .home-lead { margin-top: 1.25rem; }
 .case-contribution-link { margin-top: .75rem; }
-#project-story, #project-contribution { scroll-margin-block-start: 1.25rem; }
+#project-story, #project-contribution, #contribution { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
   .home-intro { padding-block-start: clamp(1.5rem, 6vw, 2.5rem); }
