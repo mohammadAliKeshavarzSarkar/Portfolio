@@ -163,26 +163,85 @@ try {
       console.log(`${width}px: Next project and both directory links preserve the grid and title links through all five cases`)
 
       const shortcutProject = width === 320 ? 'ghahveh-khavarmiane' : 'kala-chemie'
-      const shortcutCase = `${base}/work/${shortcutProject}.html?case-jump=contribution`
-      await page.goto(`${shortcutCase}#project-story`)
-      const shortcut = page.getByRole('link', { name: 'Jump to my contribution', exact: true })
+      for (const [path, start, destination] of [
+        [`/work/${shortcutProject}.html`, '#project-story', 'project-contribution'],
+        ['/case/index.html', width === 1440 ? '' : '#services-detail', 'contribution'],
+      ]) {
+        const shortcutCase = `${base}${path}?case-jump=contribution`
+        await page.goto(shortcutCase + start)
+        const shortcut = page.getByRole('link', { name: 'Jump to my contribution', exact: true })
+        await page.evaluate(async enlarge => {
+          if (enlarge) document.documentElement.style.fontSize = '200%'
+          await document.fonts.ready
+        }, width === 320)
+        await shortcut.scrollIntoViewIfNeeded()
+        const shortcutScroll = await page.evaluate(() => scrollY)
+        if (touch) await shortcut.tap()
+        else await shortcut.press('Enter')
+        await page.waitForURL(`${shortcutCase}#${destination}`)
+        await focused(page, destination)
+        await page.goBack()
+        await page.waitForURL(shortcutCase + start)
+        await focused(page, 'case-contribution-link')
+        await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, shortcutScroll)
+        await page.goForward()
+        await focused(page, destination)
+        console.log(`${width}px ${path}: contribution shortcut keeps focus through Back and Forward`)
+      }
+
+      const linkedEvidence = `${base}/case/index.html?case-jump=contribution&case-evidence=link`
+      const evidenceUrl = `${linkedEvidence}#services-detail`
+      await page.goto(evidenceUrl)
+      const contributionLink = page.locator('#case-contribution-link')
+      await contributionLink.waitFor()
       await page.evaluate(async enlarge => {
         if (enlarge) document.documentElement.style.fontSize = '200%'
         await document.fonts.ready
       }, width === 320)
-      await shortcut.scrollIntoViewIfNeeded()
-      const shortcutScroll = await page.evaluate(() => scrollY)
-      if (touch) await shortcut.tap()
-      else await shortcut.press('Enter')
-      await page.waitForURL(`${shortcutCase}#project-contribution`)
-      await focused(page, 'project-contribution')
+      await contributionLink.scrollIntoViewIfNeeded()
+      const openingScroll = await page.evaluate(() => scrollY)
+      if (touch) await contributionLink.tap()
+      else await contributionLink.press('Enter')
+      await focused(page, 'contribution')
+      const evidenceLink = page.locator('#case-evidence-link')
+      if (!touch) {
+        await page.keyboard.press('Tab')
+        await focused(page, 'case-evidence-link')
+      }
+      await evidenceLink.scrollIntoViewIfNeeded()
+      const contributionScroll = await page.evaluate(() => scrollY)
+      if (touch) await evidenceLink.tap()
+      else await page.keyboard.press('Enter')
+      await page.waitForURL(evidenceUrl)
+      await focused(page, 'services-detail')
+      await page.keyboard.press('Tab')
+      await focused(page, 'case-source')
+      assert.equal(await page.locator('#case-source').getAttribute('href'), 'https://bonyanx.com/#services')
       await page.goBack()
-      await page.waitForURL(`${shortcutCase}#project-story`)
+      await focused(page, 'case-evidence-link')
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, contributionScroll)
+      await page.goBack()
+      await page.waitForURL(evidenceUrl)
       await focused(page, 'case-contribution-link')
-      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, shortcutScroll)
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, openingScroll)
       await page.goForward()
-      await focused(page, 'project-contribution')
-      console.log(`${width}px: case contribution shortcut keeps focus through Back and Forward`)
+      await focused(page, 'contribution')
+      await page.goForward()
+      await focused(page, 'services-detail')
+      console.log(`${width}px: BonyanX's two jumps restore the right focus and scroll through the repeated services fragment`)
+
+      for (const [path, target] of [
+        ['/case/index.html', 'contribution'],
+        ['/work/kala-chemie.html', 'project-contribution'],
+      ]) {
+        await page.goto(`${base}${path}?case-arrival=settle#${target}`)
+        await focused(page, target)
+        const marker = await page.locator(`#${target}`).evaluate(heading => {
+          const cue = getComputedStyle(heading, '::before')
+          return [cue.content, cue.animationName]
+        })
+        assert.deepEqual(marker, ['""', reducedMotion === 'reduce' ? 'none' : 'mark-home-arrival'])
+      }
 
       const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
       const treatedAbout = `${base}/about/index.html${aboutTreatment}`

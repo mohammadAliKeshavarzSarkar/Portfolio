@@ -207,3 +207,9 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Compare the static marker with a short arrival animation](runs/2026-12-09-1500.md)
 
 [Contribution arrival timings and public comparison links](runs/2026-12-09-1600.md)
+
+[BonyanX contribution shortcut and keyboard and touch checks](runs/2026-12-09-1700.md)
+
+[BonyanX services example link and history comparison](runs/2026-12-09-1800.md)
+
+[Restore the marker on shared contribution links](runs/2026-12-09-1900.md)

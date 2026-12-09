@@ -6,20 +6,23 @@ const local = (path) => fileURLToPath(new URL(path, import.meta.url))
 export default defineConfig({
   base: './',
   plugins: [{
-    name: 'project-layout-first-paint',
+    name: 'case-options-first-paint',
     transformIndexHtml(html) {
-      if (!html.includes('<body data-page="project"')) return
+      const isTextCase = html.includes('<body data-page="project"')
+      if (!isTextCase && !html.includes('<body data-page="case"')) return
 
       return [{
         tag: 'script',
         children: `{
           const options = new URLSearchParams(location.search);
           const root = document.documentElement;
-          const caseType = options.get('case-type');
-          const caseLayout = options.get('case-layout');
+          ${isTextCase ? `
+            const caseType = options.get('case-type');
+            const caseLayout = options.get('case-layout');
+            if (caseType === 'display' || caseType === 'compact') root.dataset.caseType = caseType;
+            if (caseLayout === 'reading' || caseLayout === 'wide') root.dataset.caseLayout = caseLayout;
+          ` : ''}
           const caseArrival = options.get('case-arrival');
-          if (caseType === 'display' || caseType === 'compact') root.dataset.caseType = caseType;
-          if (caseLayout === 'reading' || caseLayout === 'wide') root.dataset.caseLayout = caseLayout;
           if (caseArrival === 'mark' || caseArrival === 'settle') root.dataset.caseArrival = caseArrival;
         }`,
         injectTo: 'head-prepend',
