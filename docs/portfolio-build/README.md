@@ -197,3 +197,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Manual directory return through the header](runs/2026-12-09-manual-directory-header.md)
 
 [Project dates and roles grouped in All projects](runs/2026-12-09-1200.md)
+
+[All projects reader test](directory-reader-test.md) · [Scripted rehearsal](runs/2026-12-09-1300.md)
