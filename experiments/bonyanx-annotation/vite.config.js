@@ -15,8 +15,10 @@ export default defineConfig({
         children: `{
           const options = new URLSearchParams(location.search);
           const root = document.documentElement;
-          if (options.get('case-type') === 'compact') root.dataset.caseType = 'compact';
-          if (options.get('case-layout') === 'reading') root.dataset.caseLayout = 'reading';
+          const caseType = options.get('case-type');
+          const caseLayout = options.get('case-layout');
+          if (caseType === 'display' || caseType === 'compact') root.dataset.caseType = caseType;
+          if (caseLayout === 'reading' || caseLayout === 'wide') root.dataset.caseLayout = caseLayout;
         }`,
         injectTo: 'head-prepend',
       }]
