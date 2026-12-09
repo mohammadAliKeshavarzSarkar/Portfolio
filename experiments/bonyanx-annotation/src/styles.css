@@ -209,12 +209,14 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 }
 .work-title-link { font-weight: inherit; text-underline-offset: .14em; }
 .work-item-heading, .work-item-detail { display: grid; align-content: start; gap: .6rem; }
+.work-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
 .work-role { font-size: .875rem; font-weight: 550; }
+.work-date { color: var(--muted); }
 .work-item-detail { max-width: 56ch; justify-items: start; }
-.work-item-detail > p:not(.label) { color: var(--muted); }
+.work-item-detail > p { color: var(--muted); }
 .work-item--featured { color: var(--paper); background: var(--ink); }
 .work-item--featured article { padding-inline: clamp(1.25rem, 4vw, 3rem); }
-.work-item--featured .work-item-detail > p:not(.label) { color: #d3cfc6; }
+.work-item--featured :is(.work-date, .work-item-detail > p) { color: #d3cfc6; }
 .work-item--featured .action { text-decoration-color: var(--signal); }
 
 @media (min-width: 56rem) {
@@ -409,7 +411,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-section p { max-width: 58ch; color: var(--muted); }
 .home-section p + p { margin-top: .85rem; }
 .home-section .action { margin-top: .8rem; }
-.home-section p, .about-summary, .contact-copy p, .work-item-detail > p:not(.label) { text-wrap: pretty; }
+.home-section p, .about-summary, .contact-copy p, .work-item-detail > p { text-wrap: pretty; }
 
 @media (min-width: 56rem) {
   .home-section, .about-education {
