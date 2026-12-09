@@ -7,6 +7,14 @@
     <link rel="canonical" href="https://mohammadalikeshavarz.wasmer.app/about/index.html" />
     <link rel="icon" type="image/svg+xml" href="../../../assets/brand/logo.svg" />
     <title>About — Mohammad Ali Keshavarz</title>
+    <script>
+      if (new URLSearchParams(window.location.search).get('surface') === 'ink') {
+        document.documentElement.dataset.surface = 'ink'
+      }
+    </script>
+    <style>
+      :root[data-surface='ink'] { background: #161616; color: #F5F3EE; color-scheme: dark; }
+    </style>
   </head>
   <body data-page="about">
     <div id="root"></div>

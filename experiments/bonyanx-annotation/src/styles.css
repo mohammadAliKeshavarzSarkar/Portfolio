@@ -30,6 +30,7 @@
   --line: #66615a;
 }
 :root[data-surface='ink'] .skip { color: var(--ink); }
+:root[data-surface='ink'] .brand img { content: url('../../../assets/brand/logo-secondary.svg'); }
 :root[data-surface='ink'] .contact { box-shadow: inset 0 0 0 1px var(--line); }
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
@@ -84,6 +85,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .annotation p { margin: .35rem 0; font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 550; }
 .annotation small { color: #d3cfc6; }
 .case-intro { padding-bottom: 3rem; }
+:root[data-case-type='compact'] #project-story { font-size: clamp(1.85rem, 6.4vw, 5.5rem); }
 .lede { margin-top: 1.5rem; }
 .case-navigation {
   display: flex;
@@ -283,6 +285,24 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .contact-copy { display: grid; justify-items: start; gap: .75rem; }
 .contact .action { text-decoration-color: var(--signal); }
 .contact-mark { display: block; width: clamp(3.25rem, 10vw, 6.625rem); height: auto; }
+.contact-signature {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  max-inline-size: 100%;
+}
+.contact-signature .contact-mark {
+  flex: none;
+  width: clamp(2.5rem, 6vw, 4.5rem);
+}
+.contact-signature p {
+  max-inline-size: 18ch;
+  font-size: clamp(.875rem, 1.3vw, 1.25rem);
+  font-weight: 650;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
 #contact { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
@@ -385,6 +405,12 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .home-section p { max-width: 58ch; color: var(--muted); }
 .home-section p + p { margin-top: .85rem; }
 .home-section .action { margin-top: .8rem; }
+
+@media (min-width: 56rem) {
+  :root[data-case-layout='reading'] .home-section {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  }
+}
 .home-work-title { padding-bottom: clamp(1.25rem, 4vw, 3rem); }
 .project--featured h3 {
   margin: 0;

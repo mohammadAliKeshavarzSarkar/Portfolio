@@ -36,7 +36,10 @@ try {
     await page.locator('#root main h1').waitFor()
     const markup = await page.locator('#root').innerHTML()
     assert.deepEqual(errors, [], `Rendering failed for ${entry}`)
-    rendered.push({ file, html: html.replace(shell, () => `<div id="root">${markup}</div>`) })
+    // Asset imports can resolve to the temporary preview server during rendering.
+    const relativeRoot = '../'.repeat(entry.split(sep).length - 1) || './'
+    const portableMarkup = markup.replaceAll(`${origin}/`, relativeRoot)
+    rendered.push({ file, html: html.replace(shell, () => `<div id="root">${portableMarkup}</div>`) })
   }
 
   for (const entry of rendered) await writeFile(entry.file, entry.html)

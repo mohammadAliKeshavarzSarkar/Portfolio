@@ -9,6 +9,22 @@ try {
   assert(address && typeof address !== 'string')
   const base = `http://127.0.0.1:${address.port}`
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN })
+
+  const beforeApp = await browser.newPage()
+  try {
+    await beforeApp.route('**/assets/main-*.js', route => route.abort())
+    const caseUrl = `${base}/work/ghahveh-khavarmiane.html`
+    await beforeApp.goto(caseUrl)
+    assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), null)
+    assert.equal(await beforeApp.locator('html').getAttribute('data-case-layout'), null)
+    await beforeApp.goto(`${caseUrl}?case-type=compact&case-layout=reading`)
+    assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), 'compact')
+    assert.equal(await beforeApp.locator('html').getAttribute('data-case-layout'), 'reading')
+    console.log('The case selects its title and reading layout before the application bundle runs.')
+  } finally {
+    await beforeApp.close()
+  }
+
   const routes = [
     '/', '/?annotation=reveal',
     '/?labels=abilities&journey=story', '/?labels=abilities&journey=story&story-action=only',
@@ -18,9 +34,13 @@ try {
     '/work/index.html', '/case/index.html', '/about/index.html',
     '/about/index.html?portrait=editorial',
     '/about/index.html?portrait=editorial&surface=ink',
+    '/about/index.html?portrait=studio&surface=ink',
+    '/about/index.html?signature=name#contact',
     '/work/index.html?layout=grid',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
+    '/work/ghahveh-khavarmiane.html?case-type=compact#project-story',
+    '/work/poushesh-caspian.html?case-type=compact&case-layout=reading#project-story',
   ]
 
   for (const width of [320, 390, 480, 768, 1440]) {
