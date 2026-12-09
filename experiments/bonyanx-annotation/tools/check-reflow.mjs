@@ -44,6 +44,7 @@ try {
     '/work/poushesh-caspian.html?case-type=compact&case-layout=reading#project-story',
     '/work/kala-chemie.html?case-jump=contribution#project-story',
     '/work/kala-chemie.html?case-arrival=mark#project-contribution',
+    '/work/kala-chemie.html?case-arrival=settle#project-contribution',
   ]
 
   for (const width of [320, 390, 480, 768, 1440]) {

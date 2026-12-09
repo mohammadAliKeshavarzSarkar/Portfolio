@@ -203,3 +203,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Manual case contribution shortcut](runs/2026-12-09-manual-case-contribution-shortcut.md)
 
 [Compare a static marker when opening My contribution](runs/2026-12-09-1400.md)
+
+[Compare the static marker with a short arrival animation](runs/2026-12-09-1500.md)
