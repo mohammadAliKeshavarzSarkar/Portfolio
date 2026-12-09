@@ -183,3 +183,9 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Compact case titles on first paint](runs/2026-12-09-0700.md)
 
 [Heading and paragraph alignment on desktop cases](runs/2026-12-09-0800.md)
+
+[Manual portfolio copy and text alignment review](runs/2026-12-09-manual-text-alignment.md)
+
+[Stacked editorial sections at tablet widths](runs/2026-12-09-0900.md)
+
+[Project titles as links in All projects](runs/2026-12-09-1000.md)

@@ -119,9 +119,9 @@ function Home() {
               sizes="(min-width: 62rem) min(26rem, 32vw), (min-width: 43.01rem) 38vw, min(22rem, 88vw)" />
           )}
           <dl className="home-facts">
-            <div><dt>Current work</dt><dd>I design and build websites at BonyanX.</dd></div>
-            <div><dt>Currently studying</dt><dd>Computer Science master’s at Islamic Azad University, Central Tehran Branch, with a focus on Soft Computing and AI.</dd></div>
-            <div><dt>Exploring</dt><dd>I’m interested in how software systems fit together and where AI can help in practice. I’m exploring systems analysis and solution architecture.</dd></div>
+            <div><dt>Current work</dt><dd>At BonyanX, I work on content structure, interface design, and front-end development.</dd></div>
+            <div><dt>Currently studying</dt><dd>Master’s in Computer Science at Islamic Azad University, Central Tehran Branch. My focus is soft computing and AI.</dd></div>
+            <div><dt>Exploring</dt><dd>I’m exploring systems analysis and solution architecture, and how AI can help with practical problems.</dd></div>
           </dl>
         </div>
       </section>
@@ -155,7 +155,7 @@ function Home() {
       <section aria-labelledby="work">
         <div className="home-section home-work-title">
           <h2 id="work" data-arrival-target={destination === '#work' || undefined} tabIndex={-1}>Selected work</h2>
-          <p>See how I approached company websites, product catalogs, and the different constraints behind each project.</p>
+          <p>See what each project needed and what I contributed, from explaining services to building product catalogs.</p>
         </div>
         <article className="project project--featured" aria-labelledby="project-title">
           <div className="project-summary">
@@ -185,7 +185,7 @@ function Home() {
       <section className="home-section home-contact" aria-labelledby="home-contact">
         <h2 id="home-contact">Get in touch</h2>
         <div>
-          <p>Planning a website, improving an interface, or looking for someone to work with?</p>
+          <p>If you’re planning a website or improving an interface, tell me what you’re working on.</p>
           <a className="action" href="./about/index.html#contact">Contact me</a>
         </div>
       </section>
@@ -213,6 +213,7 @@ function CaseReturn({ id }: { id: string }) {
   if (from !== 'work' && splitIntro) params.set('intro', 'split')
   if (from !== 'work' && homePortrait) params.set('portrait', 'editorial')
   if (from === 'work' && query.get('layout') === 'grid') params.set('layout', 'grid')
+  if (from === 'work' && query.get('link') === 'title') params.set('link', 'title')
   const reflectionEntry = from !== 'work' && storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
@@ -254,14 +255,14 @@ function CaseStudy() {
           {showRoleAtServices && (
             <p id="services-role"><strong>My role:</strong> UI/UX design and front-end development for the BonyanX website.</p>
           )}
-          <p>The company’s public services page pairs its AI offering with a concrete use. Automating repetitive work is one example.</p>
+          <p>The company’s services page gives automating repetitive work as an example of how its AI offering can be used.</p>
           <a className="action" href={servicesUrl}>See the services on BonyanX</a>
         </div>
         <ServicesDetail />
       </section>
       <section className="home-section" aria-labelledby="contribution">
         <h2 id="contribution">My contribution</h2>
-        <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The brief called for a site that visitors could navigate and understand while still recognizing BonyanX’s visual identity.</p>
+        <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The goal was to make the site easy to use while keeping BonyanX’s visual identity recognizable.</p>
       </section>
       <CaseNavigation id="bonyanx" />
     </main>

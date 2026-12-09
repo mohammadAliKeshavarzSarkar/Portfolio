@@ -13,7 +13,7 @@ export const projects = [
     caseUrl: 'work/poushesh-caspian.html',
     story: {
       title: 'Design a catalog that staff can maintain',
-      problem: 'The site needed to give visitors a way to browse a large product range and give staff a way to manage it. I worked with the client’s team to understand their requirements for both.',
+      problem: 'Visitors needed to browse a large product range, and staff needed to keep it up to date. I worked with the client’s team to understand both sets of requirements.',
       contribution: 'I explored different ways to organize the backend and product administration. When the client’s team and I had different preferences about the interface, I explained my reasoning and worked through their requirements with them. The site used Next.js and Django and was deployed on cPanel.',
       lesson: 'The project made me consider two kinds of work together. Visitors needed to find products, and staff needed to keep the catalog up to date. It also gave me practice tying design discussions back to the client’s requirements.',
     },
@@ -26,7 +26,7 @@ export const projects = [
     caseUrl: 'work/kala-chemie.html',
     story: {
       title: 'Add a product catalog to an inherited codebase',
-      problem: 'Kala Chemie needed a product catalog page. Another developer had built the website, and my part was to extend that existing project.',
+      problem: 'Kala Chemie needed a product catalog page added to a site another developer had built. My role was to add the page within the existing project.',
       contribution: 'I read the code before making changes and traced how its parts worked together. Once I understood where the new page fit, I built it within the existing structure.',
       lesson: 'This was my first project in another developer’s codebase. Working out where the new page belonged made me want to learn more about how software systems are organized.',
     },
@@ -42,7 +42,7 @@ export const projects = [
       title: 'Design and build a corporate website in one day',
       problem: 'A coffee-cup manufacturer needed a simple corporate website that introduced the company clearly. I had one day to design and build it.',
       contribution: 'I chose the essential pages and information, then built the site with plain HTML, CSS, and JavaScript. I kept the layout simple and used subtle motion where it supported the presentation.',
-      lesson: 'With one day available, deciding what the site needed to say came first. That helped me choose how much layout detail and motion the brief called for.',
+      lesson: 'The one-day deadline made the order of decisions clear. I chose the information the site had to present before deciding how much layout detail and motion to add.',
     },
     name: 'Bonyan Ghahveh Khavarmiane',
     role: 'Web design and development',
@@ -53,9 +53,9 @@ export const projects = [
     id: 'toolgostar',
     caseUrl: 'work/toolgostar.html',
     story: {
-      title: 'Build a text-led corporate site and work with hosting support',
+      title: 'Build a text-led corporate site and handle hosting issues',
       problem: 'ToolGostar was my first professional web project. The client needed a formal corporate website with an emphasis on written information. I used the content to guide my visual approach.',
-      contribution: 'I designed and built the site, worked with cPanel, and filed support tickets when technical issues came up. I followed up with the hosting team on those issues.',
+      contribution: 'I designed and built the site and worked with cPanel. When technical issues came up, I filed support tickets and followed up with the hosting team.',
       lesson: 'This project taught me how much of web development happens around the build itself. Describing an issue clearly and following up with hosting support were part of getting the work done.',
     },
     name: 'ToolGostar',
@@ -83,6 +83,7 @@ export function projectHref(
     aboutInk?: boolean
     contactSignature?: boolean
     workGrid?: boolean
+    workTitleLink?: boolean
     reflectionEntry?: boolean
   } = {},
 ) {
@@ -97,6 +98,7 @@ export function projectHref(
   if (options.aboutInk) params.set('surface', 'ink')
   if (options.contactSignature) params.set('signature', 'name')
   if (options.workGrid) params.set('layout', 'grid')
+  if (options.workTitleLink) params.set('link', 'title')
   if (options.reflectionEntry) params.set('entry', 'reflection')
   const fragment = project.id === 'bonyanx' ? '#services-detail' : '#project-story'
   return `${prefix}${project.caseUrl}?${params}${fragment}`

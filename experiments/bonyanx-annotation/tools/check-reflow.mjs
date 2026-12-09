@@ -37,6 +37,7 @@ try {
     '/about/index.html?portrait=studio&surface=ink',
     '/about/index.html?signature=name#contact',
     '/work/index.html?layout=grid',
+    '/work/index.html?layout=grid&link=title',
     '/work/poushesh-caspian.html', '/work/kala-chemie.html',
     '/work/ghahveh-khavarmiane.html', '/work/toolgostar.html',
     '/work/ghahveh-khavarmiane.html?case-type=compact#project-story',

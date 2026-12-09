@@ -21,9 +21,8 @@ export function About() {
             I’m Mohammad Ali Keshavarz, a UI/UX designer and front-end developer at BonyanX.
           </p>
           <p className="about-summary">
-            My work takes me from the first conversations about a website to building the interface.
-            Alongside that, I’m studying soft computing and AI. I’m interested in how software systems
-            fit together, what is worth prototyping, and where AI can help in practice.
+            I work on websites from the first conversations about what they need to do through to building the interface.
+            In my studies, I focus on soft computing and AI. I’m interested in how software systems fit together and which ideas are worth prototyping.
           </p>
         </div>
         {portrait && (
@@ -35,7 +34,7 @@ export function About() {
         <h2 id="working-style">What I like about the work</h2>
         <div>
           <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
-          <p>I also learn by working through different ideas with the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me think about what staff needed to manage the catalog.</p>
+          <p>I also learn from the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me understand what staff needed to manage the catalog.</p>
           {kalaChemie && (
             <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { portrait, aboutInk, contactSignature })}>
               Read the Kala Chemie case
@@ -60,7 +59,7 @@ export function About() {
       <section className="contact" aria-labelledby="contact">
         <div className="contact-copy">
           <h2 id="contact" tabIndex={-1}>Contact</h2>
-          <p>For a web project, a collaboration, or a conversation about my work, reach me on LinkedIn.</p>
+          <p>Reach me on LinkedIn to discuss a web project, a collaboration, or any of the work shown here.</p>
           <a className="action" href={linkedIn}>Connect on LinkedIn</a>
         </div>
         {contactSignature ? (
