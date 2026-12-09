@@ -68,7 +68,7 @@ function Header() {
           <a href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
           <a id="projects-nav" href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
           <a href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
-          <a href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
+          <a id="contact-nav" href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
         </nav>
       </header>
     </>
@@ -382,7 +382,7 @@ function App() {
           if (top < 0 || bottom > innerHeight) heading.scrollIntoView()
         }
       } else if (isAbout && previousHash === targetHash && !hash) {
-        document.querySelector<HTMLAnchorElement>('.site-nav a[href="#contact"]')?.focus({ preventScroll: true })
+        document.getElementById('contact-nav')?.focus({ preventScroll: true })
       }
     }
 
@@ -396,16 +396,27 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link'
+    const contactLinks = '#contact-nav, #case-contact, #contact-link'
+    const historyLink = `[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${contactLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     headingTargets.push('main')
+    let contactDeparture: string | undefined
     const rememberScroll = () => {
+      const activeLink = document.activeElement?.matches(historyLink) ? document.activeElement.id : null
       history.replaceState({
         ...history.state,
         portfolioScroll: scrollY,
-        portfolioProjectLink: document.activeElement?.matches(historyLink) ? document.activeElement.id : null,
+        portfolioProjectLink: contactDeparture ?? activeLink,
       }, '')
+    }
+    const rememberContactDeparture = (event: globalThis.MouseEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(contactLinks)
+      if (!link || link.getAttribute('href') === '#contact') return
+      // Record the originating link before an external page opens or a tap leaves focus on the document.
+      contactDeparture = link.id
+      rememberScroll()
     }
     const restoreScroll = () => {
       const position = history.state?.portfolioScroll
@@ -417,9 +428,11 @@ function App() {
       if (typeof position === 'number') scrollTo(0, position)
     }
     const restoreCachedPage = (event: PageTransitionEvent) => {
+      contactDeparture = undefined
       if (event.persisted) restoreScroll()
     }
 
+    document.addEventListener('click', rememberContactDeparture)
     addEventListener('pagehide', rememberScroll)
     addEventListener('pageshow', restoreCachedPage)
 
@@ -434,6 +447,7 @@ function App() {
     }
 
     return () => {
+      document.removeEventListener('click', rememberContactDeparture)
       removeEventListener('pagehide', rememberScroll)
       removeEventListener('pageshow', restoreCachedPage)
     }
