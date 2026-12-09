@@ -295,10 +295,33 @@ function ProjectStory() {
 
 function App() {
   useLayoutEffect(() => {
+    if (!isAbout) return
+
+    let previousHash = location.hash
+    const syncContact = () => {
+      const hash = location.hash
+      if (hash === '#contact') {
+        const heading = document.getElementById('contact')
+        if (heading) {
+          heading.focus({ preventScroll: true })
+          const { top, bottom } = heading.getBoundingClientRect()
+          if (top < 0 || bottom > innerHeight) heading.scrollIntoView()
+        }
+      } else if (!hash && previousHash === '#contact') {
+        document.querySelector<HTMLAnchorElement>('.site-nav a[href="#contact"]')?.focus({ preventScroll: true })
+      }
+      previousHash = hash
+    }
+
+    addEventListener('hashchange', syncContact)
+    return () => removeEventListener('hashchange', syncContact)
+  }, [])
+
+  useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
-    if (isCase || isProject || (isAbout && location.hash === '#contact')) {
-      const targetId = isCase ? 'services-detail' : isAbout ? 'contact' : 'project-story'
+    if (isCase || isProject) {
+      const targetId = isCase ? 'services-detail' : 'project-story'
       if (location.hash === `#${targetId}`) {
         const heading = document.getElementById(targetId)
         heading?.focus({ preventScroll: true })
@@ -308,7 +331,8 @@ function App() {
     }
 
     // The browser can restore before the client-rendered page reaches its full height.
-    history.scrollRestoration = 'manual'
+    // About also uses native restoration for its same-document Contact link.
+    if (!isAbout) history.scrollRestoration = 'manual'
     const rememberScroll = () => {
       history.replaceState({
         ...history.state,
@@ -320,6 +344,7 @@ function App() {
       const position = history.state?.portfolioScroll
       const link = document.getElementById(history.state?.portfolioProjectLink ?? '')
       if (link?.matches('[data-project-link]')) link.focus({ preventScroll: true })
+      else if (isAbout && location.hash === '#contact') document.getElementById('contact')?.focus({ preventScroll: true })
       if (typeof position === 'number') scrollTo(0, position)
     }
     const restoreCachedPage = (event: PageTransitionEvent) => {
@@ -336,7 +361,7 @@ function App() {
       if (target?.matches('[data-project-link]')) {
         target.focus({ preventScroll: true })
         target.scrollIntoView({ block: 'center' })
-      } else if (target?.id === 'work' || target?.id === 'home-story') {
+      } else if (target?.id === 'work' || target?.id === 'home-story' || (isAbout && target?.id === 'contact')) {
         target.focus({ preventScroll: true })
         target.scrollIntoView()
       }

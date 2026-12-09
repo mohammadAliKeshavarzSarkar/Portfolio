@@ -175,3 +175,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Contact monogram and typed signature comparison](runs/2026-12-09-0300.md)
 
 [Contact continuity from the About case](runs/2026-12-09-0400.md)
+
+[About and Contact browser history](runs/2026-12-09-0500.md)

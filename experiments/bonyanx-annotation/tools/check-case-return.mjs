@@ -143,6 +143,43 @@ try {
       }
       assert.deepEqual(pageErrors, [])
       console.log(`${width}px: About's Kala Chemie case preserves the preview in both Contact links; direct entries use default Contact`)
+
+      await page.goto(treatedAbout)
+      await page.locator('.contact-signature').waitFor()
+      await page.evaluate(async enlarge => {
+        if (enlarge) document.documentElement.style.fontSize = '200%'
+        await document.fonts.ready
+      }, width === 320)
+      await headerContact.focus()
+      const aboutScroll = await page.evaluate(() => scrollY)
+      if (touch) await headerContact.tap()
+      else await headerContact.press('Enter')
+      await focused(page, 'contact')
+      assert(await page.evaluate(y => scrollY > y, aboutScroll))
+      await page.goBack()
+      await page.waitForURL(treatedAbout)
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, aboutScroll)
+      assert(await headerContact.evaluate(link => link === document.activeElement))
+      await page.goForward()
+      await focused(page, 'contact')
+      assert(await page.locator('#contact').evaluate(heading => {
+        const { top, bottom } = heading.getBoundingClientRect()
+        return top >= 0 && bottom <= innerHeight
+      }))
+      await page.keyboard.press('Tab')
+      assert(await page.getByRole('link', { name: 'Connect on LinkedIn' }).evaluate(link => link === document.activeElement))
+      console.log(`${width}px: About Contact Back restores the header; Forward restores the heading and LinkedIn tab order`)
+
+      await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
+      const aboutCase = page.getByRole('link', { name: 'Read the Kala Chemie case', exact: true })
+      await aboutCase.focus()
+      const caseEntryScroll = await page.evaluate(() => scrollY)
+      await aboutCase.press('Enter')
+      await focused(page, 'project-story')
+      await page.goBack()
+      await focused(page, 'project-link-kala-chemie')
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, caseEntryScroll)
+      assert.equal(page.url(), `${treatedAbout}#contact`)
     } finally {
       await page.close()
     }
