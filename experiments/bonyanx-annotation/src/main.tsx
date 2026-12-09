@@ -15,6 +15,7 @@ const isAbout = document.body.dataset.page === 'about'
 const isProject = document.body.dataset.page === 'project'
 const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
+const caseContributionShortcut = isProject && query.get('case-jump') === 'contribution'
 const revealAnnotation = query.get('annotation') === 'reveal'
 const abilityLabels = query.get('labels') === 'abilities'
 const journey = query.get('journey')
@@ -286,12 +287,15 @@ function ProjectStory() {
         <p className="label">{project.role}{project.date && ` · ${project.date}`}</p>
         <h1 id="project-story" tabIndex={-1}>{project.name}<span className="dot">.</span></h1>
         <p className="home-lead">{project.story.title}</p>
+        {caseContributionShortcut && (
+          <a id="case-contribution-link" className="action case-contribution-link" href="#project-contribution">Jump to my contribution</a>
+        )}
       </section>
       <section className="home-section" aria-labelledby="project-brief">
         <h2 id="project-brief">The brief</h2><p>{project.story.problem}</p>
       </section>
       <section className="home-section" aria-labelledby="project-contribution">
-        <h2 id="project-contribution">My contribution</h2><p>{project.story.contribution}</p>
+        <h2 id="project-contribution" tabIndex={-1}>My contribution</h2><p>{project.story.contribution}</p>
       </section>
       <section className="home-section" aria-labelledby="project-lesson">
         <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>
@@ -303,37 +307,47 @@ function ProjectStory() {
 
 function App() {
   useLayoutEffect(() => {
-    if (!isAbout) return
+    const targetId = isAbout ? 'contact' : caseContributionShortcut ? 'project-contribution' : null
+    if (!targetId) return
 
-    let previousHash = location.hash
-    const syncContact = () => {
+    const shortcut = caseContributionShortcut ? document.getElementById('case-contribution-link') : null
+    let shortcutScroll: number | undefined
+    const rememberShortcut = () => { shortcutScroll = scrollY }
+    const targetHash = `#${targetId}`
+    const syncSection = (event: HashChangeEvent) => {
       const hash = location.hash
-      if (hash === '#contact') {
-        const heading = document.getElementById('contact')
+      const previousHash = new URL(event.oldURL).hash
+      if (hash === targetHash) {
+        const heading = document.getElementById(targetId)
         if (heading) {
           heading.focus({ preventScroll: true })
           const { top, bottom } = heading.getBoundingClientRect()
           if (top < 0 || bottom > innerHeight) heading.scrollIntoView()
         }
-      } else if (!hash && previousHash === '#contact') {
-        document.querySelector<HTMLAnchorElement>('.site-nav a[href="#contact"]')?.focus({ preventScroll: true })
+      } else if (previousHash === targetHash && (!hash || (caseContributionShortcut && hash === '#project-story'))) {
+        const source = isAbout ? '.site-nav a[href="#contact"]' : '#case-contribution-link'
+        document.querySelector<HTMLAnchorElement>(source)?.focus({ preventScroll: true })
+        if (shortcutScroll !== undefined) scrollTo(0, shortcutScroll)
       }
-      previousHash = hash
     }
 
-    addEventListener('hashchange', syncContact)
-    return () => removeEventListener('hashchange', syncContact)
+    shortcut?.addEventListener('click', rememberShortcut)
+    addEventListener('hashchange', syncSection)
+    return () => {
+      shortcut?.removeEventListener('click', rememberShortcut)
+      removeEventListener('hashchange', syncSection)
+    }
   }, [])
 
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
     // The browser can restore before the client-rendered page reaches its full height.
-    // About also uses native restoration for its same-document Contact link.
-    if (!isAbout) history.scrollRestoration = 'manual'
-    const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav'
+    // Keep native scroll restoration for the case and About section jumps.
+    if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
+    const historyLink = '[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link'
     const fragmentTarget = document.getElementById(location.hash.slice(1))
-    const headingTarget = isCase ? 'services-detail' : isProject ? 'project-story' : isAbout ? 'contact' : null
+    const headingTargets = isCase ? ['services-detail'] : isProject ? ['project-story', 'project-contribution'] : isAbout ? ['contact'] : []
     const rememberScroll = () => {
       history.replaceState({
         ...history.state,
@@ -345,8 +359,8 @@ function App() {
       const position = history.state?.portfolioScroll
       const link = document.getElementById(history.state?.portfolioProjectLink ?? '')
       if (link?.matches(historyLink)) link.focus({ preventScroll: true })
-      else if (headingTarget && location.hash === `#${headingTarget}`) {
-        document.getElementById(headingTarget)?.focus({ preventScroll: true })
+      else if (headingTargets.includes(location.hash.slice(1))) {
+        document.getElementById(location.hash.slice(1))?.focus({ preventScroll: true })
       }
       if (typeof position === 'number') scrollTo(0, position)
     }
@@ -362,7 +376,7 @@ function App() {
     } else if (fragmentTarget?.matches('[data-project-link]')) {
       fragmentTarget.focus({ preventScroll: true })
       fragmentTarget.scrollIntoView({ block: 'center' })
-    } else if (fragmentTarget && (fragmentTarget.id === headingTarget || fragmentTarget.id === 'work' || fragmentTarget.id === 'home-story')) {
+    } else if (fragmentTarget && (headingTargets.includes(fragmentTarget.id) || (isHome && ['work', 'home-story'].includes(fragmentTarget.id)))) {
       fragmentTarget.focus({ preventScroll: true })
       fragmentTarget.scrollIntoView()
     }
