@@ -227,3 +227,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Return from the public BonyanX example](runs/2026-12-10-0100.md)
 
 [Show the Selected work cue before React loads](runs/2026-12-10-0200.md)
+
+[Keep the reader's place while React loads](runs/2026-12-10-0300.md)

@@ -344,7 +344,7 @@ function ProjectStory() {
   )
 }
 
-function App() {
+function App({ initialLink }: { initialLink?: { id: string; scroll: number } }) {
   useLayoutEffect(() => {
     const targetId = isAbout ? 'contact' : caseContributionShortcut ? contributionId : null
     const targetHash = targetId ? `#${targetId}` : null
@@ -450,7 +450,12 @@ function App() {
     addEventListener('pagehide', rememberPageExit)
     addEventListener('pageshow', restoreHistoryPage)
 
-    if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
+    // A visitor may have reached a link in the prerendered page while the bundle loaded.
+    const focusedLink = initialLink && document.getElementById(initialLink.id)
+    if (initialLink && focusedLink instanceof HTMLAnchorElement) {
+      focusedLink.focus({ preventScroll: true })
+      scrollTo(0, initialLink.scroll)
+    } else if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
       void document.fonts.ready.then(restoreScroll)
     } else if (fragmentTarget?.matches('[data-project-link]')) {
       fragmentTarget.focus({ preventScroll: true })
@@ -466,10 +471,13 @@ function App() {
       removeEventListener('pagehide', rememberPageExit)
       removeEventListener('pageshow', restoreHistoryPage)
     }
-  }, [])
+  }, [initialLink])
 
   const Page = isCase ? CaseStudy : isProject ? ProjectStory : isWork ? Work : isAbout ? About : Home
   return <><Header /><Page /></>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const root = document.getElementById('root')!
+const activeLink = document.activeElement?.closest<HTMLAnchorElement>('#root a[id]')
+const initialLink = activeLink ? { id: activeLink.id, scroll: scrollY } : undefined
+createRoot(root).render(<App initialLink={initialLink} />)

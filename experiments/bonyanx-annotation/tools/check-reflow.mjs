@@ -27,6 +27,30 @@ try {
     assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), 'compact')
     assert.equal(await beforeApp.locator('html').getAttribute('data-case-layout'), 'reading')
     console.log('The case selects its title and reading layout before the application bundle runs.')
+
+    const appBundle = '**/assets/main-*.js'
+    await beforeApp.unroute(appBundle)
+    const { promise: waitForReader, resolve: finishLoading } = Promise.withResolvers()
+    await beforeApp.route(appBundle, async route => {
+      await waitForReader
+      await route.continue()
+    })
+    try {
+      await beforeApp.goto(`${base}/index.html#work`, { waitUntil: 'commit' })
+      const caseLink = beforeApp.locator('#case-link')
+      await caseLink.waitFor()
+      await beforeApp.waitForFunction(() => document.fonts.status === 'loaded')
+      await caseLink.focus()
+      const readingPosition = await beforeApp.evaluate(() => scrollY)
+      finishLoading()
+      await beforeApp.waitForLoadState('load')
+      await beforeApp.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert(await caseLink.evaluate(link => link === document.activeElement))
+      assert(await beforeApp.evaluate(y => Math.abs(y - scrollY) <= 1, readingPosition))
+    } finally {
+      finishLoading()
+    }
+    console.log('Focus and scroll stay on the case link when the application bundle finishes loading.')
   } finally {
     await beforeApp.close()
   }
