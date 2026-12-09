@@ -132,6 +132,28 @@ try {
       }
       console.log(`${width}px: Back restores the case footer link and scroll after Next project and Contact`)
 
+      const directoryVariant = `${base}/work/index.html?layout=grid&link=title`
+      await page.goto(directoryVariant)
+      const featuredTitle = page.getByRole('link', { name: 'BonyanX', exact: true })
+      if (touch) await featuredTitle.tap()
+      else await featuredTitle.press('Enter')
+      await focused(page, 'services-detail')
+      for (const [path] of directCases.slice(1)) {
+        const next = page.locator('#case-next[href*="layout=grid&link=title"]')
+        if (touch) await next.tap()
+        else await next.press('Enter')
+        await page.waitForURL(`${base}${path}?from=case&layout=grid&link=title#project-story`)
+        await focused(page, 'project-story')
+      }
+      const viewProjects = page.locator('#case-return[href*="layout=grid&link=title"]')
+      if (touch) await viewProjects.tap()
+      else await viewProjects.press('Enter')
+      await page.waitForURL(`${directoryVariant}#project-link-toolgostar`)
+      await featuredTitle.waitFor()
+      await focused(page, 'project-link-toolgostar')
+      assert.equal(await page.locator('#project-link-toolgostar').innerText(), 'ToolGostar')
+      console.log(`${width}px: Next project preserves the grid and title links through all five cases and back to the directory`)
+
       const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
       const treatedAbout = `${base}/about/index.html${aboutTreatment}`
       const contactLinks = [
