@@ -18,6 +18,7 @@ const query = new URLSearchParams(location.search)
 const contributionId = isCase ? 'contribution' : 'project-contribution'
 const caseContributionShortcut = (isCase || isProject) && query.get('case-jump') === 'contribution'
 const caseEvidenceLink = isCase && caseContributionShortcut && query.get('case-evidence') === 'link'
+const showCaseArrival = Boolean(document.documentElement.dataset.caseArrival)
 const revealAnnotation = query.get('annotation') === 'reveal'
 const abilityLabels = query.get('labels') === 'abilities'
 const journey = query.get('journey')
@@ -259,6 +260,19 @@ function ContributionShortcut() {
   return <a id="case-contribution-link" className="action case-contribution-link" href={`#${contributionId}`} onClick={rememberCaseJump}>Jump to my contribution</a>
 }
 
+function ContributionHeading() {
+  const [arrived, setArrived] = useState(() => showCaseArrival && location.hash === `#${contributionId}`)
+
+  useLayoutEffect(() => {
+    if (!showCaseArrival) return
+    const syncArrival = () => setArrived(location.hash === `#${contributionId}`)
+    addEventListener('hashchange', syncArrival)
+    return () => removeEventListener('hashchange', syncArrival)
+  }, [])
+
+  return <h2 id={contributionId} className="contribution-heading" data-case-arrived={arrived ? '' : undefined} tabIndex={-1}>My contribution</h2>
+}
+
 function CaseStudy() {
   const showRoleAtServices = query.get('role') !== 'opening'
 
@@ -285,7 +299,7 @@ function CaseStudy() {
         <ServicesDetail />
       </section>
       <section className="home-section" aria-labelledby="contribution">
-        <h2 id="contribution" tabIndex={-1}>My contribution</h2>
+        <ContributionHeading />
         <div>
           <p>I worked on page structure, visual design, navigation, content, and search engine optimization. The goal was to make the site easy to use while keeping BonyanX’s visual identity recognizable.</p>
           {caseEvidenceLink && (
@@ -314,7 +328,8 @@ function ProjectStory() {
         <h2 id="project-brief">The brief</h2><p>{project.story.problem}</p>
       </section>
       <section className="home-section" aria-labelledby="project-contribution">
-        <h2 id="project-contribution" tabIndex={-1}>My contribution</h2><p>{project.story.contribution}</p>
+        <ContributionHeading />
+        <p>{project.story.contribution}</p>
       </section>
       <section className="home-section" aria-labelledby="project-lesson">
         <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>

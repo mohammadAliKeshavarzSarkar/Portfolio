@@ -230,6 +230,19 @@ try {
       await focused(page, 'services-detail')
       console.log(`${width}px: BonyanX's two jumps restore the right focus and scroll through the repeated services fragment`)
 
+      for (const [path, target] of [
+        ['/case/index.html', 'contribution'],
+        ['/work/kala-chemie.html', 'project-contribution'],
+      ]) {
+        await page.goto(`${base}${path}?case-arrival=settle#${target}`)
+        await focused(page, target)
+        const marker = await page.locator(`#${target}`).evaluate(heading => {
+          const cue = getComputedStyle(heading, '::before')
+          return [cue.content, cue.animationName]
+        })
+        assert.deepEqual(marker, ['""', reducedMotion === 'reduce' ? 'none' : 'mark-home-arrival'])
+      }
+
       const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
       const treatedAbout = `${base}/about/index.html${aboutTreatment}`
       const contactLinks = [

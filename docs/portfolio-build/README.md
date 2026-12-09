@@ -211,3 +211,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [BonyanX contribution shortcut and keyboard and touch checks](runs/2026-12-09-1700.md)
 
 [BonyanX services example link and history comparison](runs/2026-12-09-1800.md)
+
+[Restore the marker on shared contribution links](runs/2026-12-09-1900.md)
