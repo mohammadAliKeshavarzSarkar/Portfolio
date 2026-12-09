@@ -201,3 +201,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [All projects reader test](directory-reader-test.md) · [Scripted rehearsal](runs/2026-12-09-1300.md)
 
 [Manual case contribution shortcut](runs/2026-12-09-manual-case-contribution-shortcut.md)
+
+[Compare a static marker when opening My contribution](runs/2026-12-09-1400.md)

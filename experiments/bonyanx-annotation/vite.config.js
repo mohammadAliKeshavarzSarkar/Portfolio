@@ -19,6 +19,7 @@ export default defineConfig({
           const caseLayout = options.get('case-layout');
           if (caseType === 'display' || caseType === 'compact') root.dataset.caseType = caseType;
           if (caseLayout === 'reading' || caseLayout === 'wide') root.dataset.caseLayout = caseLayout;
+          if (options.get('case-arrival') === 'mark') root.dataset.caseArrival = 'mark';
         }`,
         injectTo: 'head-prepend',
       }]
