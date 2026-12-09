@@ -113,6 +113,36 @@ try {
       }
       assert.deepEqual(pageErrors, [])
       console.log(`${width}px: all five source-free cases lead to their entries in All projects`)
+
+      const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
+      const treatedAbout = `${base}/about/index.html${aboutTreatment}`
+      const contactLinks = [
+        page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Contact', exact: true }),
+        page.getByRole('navigation', { name: 'Case navigation' }).getByRole('link', { name: 'Get in touch', exact: true }),
+      ]
+      for (const contact of contactLinks) {
+        await page.goto(treatedAbout)
+        const projectLink = page.getByRole('link', { name: 'Read the Kala Chemie case', exact: true })
+        if (touch) await projectLink.tap()
+        else await projectLink.press('Enter')
+        await focused(page, 'project-story')
+        await page.waitForFunction(url => [...document.links].some(link => link.href === url), `${treatedAbout}#contact`)
+        if (touch) await contact.tap()
+        else await contact.press('Enter')
+        await page.waitForURL(`${treatedAbout}#contact`)
+        await focused(page, 'contact')
+        assert.equal(await page.locator('.contact-signature p').textContent(), 'Mohammad Ali Keshavarz')
+        await page.keyboard.press('Tab')
+        assert(await page.getByRole('link', { name: 'Connect on LinkedIn' }).evaluate(link => link === document.activeElement))
+      }
+
+      await page.goto(`${base}/work/kala-chemie.html`)
+      const [headerContact, footerContact] = contactLinks
+      for (const contact of [headerContact, footerContact]) {
+        assert.equal(new URL(await contact.getAttribute('href'), page.url()).href, `${base}/about/index.html#contact`)
+      }
+      assert.deepEqual(pageErrors, [])
+      console.log(`${width}px: About's Kala Chemie case preserves the preview in both Contact links; direct entries use default Contact`)
     } finally {
       await page.close()
     }

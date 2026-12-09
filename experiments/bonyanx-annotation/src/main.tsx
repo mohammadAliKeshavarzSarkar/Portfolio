@@ -27,10 +27,18 @@ const portrait = readPortrait(query.get('portrait'))
 const homePortrait = splitIntro && portrait === 'editorial' ? portrait : undefined
 const aboutInk = query.get('surface') === 'ink'
 
+const aboutCase = isProject && document.body.dataset.project === 'kala-chemie' && query.get('from') === 'about'
+const aboutOptions = new URLSearchParams()
+if (isAbout || aboutCase) {
+  if (portrait) aboutOptions.set('portrait', portrait)
+  if (aboutInk) aboutOptions.set('surface', 'ink')
+  if (query.get('signature') === 'name') aboutOptions.set('signature', 'name')
+}
+const aboutUrl = `${isHome ? './' : '../'}about/index.html${aboutOptions.size ? `?${aboutOptions}` : ''}`
+
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
   const workUrl = isHome ? './work/index.html' : '../work/index.html'
-  const aboutUrl = isHome ? './about/index.html' : '../about/index.html'
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -193,12 +201,7 @@ function CaseReturn({ id }: { id: string }) {
     return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
-    const options = new URLSearchParams()
-    if (portrait) options.set('portrait', portrait)
-    if (aboutInk) options.set('surface', 'ink')
-    if (query.get('signature') === 'name') options.set('signature', 'name')
-    const treatment = options.size ? `?${options}` : ''
-    return <a className="return-link" href={`../about/index.html${treatment}#${projectLinkId(id)}`}>Back to About</a>
+    return <a className="return-link" href={`${aboutUrl}#${projectLinkId(id)}`}>Back to About</a>
   }
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const params = new URLSearchParams()
@@ -227,7 +230,7 @@ function CaseNavigation({ id }: { id: string }) {
       {next && (
         <a className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
       )}
-      <a className="action" href="../about/index.html#contact">Get in touch</a>
+      <a className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
     </nav>
   )
 }
