@@ -223,3 +223,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Preserve the shared case history entry in WebKit](runs/2026-12-09-2300.md)
 
 [Restore focus to Contact me on Home](runs/2026-12-10-0000.md)
+
+[Return from the public BonyanX example](runs/2026-12-10-0100.md)

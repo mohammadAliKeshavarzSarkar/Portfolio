@@ -268,6 +268,23 @@ try {
       await focused(page, 'services-detail')
       console.log(`${width}px: BonyanX's two jumps restore the right focus and scroll through the repeated services fragment`)
 
+      await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
+      const caseSource = page.locator('#case-source')
+      const sourceUrl = 'https://bonyanx.com/'
+      await page.route(sourceUrl, route => route.fulfill({
+        body: '<h1 id="services">Public services fixture</h1>',
+        contentType: 'text/html',
+      }))
+      await caseSource.scrollIntoViewIfNeeded()
+      const sourceScroll = await page.evaluate(() => scrollY)
+      if (touch) await caseSource.tap()
+      else await caseSource.press('Enter')
+      await page.waitForURL(`${sourceUrl}#services`)
+      await page.goBack()
+      await page.waitForURL(evidenceUrl)
+      await focused(page, 'case-source')
+      await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, sourceScroll)
+
       for (const [path, target] of [
         ['/case/index.html', 'contribution'],
         ['/work/kala-chemie.html', 'project-contribution'],

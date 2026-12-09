@@ -396,19 +396,19 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const contactLinks = '#contact-nav, #home-contact-link, #case-contact, #contact-link'
-    const historyLink = `[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${contactLinks}`
+    const departureLinks = '#contact-nav, #home-contact-link, #case-contact, #contact-link, #case-source'
+    const historyLink = `[data-project-link], .case-navigation a[id], #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     headingTargets.push('main')
-    let contactDeparture: string | undefined
+    let departureLink: string | undefined
     const rememberScroll = () => {
       const activeLink = document.activeElement?.matches(historyLink) ? document.activeElement.id : null
       history.replaceState({
         ...history.state,
         portfolioLocation: location.href,
         portfolioScroll: scrollY,
-        portfolioProjectLink: contactDeparture ?? activeLink,
+        portfolioProjectLink: departureLink ?? activeLink,
       }, '')
     }
     const rememberPageExit = () => {
@@ -417,12 +417,12 @@ function App() {
       if (savedLocation && savedLocation !== location.href) return
       rememberScroll()
     }
-    const rememberContactDeparture = (event: globalThis.MouseEvent) => {
+    const rememberDeparture = (event: globalThis.MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(contactLinks)
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(departureLinks)
       if (!link || link.getAttribute('href') === '#contact') return
       // Record the originating link before an external page opens or a tap leaves focus on the document.
-      contactDeparture = link.id
+      departureLink = link.id
       rememberScroll()
     }
     const restoreScroll = () => {
@@ -436,7 +436,7 @@ function App() {
     }
     let restoreFocusFrame = 0
     const restoreHistoryPage = (event: PageTransitionEvent) => {
-      contactDeparture = undefined
+      departureLink = undefined
       if (event.persisted) restoreScroll()
       if (event.persisted || navigation?.type === 'back_forward') {
         // Native history focus can run after the app has restored a link.
@@ -446,7 +446,7 @@ function App() {
       }
     }
 
-    document.addEventListener('click', rememberContactDeparture)
+    document.addEventListener('click', rememberDeparture)
     addEventListener('pagehide', rememberPageExit)
     addEventListener('pageshow', restoreHistoryPage)
 
@@ -462,7 +462,7 @@ function App() {
 
     return () => {
       cancelAnimationFrame(restoreFocusFrame)
-      document.removeEventListener('click', rememberContactDeparture)
+      document.removeEventListener('click', rememberDeparture)
       removeEventListener('pagehide', rememberPageExit)
       removeEventListener('pageshow', restoreHistoryPage)
     }
