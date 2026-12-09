@@ -114,6 +114,24 @@ try {
       assert.deepEqual(pageErrors, [])
       console.log(`${width}px: all five source-free cases lead to their entries in All projects`)
 
+      for (const [path, linkId, nextFocus] of [
+        ['/case/index.html?from=work#services-detail', 'case-next', 'project-story'],
+        ['/work/kala-chemie.html?from=case#project-story', 'case-contact', 'contact'],
+      ]) {
+        await page.goto(base + path)
+        const link = page.locator(`#${linkId}`)
+        await page.evaluate(() => document.fonts.ready)
+        await link.scrollIntoViewIfNeeded()
+        const initialY = await page.evaluate(() => scrollY)
+        if (touch) await link.tap()
+        else await link.press('Enter')
+        await focused(page, nextFocus)
+        await page.goBack()
+        await focused(page, linkId)
+        await page.waitForFunction(y => Math.abs(scrollY - y) <= 1, initialY)
+      }
+      console.log(`${width}px: Back restores the case footer link and scroll after Next project and Contact`)
+
       const aboutTreatment = '?portrait=studio&surface=ink&signature=name'
       const treatedAbout = `${base}/about/index.html${aboutTreatment}`
       const contactLinks = [

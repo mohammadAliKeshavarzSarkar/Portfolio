@@ -25,6 +25,7 @@ try {
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   const rendered = []
+  const canonicalUrls = []
 
   for (const entry of entries) {
     const file = resolve(buildDir, entry)
@@ -34,6 +35,13 @@ try {
     const response = await page.goto(`${origin}/${url}`)
     assert(response?.ok(), `Could not load ${entry}`)
     await page.locator('#root main h1').waitFor()
+    const canonicalHref = await page.locator('link[rel="canonical"]').getAttribute('href')
+    assert(canonicalHref, `Missing canonical URL in ${entry}`)
+    const canonical = new URL(canonicalHref)
+    const expectedPath = entry === 'index.html' ? '/' : `/${url}`
+    assert(canonical.protocol === 'https:' && canonical.pathname === expectedPath && !canonical.search && !canonical.hash,
+      `Canonical URL does not match the public route for ${entry}`)
+    canonicalUrls.push(canonical)
     const markup = await page.locator('#root').innerHTML()
     assert.deepEqual(errors, [], `Rendering failed for ${entry}`)
     // Asset imports can resolve to the temporary preview server during rendering.
@@ -42,7 +50,18 @@ try {
     rendered.push({ file, html: html.replace(shell, () => `<div id="root">${portableMarkup}</div>`) })
   }
 
+  const publicOrigin = canonicalUrls[0].origin
+  assert(canonicalUrls.every(url => url.origin === publicOrigin), 'Canonical URLs must share a public host')
   for (const entry of rendered) await writeFile(entry.file, entry.html)
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...canonicalUrls.map(url => `  <url><loc>${url.href}</loc></url>`),
+    '</urlset>',
+    '',
+  ].join('\n')
+  await writeFile(resolve(buildDir, 'sitemap.xml'), sitemap)
+  await writeFile(resolve(buildDir, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${publicOrigin}/sitemap.xml\n`)
   console.log(`Rendered ${rendered.length} portfolio pages into ${buildDir}`)
 } finally {
   await browser?.close()

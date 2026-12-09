@@ -198,10 +198,10 @@ function CaseReturn({ id }: { id: string }) {
   // Older Home comparisons carried their treatment in the URL without a source.
   const directEntry = !from && !abilityLabels && !homeJourney
   if (from === 'case' || directEntry) {
-    return <a className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
+    return <a id="case-return" className="return-link" href={`../work/index.html#${projectLinkId(id)}`}>View all projects</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
-    return <a className="return-link" href={`${aboutUrl}#${projectLinkId(id)}`}>Back to About</a>
+    return <a id="case-return" className="return-link" href={`${aboutUrl}#${projectLinkId(id)}`}>Back to About</a>
   }
   const destination = from === 'work' ? '../work/index.html' : '../index.html'
   const params = new URLSearchParams()
@@ -218,7 +218,7 @@ function CaseReturn({ id }: { id: string }) {
   const treatment = params.size ? `?${params}` : ''
   const label = from === 'work' ? 'Back to all projects' : id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
 
-  return <a className="return-link" href={`${destination}${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
+  return <a id="case-return" className="return-link" href={`${destination}${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
 }
 
 function CaseNavigation({ id }: { id: string }) {
@@ -229,9 +229,9 @@ function CaseNavigation({ id }: { id: string }) {
     <nav className="case-navigation" aria-label="Case navigation">
       <CaseReturn id={id} />
       {next && (
-        <a className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
+        <a id="case-next" className="action" href={projectHref(next, 'case')}>Next project · {next.name}</a>
       )}
-      <a className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
+      <a id="case-contact" className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
     </nav>
   )
 }
@@ -256,7 +256,7 @@ function CaseStudy() {
             <p id="services-role"><strong>My role:</strong> UI/UX design and front-end development for the BonyanX website.</p>
           )}
           <p>The company’s services page gives automating repetitive work as an example of how its AI offering can be used.</p>
-          <a className="action" href={servicesUrl}>See the services on BonyanX</a>
+          <a id="case-source" className="action" href={servicesUrl}>See the services on BonyanX</a>
         </div>
         <ServicesDetail />
       </section>
@@ -321,31 +321,26 @@ function App() {
   useLayoutEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
 
-    if (isCase || isProject) {
-      const targetId = isCase ? 'services-detail' : 'project-story'
-      if (location.hash === `#${targetId}`) {
-        const heading = document.getElementById(targetId)
-        heading?.focus({ preventScroll: true })
-        heading?.scrollIntoView()
-      }
-      return
-    }
-
     // The browser can restore before the client-rendered page reaches its full height.
     // About also uses native restoration for its same-document Contact link.
     if (!isAbout) history.scrollRestoration = 'manual'
+    const historyLink = '[data-project-link], .case-navigation a[id], #case-source'
+    const fragmentTarget = document.getElementById(location.hash.slice(1))
+    const headingTarget = isCase ? 'services-detail' : isProject ? 'project-story' : isAbout ? 'contact' : null
     const rememberScroll = () => {
       history.replaceState({
         ...history.state,
         portfolioScroll: scrollY,
-        portfolioProjectLink: document.activeElement?.matches('[data-project-link]') ? document.activeElement.id : null,
+        portfolioProjectLink: document.activeElement?.matches(historyLink) ? document.activeElement.id : null,
       }, '')
     }
     const restoreScroll = () => {
       const position = history.state?.portfolioScroll
       const link = document.getElementById(history.state?.portfolioProjectLink ?? '')
-      if (link?.matches('[data-project-link]')) link.focus({ preventScroll: true })
-      else if (isAbout && location.hash === '#contact') document.getElementById('contact')?.focus({ preventScroll: true })
+      if (link?.matches(historyLink)) link.focus({ preventScroll: true })
+      else if (headingTarget && location.hash === `#${headingTarget}`) {
+        document.getElementById(headingTarget)?.focus({ preventScroll: true })
+      }
       if (typeof position === 'number') scrollTo(0, position)
     }
     const restoreCachedPage = (event: PageTransitionEvent) => {
@@ -355,17 +350,14 @@ function App() {
     addEventListener('pagehide', rememberScroll)
     addEventListener('pageshow', restoreCachedPage)
 
-    if (navigation?.type === 'back_forward') {
+    if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
       void document.fonts.ready.then(restoreScroll)
-    } else {
-      const target = document.getElementById(location.hash.slice(1))
-      if (target?.matches('[data-project-link]')) {
-        target.focus({ preventScroll: true })
-        target.scrollIntoView({ block: 'center' })
-      } else if (target?.id === 'work' || target?.id === 'home-story' || (isAbout && target?.id === 'contact')) {
-        target.focus({ preventScroll: true })
-        target.scrollIntoView()
-      }
+    } else if (fragmentTarget?.matches('[data-project-link]')) {
+      fragmentTarget.focus({ preventScroll: true })
+      fragmentTarget.scrollIntoView({ block: 'center' })
+    } else if (fragmentTarget && (fragmentTarget.id === headingTarget || fragmentTarget.id === 'work' || fragmentTarget.id === 'home-story')) {
+      fragmentTarget.focus({ preventScroll: true })
+      fragmentTarget.scrollIntoView()
     }
 
     return () => {
