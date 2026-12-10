@@ -241,3 +241,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Verify static release at the root and under GitHub Pages](runs/2026-12-10-0800.md)
 
 [Compare a published site with its expected build](runs/2026-12-10-0900.md)
+
+[Run the full case navigation checks under the GitHub Pages path](runs/2026-12-10-1000.md)

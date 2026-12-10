@@ -30,14 +30,23 @@ async function focused(page, id) {
   await page.waitForFunction(target => document.activeElement?.id === target, id)
 }
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
+const [siteUrl] = process.argv.slice(2)
+assert(!siteUrl || URL.canParse(siteUrl), 'Pass the site URL after npm run test:case-return --')
+const server = siteUrl ? null : await preview({ preview: { host: '127.0.0.1', port: 0 } })
 let browser
 try {
-  const address = server.httpServer.address()
-  assert(address && typeof address !== 'string')
-  const base = `http://127.0.0.1:${address.port}`
+  const address = server?.httpServer.address()
+  assert(!server || (address && typeof address !== 'string'), 'Vite preview needs a TCP port')
+  const target = new URL(siteUrl ?? `http://127.0.0.1:${address.port}`)
+  assert(
+    ['https:', 'http:'].includes(target.protocol) && !target.username && !target.password
+      && !target.search && !target.hash,
+    'Use a site URL without credentials, a query, or a fragment',
+  )
+  const base = target.href.replace(/\/$/, '')
+  const basePath = target.pathname.replace(/\/$/, '')
   browser = await engine.launch({ executablePath })
-  console.log(`${engineName} ${browser.version()}`)
+  console.log(`${engineName} ${browser.version()} at ${target.href}`)
 
   for (const { width, height, touch, reducedMotion } of profiles) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: touch, reducedMotion })
@@ -110,7 +119,7 @@ try {
         await page.getByRole('link', { name: returnLabel, exact: true }).press('Enter')
         await focused(page, 'case-link')
         const destination = new URL(page.url())
-        assert.equal(destination.pathname, returnPath)
+        assert.equal(destination.pathname, basePath + returnPath)
         assert.equal(destination.search, returnQuery)
         assert.equal(destination.hash, '#case-link')
         assert(await link.evaluate(element => {
@@ -424,5 +433,5 @@ try {
   console.log('Direct Home fragments and same-page history keep the destination visible and focused.')
 } finally {
   await browser?.close()
-  await server.close()
+  await server?.close()
 }
