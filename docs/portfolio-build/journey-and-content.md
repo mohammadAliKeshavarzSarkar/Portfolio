@@ -16,7 +16,7 @@ The writing draws on the [professional experience record](../professional-experi
 
 The production build passed. In Chromium, Home and Work exposed all five links at 320, 390, and 1440 CSS px. Across 30 visits, each link opened the appropriate detail and focused its heading. Browser Back from Home restored the originating link and scroll position. Explicit returns to Work focused the correct link. The 390 px profile used emulated touch and reduced motion.
 
-The reflow check covers the nine entry URLs at five widths and two root font sizes, or 90 checks. The earlier BonyanX return check also passed for Home, reveal Home, and Work. The revised page is longer, so future scroll timing measurements should identify the tested commit and sweep range.
+The initial reflow check covered nine entry URLs at five widths and two root font sizes. The release candidate passed 560 combinations across 28 default and comparison routes, five widths, two text sizes, and two spacing settings. The first-time reader pilot tracks whether people can explain the role, find evidence, and reach Contact independently. [Current release review](runs/2026-12-10-1800.md)
 
 [Desktop Home](evidence/expanded-journey/home-1440.png) · [Phone Home](evidence/expanded-journey/home-390.png)
 

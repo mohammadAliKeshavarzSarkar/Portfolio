@@ -259,3 +259,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Rebuild the release candidate and compare it with the public hosts](runs/2026-12-10-1600.md)
 
 [Compare cold phone-width loads before rollout](runs/2026-12-10-1700.md)
+
+[Review the release candidate, test coverage, and rollout checks](runs/2026-12-10-1800.md)
