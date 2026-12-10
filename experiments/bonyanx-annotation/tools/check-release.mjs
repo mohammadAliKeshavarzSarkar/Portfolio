@@ -35,9 +35,18 @@ const files = (await readdir(buildDir, { recursive: true, withFileTypes: true })
   .sort()
 assert(files.includes('index.html') && files.includes('sitemap.xml'), 'Run npm run build:static first')
 
-const results = await Promise.all(files.map(async file => {
+const targets = files.flatMap(file => {
   const path = file.split(sep).map(encodeURIComponent).join('/')
-  const url = new URL(file === 'index.html' ? './' : path, base)
+  const target = { file, path }
+  if (path === 'index.html' || path.endsWith('/index.html')) {
+    const directory = path.slice(0, -'index.html'.length) || './'
+    return [{ file, path: directory }, target]
+  }
+  return [target]
+})
+
+const results = await Promise.all(targets.map(async ({ file, path }) => {
+  const url = new URL(path, base)
   const local = await readFile(join(buildDir, file))
   try {
     const response = await fetch(url, {
@@ -47,24 +56,24 @@ const results = await Promise.all(files.map(async file => {
     })
     if (response.status !== 200) {
       await response.body?.cancel()
-      return { file, issue: `HTTP ${response.status}` }
+      return { path, issue: `HTTP ${response.status}` }
     }
     const expectedTypes = mediaTypes.get(extname(file))
     const contentType = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
     if (expectedTypes && !expectedTypes.includes(contentType)) {
       await response.body?.cancel()
-      return { file, issue: `unexpected Content-Type ${contentType || '(missing)'}` }
+      return { path, issue: `unexpected Content-Type ${contentType || '(missing)'}` }
     }
     if (!Buffer.from(await response.arrayBuffer()).equals(local)) {
-      return { file, issue: 'different bytes' }
+      return { path, issue: 'different bytes' }
     }
-    return { file }
+    return { path }
   } catch (error) {
-    return { file, issue: error.cause?.code ?? error.message }
+    return { path, issue: error.cause?.code ?? error.message }
   }
 }))
 
 const failures = results.filter(result => result.issue)
-for (const { file, issue } of failures) console.error(`${file} — ${issue}`)
-console.log(`${results.length - failures.length}/${results.length} built files match ${base.href}`)
+for (const { path, issue } of failures) console.error(`${path} — ${issue}`)
+console.log(`${results.length - failures.length}/${results.length} release URLs match ${base.href}`)
 process.exitCode = failures.length ? 1 : 0

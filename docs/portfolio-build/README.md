@@ -267,3 +267,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Make case titles and descriptions available to link previews](runs/2026-12-10-2000.md)
 
 [Verify HTTP response types for the portfolio and preview image](runs/2026-12-10-2100.md)
+
+[Verify directory URLs and explicit index links after deployment](runs/2026-12-10-2200.md)
