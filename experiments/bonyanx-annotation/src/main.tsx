@@ -344,7 +344,7 @@ function ProjectStory() {
   )
 }
 
-function App({ initialLink }: { initialLink?: { id: string; scroll: number } }) {
+function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }) {
   useLayoutEffect(() => {
     const targetId = isAbout ? 'contact' : caseContributionShortcut ? contributionId : null
     const targetHash = targetId ? `#${targetId}` : null
@@ -450,12 +450,13 @@ function App({ initialLink }: { initialLink?: { id: string; scroll: number } }) 
     addEventListener('pagehide', rememberPageExit)
     addEventListener('pageshow', restoreHistoryPage)
 
-    // A visitor may have reached a link in the prerendered page while the bundle loaded.
-    const focusedLink = initialLink && document.getElementById(initialLink.id)
-    if (initialLink && focusedLink instanceof HTMLAnchorElement) {
-      focusedLink.focus({ preventScroll: true })
-      scrollTo(0, initialLink.scroll)
-    } else if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
+    // A visitor may have reached a section or link before the bundle arrived.
+    const hasSavedHistory = navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number'
+    const focusedElement = initialFocus && document.getElementById(initialFocus.id)
+    if (initialFocus && focusedElement && (!hasSavedHistory || focusedElement instanceof HTMLAnchorElement)) {
+      focusedElement.focus({ preventScroll: true })
+      scrollTo(0, initialFocus.scroll)
+    } else if (hasSavedHistory) {
       void document.fonts.ready.then(restoreScroll)
     } else if (fragmentTarget?.matches('[data-project-link]')) {
       fragmentTarget.focus({ preventScroll: true })
@@ -471,13 +472,13 @@ function App({ initialLink }: { initialLink?: { id: string; scroll: number } }) 
       removeEventListener('pagehide', rememberPageExit)
       removeEventListener('pageshow', restoreHistoryPage)
     }
-  }, [initialLink])
+  }, [initialFocus])
 
   const Page = isCase ? CaseStudy : isProject ? ProjectStory : isWork ? Work : isAbout ? About : Home
   return <><Header /><Page /></>
 }
 
 const root = document.getElementById('root')!
-const activeLink = document.activeElement?.closest<HTMLAnchorElement>('#root a[id]')
-const initialLink = activeLink ? { id: activeLink.id, scroll: scrollY } : undefined
-createRoot(root).render(<App initialLink={initialLink} />)
+const activeElement = document.activeElement
+const initialFocus = activeElement?.matches('#root :is(a, [tabindex="-1"])[id]') ? { id: activeElement.id, scroll: scrollY } : undefined
+createRoot(root).render(<App initialFocus={initialFocus} />)
