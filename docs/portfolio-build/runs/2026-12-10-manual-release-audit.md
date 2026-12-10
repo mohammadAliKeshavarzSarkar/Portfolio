@@ -1,0 +1,15 @@
+# December 10 · Portfolio and public release review
+
+Reviewed Home, All projects, About and Contact, and the five case pages against the project and education records. The description of the BonyanX services page matches the public example, and its services anchor responds. The other cases distinguish the work described, the personal contribution, and what each project taught. The BonyanX case could be stronger with a specific attributed design decision, team credits, and a shareable artifact. [Project evidence](../project-evidence.md) · [Professional experience](../../professional-experience/README.md) · [Confirmed education](../../profile-reference/README.md) · [BonyanX services](https://bonyanx.com/#services)
+
+The same font, size, and weight were held constant while comparing heading letter spacing at 320, 390, 768, 1024, and 1440 CSS px. At 1440 px the Home heading rose from −9.6 px to −6.4 px of letter spacing and kept its two lines. The longer Poushesh Caspian and Ghahveh Khavarmiane titles gained a line at some widths and stayed within the layout. The repository README now leads with the portfolio and its build instructions. [Heading styles](../../../experiments/bonyanx-annotation/src/styles.css) · [Repository README](../../../README.md)
+
+## Local verification
+
+The eight-page static build, the Chromium case navigation suite, 280 reflow combinations at 100% and 200% text size, and the 23-file release check passed. In Chromium, 24 visits across 320, 390, and 1440 CSS px found no page errors, horizontal overflow, failed Inter loads, link boxes shorter than 24 CSS px, or axe-core 4.11.1 violations or incomplete checks under the selected WCAG A/AA rules. The earlier release also passed the full navigation suite in Chromium, Firefox, and WebKit under `/Portfolio/`. `npm audit` reported zero advisories for the locked dependencies. [Previous cross-browser verification](2026-12-10-1000.md)
+
+## Public release
+
+GitHub Pages built `2847086` from the reviewed source `542bbd8`. All 23 published files matched the build byte for byte. Chromium followed direct links into each of the five cases, checked the focused return links in All projects, and reached Contact at 390 and 1440 CSS px with reduced motion. The GitHub preview retains the existing Wasmer canonical URLs. [Live portfolio](https://mohammadalikeshavarzsarkar.github.io/Portfolio/) · [Source commit](https://github.com/mohammadAliKeshavarzSarkar/Portfolio/commit/542bbd8c729440c5696555769cf0a4298aa57d28) · [Pages commit](https://github.com/mohammadAliKeshavarzSarkar/Portfolio/commit/2847086acc144558dd77405cc75c26457a0687f0)
+
+The public ZIP downloaded successfully, passed the archive integrity check, and contains those same 23 files with `index.html` at its root for Wasmer's static preset. Wasmer still serves the earlier build and its sitemap returned HTTP 404. Physical-device, assistive-technology, and first-time reader checks remain open. [Verified ZIP](https://mohammadalikeshavarzsarkar.github.io/Portfolio/downloads/MAK-portfolio-542bbd8.zip) · [Wasmer site](https://mohammadalikeshavarz.wasmer.app/)
