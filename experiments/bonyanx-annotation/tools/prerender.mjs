@@ -15,7 +15,8 @@ if (publicBase) {
   if (!publicBase.pathname.endsWith('/')) publicBase.pathname += '/'
 }
 
-const markupUrl = url => url.href.replaceAll('&', '&amp;')
+const escapeMarkup = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+const markupUrl = url => escapeMarkup(url.href)
 const shell = '<div id="root"></div>'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 let browser
@@ -25,9 +26,12 @@ try {
   assert(address && typeof address !== 'string')
   const origin = `http://127.0.0.1:${address.port}`
   const buildDir = resolve(server.config.root, server.config.build.outDir)
-  const entries = (await readdir(buildDir, { recursive: true }))
-    .filter(file => file.endsWith('.html')).sort()
+  const builtFiles = await readdir(buildDir, { recursive: true })
+  const entries = builtFiles.filter(file => file.endsWith('.html')).sort()
   assert(entries.length, 'No built HTML pages found')
+  const previewPortraits = builtFiles.filter(file => /^editorial-portrait-960-[\w-]+\.webp$/.test(file.split(sep).at(-1)))
+  assert.equal(previewPortraits.length, 1, 'Expected one compiled editorial portrait for link previews')
+  const previewImagePath = previewPortraits[0].split(sep).map(encodeURIComponent).join('/')
 
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_BIN })
   const page = await browser.newPage()
@@ -57,6 +61,18 @@ try {
     sourceOrigins.add(canonical.origin)
     const publicUrl = publicBase ? new URL(expectedPath.slice(1), publicBase) : canonical
     canonicalUrls.push(publicUrl)
+    const title = await page.title()
+    const description = await page.locator('meta[name="description"]').getAttribute('content')
+    assert(title && description, `Missing title or description in ${entry}`)
+    const previewImageUrl = new URL(previewImagePath, publicBase ?? canonical.origin)
+    const previewTags = Object.entries({
+      'og:type': 'website',
+      'og:title': title,
+      'og:description': description,
+      'og:url': publicUrl.href,
+      'og:image': previewImageUrl.href,
+      'og:image:alt': 'Portrait of Mohammad Ali Keshavarz',
+    }).map(([property, value]) => `    <meta property="${property}" content="${escapeMarkup(value)}" />`)
     const markup = await page.locator('#root').innerHTML()
     assert.deepEqual(errors, [], `Rendering failed for ${entry}`)
     // Asset imports can resolve to the temporary preview server during rendering.
@@ -65,6 +81,7 @@ try {
     const sourceLink = `rel="canonical" href="${markupUrl(canonical)}"`
     assert(html.includes(sourceLink), `Canonical link could not be serialized for ${entry}`)
     const publishedHtml = html.replace(sourceLink, () => `rel="canonical" href="${markupUrl(publicUrl)}"`)
+      .replace(/^[ \t]*<\/head>/m, () => `${previewTags.join('\n')}\n  </head>`)
     rendered.push({ file, html: publishedHtml.replace(shell, () => `<div id="root">${portableMarkup}</div>`) })
   }
 
