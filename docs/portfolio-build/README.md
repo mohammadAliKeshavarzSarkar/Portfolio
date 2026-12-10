@@ -235,3 +235,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Start loading Inter earlier on About](runs/2026-12-10-0500.md)
 
 [Compare Home font delivery under a bandwidth limit](runs/2026-12-10-0600.md)
+
+[Compare About font delivery under a bandwidth limit](runs/2026-12-10-0700.md)
