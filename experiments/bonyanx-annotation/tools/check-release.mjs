@@ -1,7 +1,22 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
-import { join, relative, sep } from 'node:path'
+import { extname, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+const mediaTypes = new Map([
+  ['.html', ['text/html']],
+  ['.css', ['text/css']],
+  ['.js', [
+    'text/javascript', 'application/javascript', 'application/ecmascript',
+    'application/x-ecmascript', 'application/x-javascript', 'text/ecmascript',
+    'text/javascript1.0', 'text/javascript1.1', 'text/javascript1.2',
+    'text/javascript1.3', 'text/javascript1.4', 'text/javascript1.5',
+    'text/jscript', 'text/livescript', 'text/x-ecmascript', 'text/x-javascript',
+  ]],
+  ['.svg', ['image/svg+xml']],
+  ['.webp', ['image/webp']],
+  ['.xml', ['application/xml', 'text/xml']],
+])
 
 const [address] = process.argv.slice(2)
 assert(address && URL.canParse(address), 'Pass the site URL after npm run test:release --')
@@ -33,6 +48,12 @@ const results = await Promise.all(files.map(async file => {
     if (response.status !== 200) {
       await response.body?.cancel()
       return { file, issue: `HTTP ${response.status}` }
+    }
+    const expectedTypes = mediaTypes.get(extname(file))
+    const contentType = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
+    if (expectedTypes && !expectedTypes.includes(contentType)) {
+      await response.body?.cancel()
+      return { file, issue: `unexpected Content-Type ${contentType || '(missing)'}` }
     }
     if (!Buffer.from(await response.arrayBuffer()).equals(local)) {
       return { file, issue: 'different bytes' }

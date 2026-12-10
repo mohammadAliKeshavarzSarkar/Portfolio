@@ -265,3 +265,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Publish the merged accessibility fixes and prepare the Wasmer upload](runs/2026-12-10-1900.md)
 
 [Make case titles and descriptions available to link previews](runs/2026-12-10-2000.md)
+
+[Verify HTTP response types for the portfolio and preview image](runs/2026-12-10-2100.md)
