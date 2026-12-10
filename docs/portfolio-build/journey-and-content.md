@@ -23,3 +23,17 @@ The reflow check covers the nine entry URLs at five widths and two root font siz
 ## Sprint priorities
 
 Validate whether first-time visitors can explain the role and approach from Home, then compare the project entries for distinctiveness and evidence. Refine pacing and motion around those tasks. Keep meaning and navigation available with reduced motion. Add verified project artifacts when available and focus future iterations on typography, responsive composition, and interactions that direct attention.
+
+## First-time reader pilot on the live portfolio
+
+Give each reader a single task on their first visit to the default Home. For an initial pilot, use one independent reader for each task. Ask permission to take anonymous notes and let readers use their usual device, input method, and accessibility settings. Open the plain Home URL and read only the task prompt. [Live Home](https://mohammadalikeshavarzsarkar.github.io/Portfolio/)
+
+| Visitor | Prompt to read aloud | Facilitator reference |
+| --- | --- | --- |
+| Client | Your team needs to put a large product range online and keep it up to date. Find work that would help you decide whether to speak with Mohammad Ali. | Poushesh Caspian describes collaboration with the client and the staff who would maintain the catalog. |
+| Colleague | Another developer started a site, and you now need to add a page. Find work that shows how Mohammad Ali might approach that. | Kala Chemie describes tracing the inherited code and building the catalog page within its structure. |
+| Hiring manager | You need someone who can design and build a site that explains a technology company’s services. Find experience that would help you decide whether to interview Mohammad Ali. | BonyanX describes his website role and includes an example of the company’s service wording. |
+
+After the reader chooses a case, ask what work they would approach Mohammad Ali for, what he did on that project, and what on the page supports that answer. Then ask them to show how they would get in touch and where that link leads. End the task once they identify the destination.
+
+Keep a private note of the anonymous session ID, task, device and input, first navigation, first case, any help, the reader’s explanation of the role and contribution, and whether they found Contact without help. Record the reason for a plausible second case before scoring it. For BonyanX, record whether the reader attributes the services example to the company or to an individual. Share de-identified findings and keep the scripted checks timestamped in the run record. Completed first-time reader sessions **0**. [Evidence follow-ups](project-evidence.md#review-the-current-cases) · [Live rehearsal](runs/2026-12-10-1100.md)

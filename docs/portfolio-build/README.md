@@ -245,3 +245,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Run the full case navigation checks under the GitHub Pages path](runs/2026-12-10-1000.md)
 
 [Review the merged portfolio and refresh the public preview](runs/2026-12-10-manual-release-audit.md)
+
+[Prepare the first-time reader pilot and rehearse its live routes](runs/2026-12-10-1100.md)
