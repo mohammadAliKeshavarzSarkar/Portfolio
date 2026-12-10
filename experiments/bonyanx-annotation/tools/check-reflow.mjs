@@ -13,6 +13,12 @@ try {
   const beforeApp = await browser.newPage()
   try {
     await beforeApp.route('**/assets/main-*.js', route => route.abort())
+    await beforeApp.goto(`${base}/index.html#work`)
+    const marker = await beforeApp.locator('#work').evaluate(heading => {
+      const cue = getComputedStyle(heading, '::before')
+      return [cue.content, cue.animationName]
+    })
+    assert.deepEqual(marker, ['""', 'none'])
     const caseUrl = `${base}/work/ghahveh-khavarmiane.html`
     await beforeApp.goto(caseUrl)
     assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), null)
@@ -21,6 +27,35 @@ try {
     assert.equal(await beforeApp.locator('html').getAttribute('data-case-type'), 'compact')
     assert.equal(await beforeApp.locator('html').getAttribute('data-case-layout'), 'reading')
     console.log('The case selects its title and reading layout before the application bundle runs.')
+
+    const appBundle = '**/assets/main-*.js'
+    await beforeApp.unroute(appBundle)
+    for (const target of ['#case-link', '#work']) {
+      const { promise: waitForReader, resolve: finishLoading } = Promise.withResolvers()
+      await beforeApp.route(appBundle, async route => {
+        await waitForReader
+        await route.continue()
+      })
+      try {
+        await beforeApp.goto('about:blank')
+        await beforeApp.goto(`${base}/index.html#work`, { waitUntil: 'commit' })
+        const readingTarget = beforeApp.locator(target)
+        await readingTarget.waitFor()
+        await beforeApp.waitForFunction(() => document.fonts.status === 'loaded')
+        await readingTarget.focus()
+        if (target === '#work') await beforeApp.evaluate(() => scrollBy(0, 260))
+        const readingPosition = await beforeApp.evaluate(() => scrollY)
+        finishLoading()
+        await beforeApp.waitForLoadState('load')
+        await beforeApp.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+        assert(await readingTarget.evaluate(element => element === document.activeElement))
+        assert(await beforeApp.evaluate(y => Math.abs(y - scrollY) <= 1, readingPosition))
+      } finally {
+        finishLoading()
+        await beforeApp.unroute(appBundle)
+      }
+    }
+    console.log('The case link and Selected work keep focus and scroll when the application bundle finishes loading.')
   } finally {
     await beforeApp.close()
   }

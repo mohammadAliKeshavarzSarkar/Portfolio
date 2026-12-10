@@ -219,3 +219,27 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Main-content focus on shared links and browser history](runs/2026-12-09-2100.md)
 
 [Focus restoration through the shared case and Contact journey](runs/2026-12-09-2200.md)
+
+[Preserve the shared case history entry in WebKit](runs/2026-12-09-2300.md)
+
+[Restore focus to Contact me on Home](runs/2026-12-10-0000.md)
+
+[Return from the public BonyanX example](runs/2026-12-10-0100.md)
+
+[Show the Selected work cue before React loads](runs/2026-12-10-0200.md)
+
+[Keep the reader's place while React loads](runs/2026-12-10-0300.md)
+
+[Preserve scroll after the Selected work shortcut](runs/2026-12-10-0400.md)
+
+[Start loading Inter earlier on About](runs/2026-12-10-0500.md)
+
+[Compare Home font delivery under a bandwidth limit](runs/2026-12-10-0600.md)
+
+[Compare About font delivery under a bandwidth limit](runs/2026-12-10-0700.md)
+
+[Verify static release at the root and under GitHub Pages](runs/2026-12-10-0800.md)
+
+[Compare a published site with its expected build](runs/2026-12-10-0900.md)
+
+[Run the full case navigation checks under the GitHub Pages path](runs/2026-12-10-1000.md)

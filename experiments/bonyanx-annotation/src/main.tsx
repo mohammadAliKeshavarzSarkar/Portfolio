@@ -204,7 +204,7 @@ function Home() {
         <h2 id="home-contact">Get in touch</h2>
         <div>
           <p>If you’re planning a website or improving an interface, tell me what you’re working on.</p>
-          <a className="action" href="./about/index.html#contact">Contact me</a>
+          <a id="home-contact-link" className="action" href="./about/index.html#contact">Contact me</a>
         </div>
       </section>
     </main>
@@ -344,7 +344,7 @@ function ProjectStory() {
   )
 }
 
-function App() {
+function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }) {
   useLayoutEffect(() => {
     const targetId = isAbout ? 'contact' : caseContributionShortcut ? contributionId : null
     const targetHash = targetId ? `#${targetId}` : null
@@ -396,26 +396,33 @@ function App() {
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const contactLinks = '#contact-nav, #case-contact, #contact-link'
-    const historyLink = `[data-project-link], .case-navigation a[id], #case-source, #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${contactLinks}`
+    const departureLinks = '#contact-nav, #home-contact-link, #case-contact, #contact-link, #case-source'
+    const historyLink = `[data-project-link], .case-navigation a[id], #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     headingTargets.push('main')
-    let contactDeparture: string | undefined
+    let departureLink: string | undefined
     const rememberScroll = () => {
       const activeLink = document.activeElement?.matches(historyLink) ? document.activeElement.id : null
       history.replaceState({
         ...history.state,
+        portfolioLocation: location.href,
         portfolioScroll: scrollY,
-        portfolioProjectLink: contactDeparture ?? activeLink,
+        portfolioProjectLink: departureLink ?? activeLink,
       }, '')
     }
-    const rememberContactDeparture = (event: globalThis.MouseEvent) => {
+    const rememberPageExit = () => {
+      // WebKit can expose the incoming entry's state during the old page's pagehide.
+      const savedLocation = history.state?.portfolioLocation
+      if (savedLocation && savedLocation !== location.href) return
+      rememberScroll()
+    }
+    const rememberDeparture = (event: globalThis.MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(contactLinks)
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(departureLinks)
       if (!link || link.getAttribute('href') === '#contact') return
       // Record the originating link before an external page opens or a tap leaves focus on the document.
-      contactDeparture = link.id
+      departureLink = link.id
       rememberScroll()
     }
     const restoreScroll = () => {
@@ -427,16 +434,29 @@ function App() {
       }
       if (typeof position === 'number') scrollTo(0, position)
     }
-    const restoreCachedPage = (event: PageTransitionEvent) => {
-      contactDeparture = undefined
+    let restoreFocusFrame = 0
+    const restoreHistoryPage = (event: PageTransitionEvent) => {
+      departureLink = undefined
       if (event.persisted) restoreScroll()
+      if (event.persisted || navigation?.type === 'back_forward') {
+        // Native history focus can run after the app has restored a link.
+        restoreFocusFrame = requestAnimationFrame(() => {
+          if (document.activeElement === document.body && history.state?.portfolioProjectLink) restoreScroll()
+        })
+      }
     }
 
-    document.addEventListener('click', rememberContactDeparture)
-    addEventListener('pagehide', rememberScroll)
-    addEventListener('pageshow', restoreCachedPage)
+    document.addEventListener('click', rememberDeparture)
+    addEventListener('pagehide', rememberPageExit)
+    addEventListener('pageshow', restoreHistoryPage)
 
-    if (navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number') {
+    // A visitor may have reached a section or link before the bundle arrived.
+    const hasSavedHistory = navigation?.type === 'back_forward' && typeof history.state?.portfolioScroll === 'number'
+    const focusedElement = initialFocus && document.getElementById(initialFocus.id)
+    if (initialFocus && focusedElement && (!hasSavedHistory || focusedElement instanceof HTMLAnchorElement)) {
+      focusedElement.focus({ preventScroll: true })
+      scrollTo(0, initialFocus.scroll)
+    } else if (hasSavedHistory) {
       void document.fonts.ready.then(restoreScroll)
     } else if (fragmentTarget?.matches('[data-project-link]')) {
       fragmentTarget.focus({ preventScroll: true })
@@ -447,14 +467,18 @@ function App() {
     }
 
     return () => {
-      document.removeEventListener('click', rememberContactDeparture)
-      removeEventListener('pagehide', rememberScroll)
-      removeEventListener('pageshow', restoreCachedPage)
+      cancelAnimationFrame(restoreFocusFrame)
+      document.removeEventListener('click', rememberDeparture)
+      removeEventListener('pagehide', rememberPageExit)
+      removeEventListener('pageshow', restoreHistoryPage)
     }
-  }, [])
+  }, [initialFocus])
 
   const Page = isCase ? CaseStudy : isProject ? ProjectStory : isWork ? Work : isAbout ? About : Home
   return <><Header /><Page /></>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const root = document.getElementById('root')!
+const activeElement = document.activeElement
+const initialFocus = activeElement?.matches('#root :is(a, [tabindex="-1"])[id]') ? { id: activeElement.id, scroll: scrollY } : undefined
+createRoot(root).render(<App initialFocus={initialFocus} />)
