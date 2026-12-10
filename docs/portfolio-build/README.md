@@ -251,3 +251,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Check headings, landmarks, and keyboard order on the live portfolio](runs/2026-12-10-1200.md)
 
 [Verify reflow with enlarged text and reader-defined spacing](runs/2026-12-10-1300.md)
+
+[Preserve navigation and brand cues in forced colors](runs/2026-12-10-1400.md)
