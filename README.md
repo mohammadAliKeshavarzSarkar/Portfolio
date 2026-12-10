@@ -1,7 +1,9 @@
-# Portfolio research
+# Mohammad Ali Keshavarz’s portfolio
 
-See [professional experience](docs/professional-experience/README.md) for five projects, with roles, dates where available, and technical details.
+This portfolio presents my UI/UX design and front-end work, with five project case studies and an About page covering my background and current studies. [Open the portfolio on GitHub Pages](https://mohammadalikeshavarzsarkar.github.io/Portfolio/)
 
-The current work is a code-based learning library about four portfolio references, with extra depth on Tom de Koning. It documents motion, composition, scrolling and interactions for later use.
+From `experiments/bonyanx-annotation`, run `npm ci` and `npm run dev` to open the React app locally. The static release includes prerendered HTML for all eight pages. [Build and preview instructions](docs/portfolio-build/runs/2026-12-10-0800.md#build-and-verify)
 
-Start with [the case-study index](docs/reference-study/README.md) and [the coverage ledger](docs/reference-study/COVERAGE.md). The earlier motion experiment is historical and is not an approved portfolio design.
+- [Professional experience and project sources](docs/professional-experience/README.md)
+- [Portfolio build plan and verification runs](docs/portfolio-build/README.md)
+- [Design reference studies and coverage](docs/reference-study/README.md)
