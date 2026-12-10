@@ -50,7 +50,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .skip:focus { transform: none; }
 .intro { padding-block: clamp(3rem, 8vw, 7rem) clamp(2.75rem, 7vw, 6rem); border-top: 1px solid var(--line); }
 h1, h2, p, figure { margin: 0; }
-h1, h2 { overflow-wrap: anywhere; }
+h1, h2, main p { overflow-wrap: anywhere; }
 h1:not(#name), h2 { text-wrap: balance; }
 h1 { margin-top: 1rem; font-size: clamp(2.1rem, 9.2vw, 8rem); font-weight: 750; line-height: .96; letter-spacing: -.05em; }
 h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.06em; }
@@ -458,4 +458,26 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 @media (max-width: 43rem) {
   .home-intro { padding-block-start: clamp(1.5rem, 6vw, 2.5rem); }
   .home-intro-detail, .home-projects li { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (forced-colors: active) {
+  :root { --contrast-mark: url('../../../assets/brand/logo.svg'); }
+  @media (prefers-color-scheme: dark) {
+    :root { --contrast-mark: url('../../../assets/brand/logo-secondary.svg'); }
+  }
+  :root[data-surface='ink'] .brand img, .brand img, .contact-mark {
+    content: var(--contrast-mark);
+  }
+
+  .home-intro-primary {
+    border: 1px solid LinkText;
+    text-decoration: underline;
+  }
+
+  .home-section > :is([data-arrival-target], #work:target)::before,
+  :root[data-case-arrival] .contribution-heading:is(:target, [data-case-arrived])::before,
+  .annotation .label::before {
+    box-sizing: border-box;
+    border-inline-start: .1875rem solid CanvasText;
+  }
 }

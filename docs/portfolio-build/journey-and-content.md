@@ -16,7 +16,7 @@ The writing draws on the [professional experience record](../professional-experi
 
 The production build passed. In Chromium, Home and Work exposed all five links at 320, 390, and 1440 CSS px. Across 30 visits, each link opened the appropriate detail and focused its heading. Browser Back from Home restored the originating link and scroll position. Explicit returns to Work focused the correct link. The 390 px profile used emulated touch and reduced motion.
 
-The reflow check covers the nine entry URLs at five widths and two root font sizes, or 90 checks. The earlier BonyanX return check also passed for Home, reveal Home, and Work. The revised page is longer, so future scroll timing measurements should identify the tested commit and sweep range.
+The initial reflow check covered nine entry URLs at five widths and two root font sizes. The release candidate passed 560 combinations across 28 default and comparison routes, five widths, two text sizes, and two spacing settings. The first-time reader pilot tracks whether people can explain the role, find evidence, and reach Contact independently. [Current release review](runs/2026-12-10-1800.md)
 
 [Desktop Home](evidence/expanded-journey/home-1440.png) · [Phone Home](evidence/expanded-journey/home-390.png)
 
@@ -37,3 +37,5 @@ Give each reader a single task on their first visit to the default Home. For an 
 After the reader chooses a case, ask what work they would approach Mohammad Ali for, what he did on that project, and what on the page supports that answer. Then ask them to show how they would get in touch and where that link leads. End the task once they identify the destination.
 
 Keep a private note of the anonymous session ID, task, device and input, first navigation, first case, any help, the reader’s explanation of the role and contribution, and whether they found Contact without help. Record the reason for a plausible second case before scoring it. For BonyanX, record whether the reader attributes the services example to the company or to an individual. Share de-identified findings and keep the scripted checks timestamped in the run record. Completed first-time reader sessions **0**. [Evidence follow-ups](project-evidence.md#review-the-current-cases) · [Live rehearsal](runs/2026-12-10-1100.md)
+
+For a screen-reader check, follow the hiring prompt from Home and note what the reader’s usual screen reader announces when BonyanX opens. Listen for the case heading and any role description the reader hears. Ask them to continue to Contact and identify the destination. Record the browser, screen reader, and reported announcement with consent. [Browser accessibility-tree rehearsal](runs/2026-12-10-1200.md)

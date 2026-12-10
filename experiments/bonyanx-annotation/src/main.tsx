@@ -61,13 +61,13 @@ function Header() {
     <>
       <a id="skip-link" className="skip" href="#main" onClick={rememberSkipPosition}>Skip to content</a>
       <header className="site-header frame">
-        <a className="brand" href={homeUrl} aria-label="Mohammad Ali Keshavarz home">
+        <a id="home-nav" className="brand" href={homeUrl} aria-label="Mohammad Ali Keshavarz home">
           <img src={isAbout && aboutInk ? inverseLogo : logo} width="45" height="29" alt="" />
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
+          <a id="selected-work-nav" href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
           <a id="projects-nav" href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
-          <a href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
+          <a id="about-nav" href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
           <a id="contact-nav" href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
         </nav>
       </header>
@@ -128,8 +128,8 @@ function Home() {
           <div className="home-intro-copy">
             <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
             <div className="home-intro-actions">
-              <a className="action home-intro-primary" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
-              {storyJourney && !storyOnly && <a className="action" href="#work">Browse projects</a>}
+              <a id="home-intro-primary" className="action home-intro-primary" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
+              {storyJourney && !storyOnly && <a id="home-intro-secondary" className="action" href="#work">Browse projects</a>}
             </div>
           </div>
           {homePortrait && (
@@ -165,7 +165,7 @@ function Home() {
             ) : (
               <p>The starting point changes with the brief. At BonyanX, I helped make a technology company’s services easier to understand. On Kala Chemie, I started by reading the existing code. For a one-day corporate site, I focused on the pages and information the client needed most.</p>
             )}
-            <a className="action" href="./about/index.html">More about me</a>
+            <a id="home-about-link" className="action" href="./about/index.html">More about me</a>
           </div>
         </section>
       )}
@@ -197,7 +197,7 @@ function Home() {
             </li>
           ))}
         </ul>
-        <a className="action" href="./work/index.html">View all projects</a>
+        <a id="home-projects-link" className="action" href="./work/index.html">View all projects</a>
       </section>
 
       <section className="home-section home-contact" aria-labelledby="home-contact">

@@ -247,3 +247,17 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Review the merged portfolio and refresh the public preview](runs/2026-12-10-manual-release-audit.md)
 
 [Prepare the first-time reader pilot and rehearse its live routes](runs/2026-12-10-1100.md)
+
+[Check headings, landmarks, and keyboard order on the live portfolio](runs/2026-12-10-1200.md)
+
+[Verify reflow with enlarged text and reader-defined spacing](runs/2026-12-10-1300.md)
+
+[Preserve navigation and brand cues in forced colors](runs/2026-12-10-1400.md)
+
+[Preserve link focus when the JavaScript bundle arrives late](runs/2026-12-10-1500.md)
+
+[Rebuild the release candidate and compare it with the public hosts](runs/2026-12-10-1600.md)
+
+[Compare cold phone-width loads before rollout](runs/2026-12-10-1700.md)
+
+[Review the release candidate, test coverage, and rollout checks](runs/2026-12-10-1800.md)

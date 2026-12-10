@@ -2,6 +2,15 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 
+const textSpacing = `
+  * {
+    line-height: 1.5 !important;
+    letter-spacing: .12em !important;
+    word-spacing: .16em !important;
+  }
+  p { margin-block-end: 2em !important; }
+`
+
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 let browser
 try {
@@ -30,7 +39,17 @@ try {
 
     const appBundle = '**/assets/main-*.js'
     await beforeApp.unroute(appBundle)
-    for (const target of ['#case-link', '#work']) {
+    const startupTargets = [
+      ['/index.html#work', '#case-link'],
+      ['/index.html#work', '#work'],
+      ['/', '.brand'],
+      ['/', '.site-nav a[href="#work"]'],
+      ['/', '.site-nav a[href="./about/index.html"]'],
+      ['/', '.home-intro-primary'],
+      ['/', 'main a[href="./about/index.html"]'],
+      ['/', 'main a[href="./work/index.html"]'],
+    ]
+    for (const [route, target] of startupTargets) {
       const { promise: waitForReader, resolve: finishLoading } = Promise.withResolvers()
       await beforeApp.route(appBundle, async route => {
         await waitForReader
@@ -38,7 +57,7 @@ try {
       })
       try {
         await beforeApp.goto('about:blank')
-        await beforeApp.goto(`${base}/index.html#work`, { waitUntil: 'commit' })
+        await beforeApp.goto(base + route, { waitUntil: 'commit' })
         const readingTarget = beforeApp.locator(target)
         await readingTarget.waitFor()
         await beforeApp.waitForFunction(() => document.fonts.status === 'loaded')
@@ -48,14 +67,14 @@ try {
         finishLoading()
         await beforeApp.waitForLoadState('load')
         await beforeApp.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-        assert(await readingTarget.evaluate(element => element === document.activeElement))
-        assert(await beforeApp.evaluate(y => Math.abs(y - scrollY) <= 1, readingPosition))
+        assert(await readingTarget.evaluate(element => element === document.activeElement), `${route} ${target} lost focus`)
+        assert(await beforeApp.evaluate(y => Math.abs(y - scrollY) <= 1, readingPosition), `${route} ${target} moved the reader`)
       } finally {
         finishLoading()
         await beforeApp.unroute(appBundle)
       }
     }
-    console.log('The case link and Selected work keep focus and scroll when the application bundle finishes loading.')
+    console.log('Eight delayed-bundle checks kept the focused link or heading at the same scroll position.')
   } finally {
     await beforeApp.close()
   }
@@ -92,33 +111,37 @@ try {
         await page.goto(base + route)
         await page.locator('main h1').waitFor()
         await page.evaluate(() => document.fonts.ready)
+        const spacing = await page.addStyleTag({ content: textSpacing })
         for (const scale of [100, 200]) {
-          const layout = await page.evaluate(fontScale => {
-            document.documentElement.style.fontSize = `${fontScale}%`
-            const viewportWidth = document.documentElement.clientWidth
-            const elements = document.querySelectorAll(
-              '.site-nav a, .home-intro-actions a, .case-navigation a, .case-contribution-link, #case-evidence-link, .evidence, main h1, main h2, main p',
-            )
-            const overflow = [...elements].filter(element => {
-              const box = element.getBoundingClientRect()
-              return box.left < -1 || box.right > viewportWidth + 1 || element.scrollWidth > element.clientWidth + 1
-            })
-            return {
-              documentWidth: document.documentElement.scrollWidth,
-              viewportWidth,
-              overflow: overflow.map(element => element.textContent.trim()),
-              navigationHeight: Math.min(...[...document.querySelectorAll('.site-nav a')]
-                .map(link => link.getBoundingClientRect().height)),
-            }
-          }, scale)
-          const context = `${width}px ${route} at ${scale}% root font size`
-          assert.equal(layout.documentWidth, layout.viewportWidth, context)
-          assert.deepEqual(layout.overflow, [], context)
-          assert(layout.navigationHeight >= 44, context)
+          for (const useTextSpacing of [false, true]) {
+            const layout = await spacing.evaluate((style, { fontScale, useTextSpacing }) => {
+              style.sheet.disabled = !useTextSpacing
+              document.documentElement.style.fontSize = `${fontScale}%`
+              const viewportWidth = document.documentElement.clientWidth
+              const elements = document.querySelectorAll('.site-nav a, .evidence, main h1, main h2, main p, main a, main dt, main dd')
+              const overflow = [...elements].filter(element => {
+                const box = element.getBoundingClientRect()
+                return box.left + scrollX < -1 || box.right + scrollX > viewportWidth + 1
+                  || (element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1)
+              })
+              return {
+                documentWidth: document.documentElement.scrollWidth,
+                viewportWidth,
+                overflow: overflow.map(element => element.textContent.trim()),
+                navigationHeight: Math.min(...[...document.querySelectorAll('.site-nav a')]
+                  .map(link => link.getBoundingClientRect().height)),
+              }
+            }, { fontScale: scale, useTextSpacing })
+            const context = `${width}px ${route} at ${scale}% root font size with ${useTextSpacing ? 'adjusted' : 'default'} text spacing`
+            assert.equal(layout.documentWidth, layout.viewportWidth, context)
+            assert.deepEqual(layout.overflow, [], context)
+            assert(layout.navigationHeight >= 44, context)
+          }
         }
       }
       await page.goto(base)
       await page.locator('main h1').waitFor()
+      await page.addStyleTag({ content: textSpacing })
       await page.evaluate(() => document.documentElement.style.fontSize = '200%')
       for (let tab = 0; tab < 6; tab++) await page.keyboard.press('Tab')
       const contact = page.getByRole('link', { name: 'Contact', exact: true })
@@ -126,7 +149,7 @@ try {
       await page.keyboard.press('Enter')
       await page.waitForFunction(() => document.activeElement?.id === 'contact')
       assert.equal(new URL(page.url()).hash, '#contact')
-      console.log(`${width}px: ${routes.length} routes at 100% and 200% fit; Contact works with enlarged source text and keyboard.`)
+      console.log(`${width}px: ${routes.length} routes fit at both text sizes and spacing settings; the Contact link works with both overrides and keyboard input.`)
     } finally {
       await page.close()
     }
