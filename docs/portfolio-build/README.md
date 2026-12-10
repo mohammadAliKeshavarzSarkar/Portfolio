@@ -237,3 +237,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Compare Home font delivery under a bandwidth limit](runs/2026-12-10-0600.md)
 
 [Compare About font delivery under a bandwidth limit](runs/2026-12-10-0700.md)
+
+[Verify static release at the root and under GitHub Pages](runs/2026-12-10-0800.md)
