@@ -249,3 +249,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Prepare the first-time reader pilot and rehearse its live routes](runs/2026-12-10-1100.md)
 
 [Check headings, landmarks, and keyboard order on the live portfolio](runs/2026-12-10-1200.md)
+
+[Verify reflow with enlarged text and reader-defined spacing](runs/2026-12-10-1300.md)
