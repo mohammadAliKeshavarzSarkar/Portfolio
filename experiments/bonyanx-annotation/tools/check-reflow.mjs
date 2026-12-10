@@ -39,7 +39,17 @@ try {
 
     const appBundle = '**/assets/main-*.js'
     await beforeApp.unroute(appBundle)
-    for (const target of ['#case-link', '#work']) {
+    const startupTargets = [
+      ['/index.html#work', '#case-link'],
+      ['/index.html#work', '#work'],
+      ['/', '.brand'],
+      ['/', '.site-nav a[href="#work"]'],
+      ['/', '.site-nav a[href="./about/index.html"]'],
+      ['/', '.home-intro-primary'],
+      ['/', 'main a[href="./about/index.html"]'],
+      ['/', 'main a[href="./work/index.html"]'],
+    ]
+    for (const [route, target] of startupTargets) {
       const { promise: waitForReader, resolve: finishLoading } = Promise.withResolvers()
       await beforeApp.route(appBundle, async route => {
         await waitForReader
@@ -47,7 +57,7 @@ try {
       })
       try {
         await beforeApp.goto('about:blank')
-        await beforeApp.goto(`${base}/index.html#work`, { waitUntil: 'commit' })
+        await beforeApp.goto(base + route, { waitUntil: 'commit' })
         const readingTarget = beforeApp.locator(target)
         await readingTarget.waitFor()
         await beforeApp.waitForFunction(() => document.fonts.status === 'loaded')
@@ -57,14 +67,14 @@ try {
         finishLoading()
         await beforeApp.waitForLoadState('load')
         await beforeApp.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-        assert(await readingTarget.evaluate(element => element === document.activeElement))
-        assert(await beforeApp.evaluate(y => Math.abs(y - scrollY) <= 1, readingPosition))
+        assert(await readingTarget.evaluate(element => element === document.activeElement), `${route} ${target} lost focus`)
+        assert(await beforeApp.evaluate(y => Math.abs(y - scrollY) <= 1, readingPosition), `${route} ${target} moved the reader`)
       } finally {
         finishLoading()
         await beforeApp.unroute(appBundle)
       }
     }
-    console.log('The case link and Selected work keep focus and scroll when the application bundle finishes loading.')
+    console.log('Eight delayed-bundle checks kept the focused link or heading at the same scroll position.')
   } finally {
     await beforeApp.close()
   }
