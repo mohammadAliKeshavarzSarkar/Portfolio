@@ -231,3 +231,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Keep the reader's place while React loads](runs/2026-12-10-0300.md)
 
 [Preserve scroll after the Selected work shortcut](runs/2026-12-10-0400.md)
+
+[Start loading Inter earlier on About](runs/2026-12-10-0500.md)
