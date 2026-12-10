@@ -261,3 +261,5 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Compare cold phone-width loads before rollout](runs/2026-12-10-1700.md)
 
 [Review the release candidate, test coverage, and rollout checks](runs/2026-12-10-1800.md)
+
+[Publish the merged accessibility fixes and prepare the Wasmer upload](runs/2026-12-10-1900.md)
