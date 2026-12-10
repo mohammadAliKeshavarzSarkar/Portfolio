@@ -4,11 +4,13 @@
     <script>{
           const options = new URLSearchParams(location.search);
           const root = document.documentElement;
-          const caseType = options.get('case-type');
-          const caseLayout = options.get('case-layout');
+          
+            const caseType = options.get('case-type');
+            const caseLayout = options.get('case-layout');
+            if (caseType === 'display' || caseType === 'compact') root.dataset.caseType = caseType;
+            if (caseLayout === 'reading' || caseLayout === 'wide') root.dataset.caseLayout = caseLayout;
+          
           const caseArrival = options.get('case-arrival');
-          if (caseType === 'display' || caseType === 'compact') root.dataset.caseType = caseType;
-          if (caseLayout === 'reading' || caseLayout === 'wide') root.dataset.caseLayout = caseLayout;
           if (caseArrival === 'mark' || caseArrival === 'settle') root.dataset.caseArrival = caseArrival;
         }</script>
 
@@ -18,10 +20,10 @@
     <link rel="canonical" href="https://mohammadalikeshavarz.wasmer.app/work/kala-chemie.html" />
     <link rel="icon" type="image/svg+xml" href="../assets/logo-BJxWKYZT.svg" />
     <title>Bonyan Kala Chemie — Mohammad Ali Keshavarz</title>
-    <script type="module" crossorigin src="../assets/main-CutE1FP8.js"></script>
-    <link rel="stylesheet" crossorigin href="../assets/main-CDT3p__d.css">
+    <script type="module" crossorigin src="../assets/main-M-dTifzb.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/main-B-y4Vz1I.css">
   </head>
   <body data-page="project" data-project="kala-chemie">
-    <div id="root"><a class="skip" href="#main">Skip to content</a><header class="site-header frame"><a class="brand" href="../index.html" aria-label="Mohammad Ali Keshavarz home"><img width="45" height="29" alt="" src="../assets/logo-BJxWKYZT.svg"></a><nav class="site-nav" aria-label="Main navigation"><a href="../index.html#work">Selected work</a><a id="projects-nav" href="../work/index.html">All projects</a><a href="../about/index.html">About</a><a href="../about/index.html#contact">Contact</a></nav></header><main id="main" class="frame" tabindex="-1"><section class="intro case-intro" aria-labelledby="project-story"><p class="label">Product catalog development · December 2025</p><h1 id="project-story" tabindex="-1">Bonyan Kala Chemie<span class="dot">.</span></h1><p class="home-lead">Add a product catalog to an inherited codebase</p></section><section class="home-section" aria-labelledby="project-brief"><h2 id="project-brief">The brief</h2><p>Kala Chemie needed a product catalog page added to a site another developer had built. My role was to add the page within the existing project.</p></section><section class="home-section" aria-labelledby="project-contribution"><h2 id="project-contribution" tabindex="-1">My contribution</h2><p>I read the code before making changes and traced how its parts worked together. Once I understood where the new page fit, I built it within the existing structure.</p></section><section class="home-section" aria-labelledby="project-lesson"><h2 id="project-lesson">What I learned</h2><p>This was my first project in another developer’s codebase. Working out where the new page belonged made me want to learn more about how software systems are organized.</p></section><nav class="case-navigation" aria-label="Case navigation"><a id="case-return" class="return-link" href="../work/index.html#project-link-kala-chemie">View all projects</a><a id="case-next" class="action" href="../work/ghahveh-khavarmiane.html?from=case#project-story">Next project · Bonyan Ghahveh Khavarmiane</a><a id="case-contact" class="action" href="../about/index.html#contact">Get in touch</a></nav></main></div>
+    <div id="root"><a id="skip-link" class="skip" href="#main">Skip to content</a><header class="site-header frame"><a class="brand" href="../index.html" aria-label="Mohammad Ali Keshavarz home"><img width="45" height="29" alt="" src="../assets/logo-BJxWKYZT.svg"></a><nav class="site-nav" aria-label="Main navigation"><a href="../index.html#work">Selected work</a><a id="projects-nav" href="../work/index.html">All projects</a><a href="../about/index.html">About</a><a id="contact-nav" href="../about/index.html#contact">Contact</a></nav></header><main id="main" class="frame" tabindex="-1"><section class="intro case-intro" aria-labelledby="project-story"><p class="label">Product catalog development · December 2025</p><h1 id="project-story" tabindex="-1">Bonyan Kala Chemie<span class="dot">.</span></h1><p class="home-lead">Add a product catalog to an inherited codebase</p></section><section class="home-section" aria-labelledby="project-brief"><h2 id="project-brief">The brief</h2><p>Kala Chemie needed a product catalog page added to a site another developer had built. My role was to add the page within the existing project.</p></section><section class="home-section" aria-labelledby="project-contribution"><h2 id="project-contribution" class="contribution-heading" tabindex="-1">My contribution</h2><p>I read the code before making changes and traced how its parts worked together. Once I understood where the new page fit, I built it within the existing structure.</p></section><section class="home-section" aria-labelledby="project-lesson"><h2 id="project-lesson">What I learned</h2><p>This was my first project in another developer’s codebase. Working out where the new page belonged made me want to learn more about how software systems are organized.</p></section><nav class="case-navigation" aria-label="Case navigation"><a id="case-return" class="return-link" href="../work/index.html#project-link-kala-chemie">View all projects</a><a id="case-next" class="action" href="../work/ghahveh-khavarmiane.html?from=case#project-story">Next project · Bonyan Ghahveh Khavarmiane</a><a id="case-contact" class="action" href="../about/index.html#contact">Get in touch</a></nav></main></div>
   </body>
 </html>
