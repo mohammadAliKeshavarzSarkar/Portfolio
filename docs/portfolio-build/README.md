@@ -18,6 +18,8 @@ The question for the portfolio is whether a client, teammate, or hiring manager 
 
 The windows are working estimates. Spend more than one hourly run on a comparison when it needs further evidence. Start each run from the latest GitHub record and document the next decision. Progress with reversible work where a project artifact or a reader session is still pending.
 
+[End-of-sprint release review and next decisions](runs/2026-12-10-2300.md)
+
 ### Reference review
 
 Open the actual site as well as its award entry. Score four dimensions from 1 to 5: role clarity, personal voice, evidence of individual contribution, and the path to a project or contact. A 1 means the information is absent or hard to find, a 3 means it is present with friction, and a 5 means it is clear and easy to act on. Explain each judgment with a page or interaction. Report motion, accessibility, and performance separately and only for the conditions actually checked.
@@ -261,3 +263,13 @@ The initial implementation includes the expanded Home introduction, the Work dir
 [Compare cold phone-width loads before rollout](runs/2026-12-10-1700.md)
 
 [Review the release candidate, test coverage, and rollout checks](runs/2026-12-10-1800.md)
+
+[Publish the merged accessibility fixes and prepare the Wasmer upload](runs/2026-12-10-1900.md)
+
+[Make case titles and descriptions available to link previews](runs/2026-12-10-2000.md)
+
+[Verify HTTP response types for the portfolio and preview image](runs/2026-12-10-2100.md)
+
+[Verify directory URLs and explicit index links after deployment](runs/2026-12-10-2200.md)
+
+[Rebuild the draft and hand off the sprint](runs/2026-12-10-2300.md)
