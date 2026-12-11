@@ -18,6 +18,10 @@ export function readPortrait(value: string | null): PortraitVariant | undefined 
   return value === 'editorial' || value === 'studio' ? value : undefined
 }
 
+export function readAboutPortraitOption(value: string | null) {
+  return value === 'none' ? value : readPortrait(value)
+}
+
 export function ProfilePortrait({ variant, className, sizes }: { variant: PortraitVariant; className: string; sizes: string }) {
   const [portrait384, portrait640, portrait768, portrait960] = sources[variant]
   return (

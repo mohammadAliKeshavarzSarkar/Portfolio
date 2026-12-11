@@ -1,5 +1,5 @@
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
-import { ProfilePortrait, readPortrait } from './ProfilePortrait'
+import { ProfilePortrait, readAboutPortraitOption } from './ProfilePortrait'
 import { projects, projectHref, projectLinkId } from './projects'
 
 const kalaChemie = projects.find(project => project.id === 'kala-chemie')
@@ -7,7 +7,8 @@ const linkedIn = 'https://www.linkedin.com/in/mohammad-ali-keshavarz-202996449/'
 
 export function About() {
   const query = new URLSearchParams(location.search)
-  const portrait = readPortrait(query.get('portrait'))
+  const portraitOption = readAboutPortraitOption(query.get('portrait'))
+  const portrait = portraitOption === 'none' ? undefined : portraitOption ?? 'editorial'
   const aboutInk = query.get('surface') === 'ink'
   const contactSignature = query.get('signature') === 'name'
   const contactMark = <img className="contact-mark" src={inverseLogo} width="106" height="69" alt="" />
@@ -36,7 +37,7 @@ export function About() {
           <p>I enjoy understanding how a site works before I touch the code. At Kala Chemie, that meant reading another developer’s code to see where a product catalog page would fit.</p>
           <p>I also learn from the people who will use or maintain a site. At Poushesh Caspian, conversations with the client’s team helped me understand what staff needed to manage the catalog.</p>
           {kalaChemie && (
-            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { portrait, aboutInk, contactSignature })}>
+            <a className="action" id={projectLinkId(kalaChemie.id)} data-project-link href={projectHref(kalaChemie, 'about', { portrait: portraitOption, aboutInk, contactSignature })}>
               Read the Kala Chemie case
             </a>
           )}

@@ -2,6 +2,8 @@
 
 The first design comparison will use **Monochrome Editorial Portrait** as the primary photograph. On desktop, pair it with the Home introduction, with the name, role, and first actions leading the reading order. At phone widths, place the portrait after the introduction and actions. Try the split Home composition with and without the portrait using the same copy. Compare where the role and first action land before choosing the layout. [Source portraits](../../assets/brand/README.md#portraits) · [Portrait comparison](evidence/brand-portraits/portrait-comparison.jpg) · [Existing Home comparison](runs/2026-12-08-2200.md)
 
+The current review puts the editorial portrait on default About, next to the bio on desktop and below it on phones. Home keeps its text-first opening. Use `?portrait=none` for the text-only About comparison or `?portrait=studio&surface=ink` for the Ink comparison. [About comparison and loading measurements](runs/2026-12-08-2300.md)
+
 ## Portrait placement
 
 | Original | What the image does well | Proposed placement |
