@@ -79,7 +79,7 @@ export function projectHref(
     storyOnly?: boolean
     staticArrival?: boolean
     splitIntro?: boolean
-    portrait?: PortraitVariant
+    portrait?: PortraitVariant | 'none'
     aboutInk?: boolean
     contactSignature?: boolean
     workGrid?: boolean

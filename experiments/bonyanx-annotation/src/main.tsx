@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import logo from '../../../assets/brand/logo.svg'
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { About } from './About'
-import { ProfilePortrait, readPortrait } from './ProfilePortrait'
+import { ProfilePortrait, readAboutPortraitOption, readPortrait } from './ProfilePortrait'
 import { Work } from './Work'
 import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
@@ -44,7 +44,8 @@ const workUrl = `${isHome ? './' : '../'}work/index.html${workParams.size ? `?${
 const aboutCase = isProject && document.body.dataset.project === 'kala-chemie' && query.get('from') === 'about'
 const aboutOptions = new URLSearchParams()
 if (isAbout || aboutCase) {
-  if (portrait) aboutOptions.set('portrait', portrait)
+  const aboutPortraitOption = readAboutPortraitOption(query.get('portrait'))
+  if (aboutPortraitOption) aboutOptions.set('portrait', aboutPortraitOption)
   if (aboutInk) aboutOptions.set('surface', 'ink')
   if (query.get('signature') === 'name') aboutOptions.set('signature', 'name')
 }

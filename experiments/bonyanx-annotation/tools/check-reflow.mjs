@@ -86,7 +86,7 @@ try {
     '/?labels=abilities&journey=story&intro=split',
     '/?labels=abilities&journey=story&intro=split&portrait=editorial',
     '/work/index.html', '/case/index.html', '/about/index.html',
-    '/about/index.html?portrait=editorial',
+    '/about/index.html?portrait=none',
     '/about/index.html?portrait=editorial&surface=ink',
     '/about/index.html?portrait=studio&surface=ink',
     '/about/index.html?signature=name#contact',
