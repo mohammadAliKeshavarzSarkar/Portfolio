@@ -1,0 +1,143 @@
+.case-navigation {
+  container-type: inline-size;
+  padding-block-end: clamp(1.5rem, 5vw, 4rem);
+}
+.case-exits {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1.25rem;
+  padding-block: 1rem;
+}
+.case-exits a { min-width: 0; overflow-wrap: anywhere; }
+
+.case-preview {
+  --inset: clamp(1.5rem, 3.6vw, 3.5rem);
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 22%) minmax(0, 1fr) auto;
+  grid-template-areas:
+    'art heading arrow'
+    'art title arrow'
+    'art question arrow';
+  column-gap: var(--inset);
+  align-items: center;
+  padding: clamp(1.5rem, 2.3vw, 2.5rem) var(--inset);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.case-preview:focus-visible { outline: 3px solid var(--ink); }
+.preview-print {
+  grid-area: art;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: var(--ink);
+}
+.preview-print .project-art { background: var(--ink); }
+.preview-portrait { display: block; width: 100%; height: auto; aspect-ratio: 5/4; object-fit: cover; object-position: 50% 15%; }
+.preview-heading {
+  grid-area: heading;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  align-items: center;
+  padding-block-end: .8rem;
+}
+.preview-order { color: var(--line); font-variant-numeric: tabular-nums; }
+.preview-title {
+  grid-area: title;
+  font-size: clamp(1.875rem, 3.55vw, 3.25rem);
+  font-weight: 680;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.preview-question {
+  grid-area: question;
+  align-self: start;
+  max-width: 51ch;
+  color: var(--line);
+  text-wrap: pretty;
+  padding-block-start: .9rem;
+}
+.preview-arrow {
+  grid-area: arrow;
+  width: clamp(2.25rem, 4vw, 3.5rem);
+  height: auto;
+}
+
+@container (max-width: 42rem) {
+  .case-preview {
+    --inset: min(1.5rem, 5vw);
+    grid-template-columns: minmax(0, min(24%, 5rem)) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'art heading arrow'
+      'title title title'
+      'question question question';
+    padding: var(--inset);
+  }
+  .preview-heading { padding: 0; align-self: center; }
+  .preview-arrow { width: 1.75rem; }
+  .preview-title { font-size: clamp(1.5rem, 6.25vw, 2.25rem); margin-top: 1.25rem; }
+  .preview-question { padding-block-start: .75rem; }
+}
+
+/* Give the label and long project names their own line at large text sizes. */
+@container (max-width: 16rem) {
+  .case-preview {
+    padding-inline: .3rem;
+    grid-template-areas:
+      'art . arrow'
+      'heading heading heading'
+      'title title title'
+      'question question question';
+  }
+  .preview-heading { margin-top: .75rem; }
+  .preview-title { margin-top: .5rem; font-size: clamp(1rem, 11cqi, 1.5rem); }
+}
+
+/* Let the preview respond to scroll without moving the link or its text. */
+.case-preview::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: .25rem;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(var(--preview-rule, 0));
+}
+.case-preview:is(:focus-visible, :active) { --preview-step: .35rem; --preview-rule: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .case-preview:hover { --preview-step: .35rem; --preview-rule: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-preview::after { transition: transform 360ms cubic-bezier(.2,.7,.2,1); }
+  .preview-arrow {
+    transform: translateX(var(--preview-step, 0));
+    transition: transform 210ms ease-out;
+  }
+  .case-preview:active .preview-arrow { transform: scale(.87); transition-duration: 70ms; }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 85%) {
+    .preview-print { view-timeline: --cover block; }
+    .preview-print > * {
+      animation: cover-entry linear both;
+      animation-timeline: --cover;
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes cover-entry {
+  from { transform: scale(1.14) translateY(4%); }
+  to { transform: none; }
+}
+@media (forced-colors: active) {
+  .case-preview { border: 1px solid LinkText; }
+  .preview-title { text-decoration: underline; }
+  .case-preview:focus-visible { outline-color: Highlight; }
+}

@@ -102,12 +102,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 .case-intro { padding-bottom: 3rem; }
 :root:not([data-case-type='display']) #project-story { font-size: clamp(1.85rem, 6.4vw, 5.5rem); }
 .lede { margin-top: 1.5rem; }
-.case-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(1.25rem, 4vw, 3rem);
-  padding-bottom: 3rem;
-}
 .home-section > :is([data-arrival-target], #work:target),
 :root[data-case-arrival] .contribution-heading:is(:target, [data-case-arrived]) { position: relative; }
 .home-section > :is([data-arrival-target], #work:target)::before,

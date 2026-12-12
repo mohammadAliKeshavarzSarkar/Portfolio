@@ -11,6 +11,7 @@ import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
 import './interactions.css'
 import './gallery.css'
+import './case-navigation.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
@@ -271,11 +272,31 @@ function CaseNavigation({ id }: { id: string }) {
 
   return (
     <nav className="case-navigation" aria-label="Case navigation">
-      <CaseReturn id={id} />
-      {next && (
-        <a id="case-next" className="action" href={projectHref(next, 'case', workViewOptions)}>Next project · {next.name}</a>
-      )}
-      <a id="case-contact" className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
+      <div className="case-exits">
+        <CaseReturn id={id} />
+        <a id="case-contact" className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
+      </div>
+      <a className="case-preview" id={next ? 'case-next' : 'case-about'}
+        href={next ? projectHref(next, 'case', workViewOptions) : aboutUrl}
+        aria-labelledby="preview-label preview-title" aria-describedby="preview-question">
+        <span className="preview-print" aria-hidden="true">
+          {next ? <ProjectArt id={next.id} /> : (
+            <ProfilePortrait variant="editorial" className="preview-portrait"
+              sizes="(max-width: 48rem) 5rem, min(18vw, 16rem)" />
+          )}
+        </span>
+        <span className="preview-heading label">
+          <span id="preview-label">{next ? 'Next project' : 'About me'}</span>
+          {next && <span className="preview-order">{String(index + 2).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>}
+        </span>
+        <span className="preview-title" id="preview-title">{next?.name ?? 'Mohammad Ali Keshavarz'}</span>
+        <span className="preview-question" id="preview-question">
+          {next?.story?.question ?? 'What I enjoy about working with people, what I’m studying and where I’m headed.'}
+        </span>
+        <svg className="preview-arrow" aria-hidden="true" focusable="false" viewBox="0 0 56 40">
+          <path d="M2 20H52M34 2L52 20 34 38" fill="none" stroke="currentColor" strokeWidth="3" />
+        </svg>
+      </a>
     </nav>
   )
 }
@@ -464,7 +485,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const departureLinks = '#portrait-link, #contact-nav, #home-contact-link, #case-contact, #contact-link, #case-source'
+    const departureLinks = '#portrait-link, #contact-nav, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
     const historyLink = `[data-project-link], .case-navigation a[id], #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
@@ -526,7 +547,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
       scrollTo(0, initialFocus.scroll)
     } else if (hasSavedHistory) {
       void document.fonts.ready.then(restoreScroll)
-    } else if (fragmentTarget?.matches('[data-project-link]')) {
+    } else if (fragmentTarget?.matches('[data-project-link], .case-preview')) {
       fragmentTarget.focus({ preventScroll: true })
       fragmentTarget.scrollIntoView({ block: 'center' })
     } else if (fragmentTarget && (headingTargets.includes(fragmentTarget.id) || (isHome && ['work', 'home-story'].includes(fragmentTarget.id)))) {
