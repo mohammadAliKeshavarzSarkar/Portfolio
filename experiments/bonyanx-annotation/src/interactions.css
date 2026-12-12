@@ -5,8 +5,12 @@
 @media (max-width: 30rem) { :root { --header-offset: 6rem; } }
 main, main a { scroll-margin-block-start: calc(var(--header-offset) + .5rem); }
 main h2[tabindex] { scroll-margin-block-start: calc(var(--header-offset) + 1.75rem); }
-/* Keep the role and date visible when a project opens at its title. */
-#project-story { scroll-margin-block-start: calc(var(--header-offset) + 7.75rem); }
+/* Reserve the full intro above a linked title. WebKit can apply the fragment
+   scroll again after focus, hiding the role under the docked header. */
+#project-story {
+  /* Up to 7rem padding, 3.2rem byline illustration and 1rem title margin. */
+  scroll-margin-block-start: calc(var(--header-offset) + 11.25rem);
+}
 :root[data-docked] .site-header { position: sticky; inset-block-start: 0; }
 .site-header::before, .site-header::after {
   position: absolute;

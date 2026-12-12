@@ -61,7 +61,11 @@ try {
   })
   await row.locator('p').click()
   await page.waitForFunction(() => document.activeElement.id === 'project-story')
-  assert(await page.evaluate(() => document.querySelector('.case-intro .label').getBoundingClientRect().top
+  await page.waitForSelector('html[data-docked]')
+  await page.evaluate(() => document.fonts.ready)
+  // A late fragment scroll in WebKit could hide the role after focus arrived.
+  await page.waitForFunction(() => scrollY === 0)
+  assert(await page.evaluate(() => document.querySelector('.case-byline').getBoundingClientRect().top
     >= document.querySelector('header').getBoundingClientRect().bottom))
   await page.goBack()
   await page.waitForFunction(() => document.activeElement === document.querySelector('.project-row'))
