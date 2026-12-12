@@ -5,8 +5,10 @@ import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { About } from './About'
 import { ProfilePortrait, readAboutPortraitOption, readPortrait } from './ProfilePortrait'
 import { Work } from './Work'
+import { followSection, useReadingNavigation } from './readingNavigation'
 import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
+import './interactions.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
@@ -58,6 +60,7 @@ function rememberSkipPosition(event: MouseEvent<HTMLAnchorElement>) {
 
 function Header() {
   const homeUrl = isHome ? './index.html' : '../index.html'
+  const currentSection = useReadingNavigation(isHome ? 'work' : isAbout ? 'contact' : undefined)
   return (
     <>
       <a id="skip-link" className="skip" href="#main" onClick={rememberSkipPosition}>Skip to content</a>
@@ -66,10 +69,12 @@ function Header() {
           <img src={isAbout && aboutInk ? inverseLogo : logo} width="45" height="29" alt="" />
         </a>
         <nav className="site-nav" aria-label="Main navigation">
-          <a id="selected-work-nav" href={isHome ? '#work' : `${homeUrl}#work`}>Selected work</a>
+          <a id="selected-work-nav" href={isHome ? '#work' : `${homeUrl}#work`}
+            onClick={isHome ? followSection : undefined} aria-current={currentSection === 'work' ? 'location' : undefined}>Selected work</a>
           <a id="projects-nav" href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
-          <a id="about-nav" href={aboutUrl} aria-current={isAbout ? 'page' : undefined}>About</a>
-          <a id="contact-nav" href={isAbout ? '#contact' : `${aboutUrl}#contact`}>Contact</a>
+          <a id="about-nav" href={aboutUrl} aria-current={isAbout && !currentSection ? 'page' : undefined}>About</a>
+          <a id="contact-nav" href={isAbout ? '#contact' : `${aboutUrl}#contact`}
+            aria-current={currentSection === 'contact' ? 'location' : undefined}>Contact</a>
         </nav>
       </header>
     </>
@@ -110,10 +115,12 @@ function Home() {
       // Same-page history can update the fragment without moving focus or scroll.
       const heading = document.getElementById(hash.slice(1))
       if (!heading) return
-      const needsFocus = document.activeElement !== heading
-      if (needsFocus) heading.focus({ preventScroll: true })
-      const { top } = heading.getBoundingClientRect()
-      if (needsFocus || top < 0 || top >= innerHeight) heading.scrollIntoView()
+      // Native anchor navigation has already focused the heading and may
+      // still be scrolling. Only repair history entries that lost focus.
+      if (document.activeElement !== heading) {
+        heading.focus({ preventScroll: true })
+        heading.scrollIntoView()
+      }
     }
     addEventListener('hashchange', syncDestination)
     return () => removeEventListener('hashchange', syncDestination)
@@ -129,8 +136,8 @@ function Home() {
           <div className="home-intro-copy">
             <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
             <div className="home-intro-actions">
-              <a id="home-intro-primary" className="action home-intro-primary" href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
-              {storyJourney && !storyOnly && <a id="home-intro-secondary" className="action" href="#work">Browse projects</a>}
+              <a id="home-intro-primary" className="action home-intro-primary" onClick={followSection} href={storyJourney ? '#home-story' : '#work'}>{storyJourney ? 'See how I work' : 'Explore my work'}</a>
+              {storyJourney && !storyOnly && <a id="home-intro-secondary" className="action" onClick={followSection} href="#work">Browse projects</a>}
             </div>
           </div>
           {homePortrait && (
@@ -189,12 +196,11 @@ function Home() {
         <ul className="home-projects" role="list">
           {otherProjects.map(project => (
             <li key={project.id}>
-              <h3>
-                <a id={projectLinkId(project.id)} data-project-link className="action" href={projectHref(project, source, homeOptions)}>
-                  {abilityLabels ? project.story?.title : project.name}
-                </a>
-              </h3>
-              <p>{abilityLabels ? project.name : project.story?.title}</p>
+              <a id={projectLinkId(project.id)} data-project-link className="project-row" href={projectHref(project, source, homeOptions)}
+                aria-labelledby={project.id} aria-describedby={`${project.id}-summary`}>
+                <h3 id={project.id}>{abilityLabels ? project.story?.title : project.name}</h3>
+                <p id={`${project.id}-summary`}>{abilityLabels ? project.name : project.story?.title}</p>
+              </a>
             </li>
           ))}
         </ul>

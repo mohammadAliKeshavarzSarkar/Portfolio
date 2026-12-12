@@ -1,0 +1,165 @@
+/* Reserve the normal header height for deep links before React measures it.
+   Root scroll-padding can move the page when a sticky link gets focus. */
+:root { --header-offset: 5rem; }
+@media (max-width: 43rem) { :root { --header-offset: 4rem; } }
+@media (max-width: 30rem) { :root { --header-offset: 6rem; } }
+main, main a { scroll-margin-block-start: calc(var(--header-offset) + .5rem); }
+main h2[tabindex] { scroll-margin-block-start: calc(var(--header-offset) + 1.75rem); }
+/* Keep the role and date visible when a project opens at its title. */
+#project-story { scroll-margin-block-start: calc(var(--header-offset) + 6rem); }
+:root[data-docked] .site-header { position: sticky; inset-block-start: 0; }
+.site-header::before, .site-header::after {
+  position: absolute;
+  inset-inline: var(--gutter);
+  inset-block-end: 0;
+  pointer-events: none;
+}
+.site-header::before { content: ''; block-size: 1px; background: var(--line); }
+
+/* Echo the Home arrival mark on links into the project and contact pages.
+   Interactive controls retain the full focus outline. */
+main :is(h1, h2)[tabindex]:focus-visible {
+  outline-color: transparent;
+  position: relative;
+}
+main :is(h1, h2)[tabindex]:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: max(-4.5vw, -.85rem);
+  inset-block: .1em;
+  inline-size: .1875rem;
+  background: var(--signal);
+}
+.home-section > [data-arrival-target]:focus-visible::after,
+:root[data-case-arrival] .contribution-heading:is(:target, [data-case-arrived]):focus-visible::after { display: none; }
+
+.home-section, .about-education { position: relative; }
+.home-section::after, .about-education::after {
+  content: '';
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: clamp(2rem, 4vw, 4rem);
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left;
+}
+
+.site-nav a { position: relative; }
+.site-nav a::after, .project-row::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--signal);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.site-nav a::after { inset-block-end: .45rem; }
+.site-nav [aria-current]::after,
+.site-nav a:is(:focus-visible, :active)::after,
+.project-row:is(:focus-visible, :active)::before { transform: scaleX(1); }
+
+/* One directional cue, separate from the hit area and accessible name. */
+.action::after, .return-link::before, .project-row::after {
+  content: '';
+  flex: none;
+  inline-size: 1.1em;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(0 45%, 78% 45%, 46% 13%, 53% 6%, 97% 50%, 53% 94%, 46% 87%, 78% 55%, 0 55%);
+  rotate: var(--direction, 0deg);
+}
+.project-row::after {
+  position: absolute;
+  inset-inline-end: .45rem;
+  inline-size: 1.5rem;
+}
+.return-link { --direction: 180deg; }
+.action[href^="#"] { --direction: 90deg; }
+#case-evidence-link { --direction: -90deg; }
+.action[href^="https:"] { --direction: -45deg; padding-inline-end: .55em; }
+.action:is(:active, :focus-visible), .return-link:is(:active, :focus-visible) {
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: .14em;
+}
+.project-row:is(:active, :focus-visible)::after { background: var(--signal); }
+.home-intro-primary:is(:active, :focus-visible) { box-shadow: inset 0 -4px var(--signal); }
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover::after, .project-row:hover::before { transform: scaleX(1); }
+  .project-row:hover::after { background: var(--signal); }
+  .action:hover, .return-link:hover {
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: .14em;
+  }
+  .home-intro-primary:hover { box-shadow: inset 0 -4px var(--signal); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a::after { transition: transform 160ms ease-out; }
+  .project-row::before { transition: transform 280ms cubic-bezier(.2, .7, .2, 1); }
+  .home-intro-primary { transition: box-shadow 160ms ease-out; }
+  .action::after, .return-link::before, .project-row::after {
+    transition: transform 160ms ease-out, background-color 160ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .action:hover::after, .return-link:hover::before, .project-row:hover::after {
+      transform: translateX(.24em);
+    }
+  }
+  .action:focus-visible::after, .return-link:focus-visible::before, .project-row:focus-visible::after {
+    transform: translateX(.24em);
+  }
+  .action:active::after, .return-link:active::before, .project-row:active::after {
+    transform: scale(.82);
+    transition-duration: 60ms;
+  }
+
+  @supports (animation-timeline: scroll(root)) {
+    :root[data-docked] .site-header::after {
+      content: '';
+      block-size: 2px;
+      background: var(--signal);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: reading-line linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* The heading settles as it crosses the lower edge. The copy and links
+     stay fully visible, selectable and in their final positions throughout. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 26%) {
+    .home-section, .about-education { view-timeline: --chapter block; }
+    .home-section::after, .about-education::after {
+      animation: reading-line linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 0% cover 26%;
+    }
+    :is(.home-section, .about-education) > h2:not([tabindex]) {
+      animation: section-entry linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 0% cover 26%;
+    }
+  }
+}
+
+@keyframes reading-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes section-entry {
+  from { transform: translateY(.875rem); }
+  to { transform: translateY(0); }
+}
+
+@media (forced-colors: active) {
+  .project-row { --signal: LinkText; }
+  main :is(h1, h2)[tabindex]:focus-visible { outline-color: CanvasText; }
+  .site-nav [aria-current] { text-decoration-style: double; }
+  .action::after, .return-link::before, .project-row::after {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}

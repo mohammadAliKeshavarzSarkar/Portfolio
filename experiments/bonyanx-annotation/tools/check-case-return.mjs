@@ -30,6 +30,22 @@ async function focused(page, id) {
   await page.waitForFunction(target => document.activeElement?.id === target, id)
 }
 
+// A link can intersect the viewport and still be behind the sticky header.
+// Match a reader who has brought the link into view before recording
+// the origin. Otherwise Playwright can scroll again as part of tap().
+async function visibleLinkPosition(link) {
+  await link.scrollIntoViewIfNeeded()
+  return link.evaluate(anchor => {
+    const canHit = () => {
+      const rect = anchor.getBoundingClientRect()
+      return anchor.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+    }
+    if (!canHit()) anchor.scrollIntoView({ block: 'center' })
+    if (!canHit()) throw new Error(`Cannot reach ${anchor.id} before the jump`)
+    return scrollY
+  })
+}
+
 const [siteUrl] = process.argv.slice(2)
 assert(!siteUrl || URL.canParse(siteUrl), 'Pass the site URL after npm run test:case-return --')
 const server = siteUrl ? null : await preview({ preview: { host: '127.0.0.1', port: 0 } })
@@ -101,7 +117,7 @@ try {
           console.log(`${width}px reveal with ${reducedMotion}: ${motion.animation}`)
         }
 
-        const initialY = await page.evaluate(() => scrollY)
+        const initialY = await visibleLinkPosition(link)
         assert(initialY > 0)
 
         if (touch) await link.tap()
@@ -150,8 +166,7 @@ try {
         await page.goto(base + path)
         const link = page.locator(`#${linkId}`)
         await page.evaluate(() => document.fonts.ready)
-        await link.scrollIntoViewIfNeeded()
-        const initialY = await page.evaluate(() => scrollY)
+        const initialY = await visibleLinkPosition(link)
         if (touch) await link.tap()
         else await link.press('Enter')
         await focused(page, nextFocus)
@@ -166,8 +181,7 @@ try {
       await focused(page, 'home-story')
       const homeContact = page.locator('#home-contact-link')
       await page.evaluate(() => document.fonts.ready)
-      await homeContact.scrollIntoViewIfNeeded()
-      const homeContactScroll = await page.evaluate(() => scrollY)
+      const homeContactScroll = await visibleLinkPosition(homeContact)
       if (touch) await homeContact.tap()
       else await homeContact.press('Enter')
       await focused(page, 'contact')
@@ -221,8 +235,7 @@ try {
           if (enlarge) document.documentElement.style.fontSize = '200%'
           await document.fonts.ready
         }, width === 320)
-        await shortcut.scrollIntoViewIfNeeded()
-        const shortcutScroll = await page.evaluate(() => scrollY)
+        const shortcutScroll = await visibleLinkPosition(shortcut)
         if (touch) await shortcut.tap()
         else await shortcut.press('Enter')
         await page.waitForURL(`${shortcutCase}#${destination}`)
@@ -245,8 +258,7 @@ try {
         if (enlarge) document.documentElement.style.fontSize = '200%'
         await document.fonts.ready
       }, width === 320)
-      await contributionLink.scrollIntoViewIfNeeded()
-      const openingScroll = await page.evaluate(() => scrollY)
+      const openingScroll = await visibleLinkPosition(contributionLink)
       if (touch) await contributionLink.tap()
       else await contributionLink.press('Enter')
       await focused(page, 'contribution')
@@ -255,8 +267,7 @@ try {
         await page.keyboard.press('Tab')
         await focused(page, 'case-evidence-link')
       }
-      await evidenceLink.scrollIntoViewIfNeeded()
-      const contributionScroll = await page.evaluate(() => scrollY)
+      const contributionScroll = await visibleLinkPosition(evidenceLink)
       if (touch) await evidenceLink.tap()
       else await page.keyboard.press('Enter')
       await page.waitForURL(evidenceUrl)
@@ -284,8 +295,7 @@ try {
         body: '<h1 id="services">Public services fixture</h1>',
         contentType: 'text/html',
       }))
-      await caseSource.scrollIntoViewIfNeeded()
-      const sourceScroll = await page.evaluate(() => scrollY)
+      const sourceScroll = await visibleLinkPosition(caseSource)
       if (touch) await caseSource.tap()
       else await caseSource.press('Enter')
       await page.waitForURL(`${sourceUrl}#services`)
@@ -376,7 +386,7 @@ try {
 
       const aboutCase = page.getByRole('link', { name: 'Read the Kala Chemie case', exact: true })
       await aboutCase.focus()
-      const caseEntryScroll = await page.evaluate(() => scrollY)
+      const caseEntryScroll = await visibleLinkPosition(aboutCase)
       await aboutCase.press('Enter')
       await focused(page, 'project-story')
       await page.goBack()
