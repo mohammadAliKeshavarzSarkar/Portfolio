@@ -46,7 +46,8 @@ try {
       ['/', '.site-nav a[href="#work"]'],
       ['/', '.site-nav a[href="./about/index.html"]'],
       ['/', '.home-intro-primary'],
-      ['/', 'main a[href="./about/index.html"]'],
+      ['/', '#portrait-link'],
+      ['/', '#home-about-link'],
       ['/', 'main a[href="./work/index.html"]'],
     ]
     for (const [route, target] of startupTargets) {
@@ -74,7 +75,7 @@ try {
         await beforeApp.unroute(appBundle)
       }
     }
-    console.log('Eight delayed-bundle checks kept the focused link or heading at the same scroll position.')
+    console.log(startupTargets.length, 'delayed-bundle checks kept the focused link or heading at the same scroll position.')
   } finally {
     await beforeApp.close()
   }
@@ -118,7 +119,7 @@ try {
               style.sheet.disabled = !useTextSpacing
               document.documentElement.style.fontSize = `${fontScale}%`
               const viewportWidth = document.documentElement.clientWidth
-              const elements = document.querySelectorAll('.site-nav a, .evidence, main h1, main h2, main p, main a, main dt, main dd')
+              const elements = document.querySelectorAll('.site-nav a, .evidence, main h1, main h2, main p, main a, main button, main dt, main dd')
               const overflow = [...elements].filter(element => {
                 const box = element.getBoundingClientRect()
                 return box.left + scrollX < -1 || box.right + scrollX > viewportWidth + 1

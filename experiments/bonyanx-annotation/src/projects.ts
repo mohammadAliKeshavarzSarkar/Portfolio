@@ -2,14 +2,14 @@ import type { PortraitVariant } from './ProfilePortrait'
 
 export const projects = [
   {
-    id: 'bonyanx',
+    id: 'bonyanx' as const,
     name: 'BonyanX',
     role: 'UI/UX design and front-end development',
     summary: 'I contributed to the design and front end of BonyanX’s website, helping the company explain its services to visitors.',
     caseUrl: 'case/index.html',
   },
   {
-    id: 'poushesh-caspian',
+    id: 'poushesh-caspian' as const,
     caseUrl: 'work/poushesh-caspian.html',
     story: {
       title: 'Design a catalog that staff can maintain',
@@ -22,7 +22,7 @@ export const projects = [
     summary: 'I worked with the client’s team on a large product catalog and explored how staff could manage it through an administration panel.',
   },
   {
-    id: 'kala-chemie',
+    id: 'kala-chemie' as const,
     caseUrl: 'work/kala-chemie.html',
     story: {
       title: 'Add a product catalog to an inherited codebase',
@@ -36,7 +36,7 @@ export const projects = [
     summary: 'I read and traced the existing code, then added a product catalog page that followed the site’s structure.',
   },
   {
-    id: 'ghahveh-khavarmiane',
+    id: 'ghahveh-khavarmiane' as const,
     caseUrl: 'work/ghahveh-khavarmiane.html',
     story: {
       title: 'Design and build a corporate website in one day',
@@ -50,7 +50,7 @@ export const projects = [
     summary: 'I prioritized the essential pages and information to design and build a coffee-cup manufacturer’s website in one day.',
   },
   {
-    id: 'toolgostar',
+    id: 'toolgostar' as const,
     caseUrl: 'work/toolgostar.html',
     story: {
       title: 'Build a text-led corporate site and handle hosting issues',

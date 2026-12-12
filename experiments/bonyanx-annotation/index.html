@@ -9,6 +9,13 @@
     <title>Mohammad Ali Keshavarz — UI/UX Designer and Front-End Developer</title>
   </head>
   <body data-page="home">
+    <script>
+      // Start with the static HTML, even when the application bundle arrives late.
+      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate'
+        && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.dataset.introStart = performance.now()
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
