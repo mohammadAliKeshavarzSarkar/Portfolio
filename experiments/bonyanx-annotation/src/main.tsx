@@ -409,16 +409,23 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     if (caseContributionShortcut && history.state?.caseJumpIndex === undefined) {
       history.replaceState({ ...history.state, caseJumpIndex }, '')
     }
+    // Back can arrive before the browser delivers the first hashchange. Tag
+    // new fragment entries at popstate so the previous index is still known.
+    const numberNewEntry = () => {
+      if (history.state?.caseJumpIndex === undefined) {
+        caseJumpIndex += 1
+        history.replaceState({ ...history.state, caseJumpIndex }, '')
+      }
+    }
     const syncSection = (event: HashChangeEvent) => {
+      if (event.newURL !== location.href) return
       const hash = location.hash
       const previousHash = new URL(event.oldURL).hash
       const entryIndex = history.state?.caseJumpIndex
       const goingBack = typeof entryIndex === 'number' && entryIndex < caseJumpIndex
       if (caseContributionShortcut) {
-        // A native fragment link creates an entry without state. Number it so a
-        // later traversal can distinguish Back from Forward to a repeated hash.
-        caseJumpIndex = entryIndex ?? caseJumpIndex + 1
-        if (entryIndex === undefined) history.replaceState({ ...history.state, caseJumpIndex }, '')
+        if (entryIndex === undefined) numberNewEntry()
+        else caseJumpIndex = entryIndex
       }
       const origin = history.state?.caseJumpOrigin
       const link = goingBack && caseContributionShortcut && origin && document.getElementById(origin.id)
@@ -443,8 +450,12 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
       }
     }
 
+    if (caseContributionShortcut) addEventListener('popstate', numberNewEntry)
     addEventListener('hashchange', syncSection)
-    return () => removeEventListener('hashchange', syncSection)
+    return () => {
+      removeEventListener('popstate', numberNewEntry)
+      removeEventListener('hashchange', syncSection)
+    }
   }, [])
 
   useLayoutEffect(() => {

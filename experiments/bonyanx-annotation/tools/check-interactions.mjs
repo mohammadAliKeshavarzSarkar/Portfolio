@@ -173,6 +173,14 @@ try {
     await page.waitForFunction(() => document.activeElement.id === 'case-contribution-link')
   }
   console.log('Back restored the shortcut after entering the same case fragment twice.')
+  await page.goto(base + '/case/index.html?case-jump=contribution')
+  await page.waitForSelector('#case-contribution-link')
+  await page.evaluate(() => {
+    document.querySelector('#case-contribution-link').click()
+    history.back()
+  })
+  await page.waitForFunction(() => location.hash === '' && document.activeElement.id === 'case-contribution-link')
+  console.log('An immediate Back from contribution restored the initiating link.')
 } finally {
   await browser?.close()
   await server.close()
