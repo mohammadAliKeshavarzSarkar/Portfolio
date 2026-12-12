@@ -20,8 +20,9 @@ Then read:
 1. [How to read motion as a design system](skills/01-motion-reading.md).
 2. [Tom's opening choreography, with annotated code](skills/02-tom-choreography.md).
 3. [Section-transition patterns and formulas](skills/03-section-transition-patterns.md).
-4. [Coverage, verification results and remaining gaps](COVERAGE.md).
-5. [Original source-backed technical study](STUDY.md) and [implementation reference](BUILD-GUIDE.md).
+4. [Keeping your place while reading a case](skills/04-reading-navigation.md).
+5. [Coverage, verification results and remaining gaps](COVERAGE.md).
+6. [Original source-backed technical study](STUDY.md) and [implementation reference](BUILD-GUIDE.md).
 
 The screenshots below are selected scroll samples, not complete interaction evidence. The JSON reports and source trail supply the technical details.
 

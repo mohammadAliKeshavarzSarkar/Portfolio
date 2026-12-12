@@ -18,7 +18,7 @@ The question for the portfolio is whether a client, teammate, or hiring manager 
 
 The windows are working estimates. Spend more than one hourly run on a comparison when it needs further evidence. Start each run from the latest GitHub record and document the next decision. Progress with reversible work where a project artifact or a reader session is still pending.
 
-[Latest full review and live rollout](runs/2026-12-11-manual-portfolio-review.md) · [Sprint release handoff](runs/2026-12-10-2300.md)
+[Motion preview](https://mohammadalikeshavarzsarkar.github.io/Portfolio/motion/) · [Scroll and interaction review](runs/2026-12-12-manual-motion-review.md) · [Previous rollout](runs/2026-12-11-manual-portfolio-review.md) · [Sprint release handoff](runs/2026-12-10-2300.md)
 
 ### Reference review
 
