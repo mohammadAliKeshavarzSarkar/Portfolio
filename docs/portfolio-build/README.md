@@ -2,7 +2,7 @@
 
 Build an original React and TypeScript portfolio around an accessible journey from Home to selected work and back. Give priority to visual hierarchy, native scrolling, purposeful animation, and microinteractions. Keep the professional experience overview, About, and Contact within reach.
 
-[20-step MAK motion plan](motion-plan.md) · [Kala Chemie comparison and checks](runs/2026-12-12-manual-motion-plan.md) · [Four live portfolio studies](../reference-study/skills/06-interaction-choices.md)
+[Home interaction update](runs/2026-12-12-manual-kala-fit.md) · [20-step MAK motion plan](motion-plan.md) · [Original comparison](runs/2026-12-12-manual-motion-plan.md) · [Four live portfolio studies](../reference-study/skills/06-interaction-choices.md)
 
 ## Revised sprint phases
 

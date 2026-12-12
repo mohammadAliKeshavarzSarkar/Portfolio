@@ -1,6 +1,8 @@
 # MAK portfolio motion plan
 
-**Proposed sequence · 12 December 2026**
+**12 December 2026** · [Steps 02 and 03 in the React build](runs/2026-12-12-manual-kala-fit.md) · [Before and after](evidence/motion-plan/MAK-Kala-comparison.html)
+
+The sprint branch now uses C on Home at 220 ms. The accent fades in under the illustration column. The original study below and its downloadable storyboard preserve the starting point. The next comparison is step 04, navigation and reading position.
 
 [Review the current site](https://mohammadalikeshavarzsarkar.github.io/Portfolio/motion/) · [Four new Awwwards studies](../reference-study/skills/06-interaction-choices.md) · [Verification notes](runs/2026-12-12-manual-motion-plan.md)
 
@@ -46,8 +48,8 @@ Each number is a separate reviewable task. Finish it with a decision to keep, re
 | Step | Work and comparison | Ready to move on when |
 | --- | --- | --- |
 | 01 · Record the starting point | Start from [merged PR 47](https://github.com/mohammadAliKeshavarzSarkar/Portfolio/pull/47). Record the current and reduced Kala row at 390 and 1366 px. Check the same link in the directory, About and previous case. | **Baseline recorded.** Home, Work and the previous case use the illustration. About has a text link. Return focus worked from all four. |
-| 02 · Kala Chemie on Home | A, B and C have been tried locally on one Home row. Both timings reached the same endpoint for C. Judge the rhythm at actual size, then compare the underline separately. | One tap, Tab, Enter, pointer exit, rapid re-entry and Back work. Record a preferred version and any unresolved reader question. |
-| 03 · Shared controls | Inventory primary action, inline link, return, external link, project row and Compact switch. Retain the existing directional arrows. Compare one common press duration with the current 60 and 70 ms variants. | Focus is immediate. An arrow points down for a section, back for return and outward for an external link. No button or text shifts. |
+| 02 · Kala Chemie on Home | **Implemented for review.** C at 220 ms. The remaining eight blocks and the link stay still. | Pointer, keyboard, touch emulation and reduced motion checked. Ask readers what the addition represents. |
+| 03 · Shared controls | **Implemented for review.** The four Home rows use a fixed accent matching the illustration width. Action, return, project and case preview arrows share a 70 ms press. | Leave keyboard focus visible, restore the resting mark after a cancelled drag and preserve the existing arrow directions. The Compact switch keeps its separate on/off behavior. |
 | 04 · Navigation and reading position | Compare the current moving rule with an immediate underline on the active destination. Keep the reading line separate from focus, section state and hover. | Scroll, reverse, Tab, Skip, deep links and Back identify the right destination. A header taller than one fifth of the viewport releases the reading area. |
 | 05 · Name and portrait | Keep the role, name, work action and editorial portrait together. Compare the current 700 ms diagonal portrait cut with a shorter cut, holding name timing fixed. Then test the portrait link with a static photo and only its caption reacting. | The two name lines hold before Inter loads. Explore my work and About work immediately. No intro replays on a return, fragment or reduced-motion visit. |
 

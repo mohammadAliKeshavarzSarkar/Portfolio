@@ -122,7 +122,7 @@
     transform: translateX(var(--preview-step, 0));
     transition: transform 210ms ease-out;
   }
-  .case-preview:active .preview-arrow { transform: scale(.87); transition-duration: 70ms; }
+  .case-preview:active .preview-arrow { transform: scale(.87); transition-duration: var(--arrow-press); }
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 85%) {
     .preview-print { view-timeline: --cover block; }
     .preview-print > * {
