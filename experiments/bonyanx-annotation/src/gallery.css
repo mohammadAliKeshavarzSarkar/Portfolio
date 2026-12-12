@@ -249,7 +249,8 @@
   from { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
   to { clip-path: polygon(0 0, 200% 0, 0 200%, 0 200%); }
 }
-@keyframes caption-entry { from { transform: translateY(.5rem); opacity: .5; } }
+/* Keep the caption at full contrast even on the first frame. */
+@keyframes caption-entry { from { transform: translateY(.5rem); } }
 
 /* Each poster has one moving part. Translate the print, never its hit area. */
 @media (prefers-reduced-motion: no-preference) {
@@ -257,12 +258,12 @@
     transform-origin: center;
     transition: transform 450ms cubic-bezier(.18,.76,.22,1);
   }
-  :is(.project-row, .project--featured, .work-item):is(:focus-within, :active) {
+  :is(.project-row, .project--featured, .work-item, .case-preview):is(:focus-within, :active) {
     --turn: 28deg;
     --lift: -24px;
   }
   @media (hover: hover) and (pointer: fine) {
-    :is(.project-row, .project--featured, .work-item):hover {
+    :is(.project-row, .project--featured, .work-item, .case-preview):hover {
       --turn: 28deg;
       --lift: -24px;
     }

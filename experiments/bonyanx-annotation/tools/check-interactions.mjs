@@ -61,7 +61,11 @@ try {
   })
   await row.locator('p').click()
   await page.waitForFunction(() => document.activeElement.id === 'project-story')
-  assert(await page.evaluate(() => document.querySelector('.case-intro .label').getBoundingClientRect().top
+  await page.waitForSelector('html[data-docked]')
+  await page.evaluate(() => document.fonts.ready)
+  // A late fragment scroll in WebKit could hide the role after focus arrived.
+  await page.waitForFunction(() => scrollY === 0)
+  assert(await page.evaluate(() => document.querySelector('.case-byline').getBoundingClientRect().top
     >= document.querySelector('header').getBoundingClientRect().bottom))
   await page.goBack()
   await page.waitForFunction(() => document.activeElement === document.querySelector('.project-row'))
@@ -89,10 +93,14 @@ try {
       && print.querySelector('.print-caption').innerText.includes(row.querySelector('h2').textContent)
   }, index)
   await selected(0)
+  const freezeCaption = await page.addStyleTag({ content: '.work-gallery .print-caption { animation-play-state: paused; }' })
   for (const index of [1, 2, 3, 4, 2, 0]) {
     await items.nth(index).evaluate(row => row.scrollIntoView({ block: 'center' }))
     await selected(index)
+    assert.equal(await items.nth(index).locator('.print-caption').evaluate(el => getComputedStyle(el).opacity), '1',
+      'The caption lost contrast at the start of its animation')
   }
+  await freezeCaption.evaluate(style => style.remove())
   const second = await items.nth(1).locator('article').boundingBox()
   await page.mouse.move(second.x + 40, second.y + 30)
   await selected(1)
@@ -181,6 +189,58 @@ try {
   })
   await page.waitForFunction(() => location.hash === '' && document.activeElement.id === 'case-contribution-link')
   console.log('An immediate Back from contribution restored the initiating link.')
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(base + '/case/index.html#case-next')
+  await page.waitForFunction(() => document.activeElement.id === 'case-next')
+  await page.evaluate(() => document.fonts.ready)
+  const nextProject = page.getByRole('link', { name: 'Next project Bonyan Poushesh Caspian', exact: true })
+  await page.locator('#case-contact').focus()
+  await page.mouse.move(0, 0)
+  const scrollCover = await page.evaluate(() => CSS.supports('animation-timeline: view()')
+    && CSS.supports('animation-range: entry 0% entry 85%'))
+  for (const fraction of [.1, 1, .1, 1]) {
+    await nextProject.locator('.preview-print').evaluate((frame, fraction) => {
+      const rect = frame.getBoundingClientRect()
+      scrollBy(0, rect.top - innerHeight + rect.height * fraction)
+    }, fraction)
+    await page.waitForFunction(({ fraction, scrollCover }) => {
+      const art = getComputedStyle(document.querySelector('#case-next .project-art'))
+      if (!scrollCover) return art.animationName === 'none'
+      const scale = art.transform === 'none' ? 1 : new DOMMatrix(art.transform).a
+      return fraction < 1 ? scale > 1.1 : Math.abs(scale - 1) < .01
+    }, { fraction, scrollCover })
+  }
+  await nextProject.evaluate(link => link.scrollIntoView({ block: 'center' }))
+  console.log('Project illustration on forward and reverse scroll', scrollCover ? 'animated' : 'static')
+  await page.waitForFunction(() => new DOMMatrix(getComputedStyle(document.querySelector('#case-next'), '::after').transform).a < .01)
+  const restingBox = await nextProject.boundingBox()
+  await nextProject.hover()
+  await page.waitForFunction(() => {
+    const link = document.querySelector('#case-next')
+    return new DOMMatrix(getComputedStyle(link, '::after').transform).a > .99
+      && new DOMMatrix(getComputedStyle(link.querySelector('.preview-arrow')).transform).e > 4
+  })
+  assert.deepEqual(await nextProject.boundingBox(), restingBox, 'The link moved under the pointer')
+  await nextProject.locator('.project-art').click()
+  await page.waitForFunction(() => document.activeElement.id === 'project-story')
+  await page.goBack()
+  await page.waitForFunction(() => document.activeElement.id === 'case-next')
+  console.log('The project preview held its position on hover. Back restored the link after clicking its artwork.')
+
+  await phone.goto(base + '/work/toolgostar.html')
+  await phone.waitForSelector('html[data-docked]')
+  const about = phone.getByRole('link', { name: 'About me Mohammad Ali Keshavarz', exact: true })
+  await about.scrollIntoViewIfNeeded()
+  await about.locator('.preview-portrait').evaluate(img => img.decode())
+  assert(await about.evaluate(link => getComputedStyle(link.querySelector('.preview-portrait')).animationName === 'none'
+    && getComputedStyle(link.querySelector('.preview-arrow')).transitionDuration === '0s'
+    && getComputedStyle(link, '::after').transitionDuration === '0s'))
+  await about.locator('.preview-portrait').tap()
+  await phone.waitForURL(/about\/index.html$/)
+  await phone.goBack()
+  await phone.waitForFunction(() => document.activeElement.id === 'case-about')
+  console.log('The last project led to About by touch with reduced motion. Back restored the portrait link.')
 } finally {
   await browser?.close()
   await server.close()

@@ -12,6 +12,7 @@ export const projects = [
     id: 'poushesh-caspian' as const,
     caseUrl: 'work/poushesh-caspian.html',
     story: {
+      question: 'How could we make a large catalog easy to browse and easy for staff to update?',
       title: 'Design a catalog that staff can maintain',
       problem: 'Visitors needed to browse a large product range, and staff needed to keep it up to date. I worked with the client’s team to understand both sets of requirements.',
       contribution: 'I explored different ways to organize the backend and product administration. When the client’s team and I had different preferences about the interface, I explained my reasoning and worked through their requirements with them. The site used Next.js and Django and was deployed on cPanel.',
@@ -25,6 +26,7 @@ export const projects = [
     id: 'kala-chemie' as const,
     caseUrl: 'work/kala-chemie.html',
     story: {
+      question: 'Where do I start when I’m adding a page to someone else’s codebase?',
       title: 'Add a product catalog to an inherited codebase',
       problem: 'Kala Chemie needed a product catalog page added to a site another developer had built. My role was to add the page within the existing project.',
       contribution: 'I read the code before making changes and traced how its parts worked together. Once I understood where the new page fit, I built it within the existing structure.',
@@ -39,6 +41,7 @@ export const projects = [
     id: 'ghahveh-khavarmiane' as const,
     caseUrl: 'work/ghahveh-khavarmiane.html',
     story: {
+      question: 'What could I build in a day for a company that makes coffee cups?',
       title: 'Design and build a corporate website in one day',
       problem: 'A coffee-cup manufacturer needed a simple corporate website that introduced the company clearly. I had one day to design and build it.',
       contribution: 'I chose the essential pages and information, then built the site with plain HTML, CSS, and JavaScript. I kept the layout simple and used subtle motion where it supported the presentation.',
@@ -53,6 +56,7 @@ export const projects = [
     id: 'toolgostar' as const,
     caseUrl: 'work/toolgostar.html',
     story: {
+      question: 'How did I handle hosting issues on my first professional website?',
       title: 'Build a text-led corporate site and handle hosting issues',
       problem: 'ToolGostar was my first professional web project. The client needed a formal corporate website with an emphasis on written information. I used the content to guide my visual approach.',
       contribution: 'I designed and built the site and worked with cPanel. When technical issues came up, I filed support tickets and followed up with the hosting team.',

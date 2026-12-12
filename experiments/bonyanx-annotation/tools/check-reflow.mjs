@@ -125,7 +125,18 @@ try {
                 return box.left + scrollX < -1 || box.right + scrollX > viewportWidth + 1
                   || (element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1)
               })
+              // A link can fit while the last letter of its name wraps onto a line by itself.
+              const brokenWords = []
+              for (const label of document.querySelectorAll('#preview-label, #preview-title')) {
+                const range = document.createRange()
+                for (const match of label.textContent.matchAll(/\S+/g)) {
+                  range.setStart(label.firstChild, match.index)
+                  range.setEnd(label.firstChild, match.index + match[0].length)
+                  if (range.getClientRects().length > 1) brokenWords.push(match[0])
+                }
+              }
               return {
+                brokenWords,
                 documentWidth: document.documentElement.scrollWidth,
                 viewportWidth,
                 overflow: overflow.map(element => element.textContent.trim()),
@@ -136,6 +147,7 @@ try {
             const context = `${width}px ${route} at ${scale}% root font size with ${useTextSpacing ? 'adjusted' : 'default'} text spacing`
             assert.equal(layout.documentWidth, layout.viewportWidth, context)
             assert.deepEqual(layout.overflow, [], context)
+            assert.deepEqual(layout.brokenWords, [], context)
             assert(layout.navigationHeight >= 44, context)
           }
         }
