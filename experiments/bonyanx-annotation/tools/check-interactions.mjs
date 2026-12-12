@@ -4,6 +4,18 @@ import { preview } from 'vite'
 
 const engine = { chromium, firefox, webkit }[process.env.BROWSER_ENGINE ?? 'chromium']
 assert(engine, 'Use chromium, firefox or webkit')
+
+// Inspect the SVG group rather than its scaled, scroll-dependent screen position.
+function waitForBlock(page, selector, offset) {
+  return page.waitForFunction(({ selector, offset }) => {
+    const block = document.querySelector(selector)
+    const transform = getComputedStyle(block).transform
+    const y = transform === 'none' ? 0 : new DOMMatrix(transform).f
+    return Math.abs(y - offset) < .001
+  }, { selector, offset })
+}
+
+const homeBlock = '.project-row .art-block'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 let browser
 try {
@@ -57,7 +69,9 @@ try {
   await row.hover()
   await page.waitForFunction(() => {
     const row = document.querySelector('.project-row')
-    return new DOMMatrix(getComputedStyle(row, '::before').transform).a > .99
+    const rule = getComputedStyle(row, '::before')
+    return rule.opacity === '1' && rule.transform === 'none'
+      && Math.abs(parseFloat(rule.width) - row.querySelector('svg').getBoundingClientRect().width) < 1
   })
   await row.locator('p').click()
   await page.waitForFunction(() => document.activeElement.id === 'project-story')
@@ -70,6 +84,32 @@ try {
   await page.goBack()
   await page.waitForFunction(() => document.activeElement === document.querySelector('.project-row'))
   console.log('Home jump, next tab stop, row hover, description click, visible case role and Back focus passed.')
+
+  const kala = page.locator('#project-link-kala-chemie')
+  await page.mouse.move(0, 0)
+  await kala.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  await waitForBlock(page, homeBlock, -44)
+  const kalaBox = await kala.boundingBox()
+  await kala.hover()
+  await waitForBlock(page, homeBlock, 0)
+  assert.deepEqual(await kala.boundingBox(), kalaBox, 'The illustration moved its link')
+  // Cancelling a press can leave DOM focus on the link without a visible focus ring.
+  await page.mouse.down()
+  await page.mouse.move(0, 0)
+  await page.mouse.up()
+  await waitForBlock(page, homeBlock, -44)
+  assert(await kala.evaluate(el => getComputedStyle(el, '::before').opacity === '0'
+    && getComputedStyle(el, '::after').transform === 'none'), 'Cancelled row still looks pressed')
+  await row.focus()
+  await page.keyboard.press('Tab')
+  assert(await kala.evaluate(el => document.activeElement === el && el.matches(':focus-visible')))
+  await waitForBlock(page, homeBlock, 0)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await waitForBlock(page, homeBlock, -44)
+  assert(await kala.evaluate(el => getComputedStyle(el, '::before').opacity === '1'
+    && getComputedStyle(el.querySelector('.art-block')).transitionDuration === '0s'))
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  console.log('Kala Chemie fits on hover and Tab. Reduced motion keeps the initial art and the focused accent.')
 
   await page.setViewportSize({ width: 844, height: 320 })
   await page.waitForFunction(() => getComputedStyle(document.querySelector('header')).position !== 'sticky')
@@ -110,6 +150,7 @@ try {
     await page.keyboard.press('Tab')
     await selected(index)
     assert(await items.nth(index).locator('a').evaluate(link => document.activeElement === link))
+    if (index === 2) await waitForBlock(page, '.work-item .art-block', -68)
   }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const staticPrints = () => document.querySelectorAll('.work-print').length === 5

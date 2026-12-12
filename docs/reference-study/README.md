@@ -21,8 +21,10 @@ Then read:
 2. [Tom's opening choreography, with annotated code](skills/02-tom-choreography.md).
 3. [Section-transition patterns and formulas](skills/03-section-transition-patterns.md).
 4. [Keeping your place while reading a case](skills/04-reading-navigation.md).
-5. [Coverage, verification results and remaining gaps](COVERAGE.md).
-6. [Original source-backed technical study](STUDY.md) and [implementation reference](BUILD-GUIDE.md).
+5. [Keeping a project recognizable across pages](skills/05-project-motion.md).
+6. [What does a gesture tell you about the work?](skills/06-interaction-choices.md).
+7. [Coverage, verification results and remaining gaps](COVERAGE.md).
+8. [Original source-backed technical study](STUDY.md) and [implementation reference](BUILD-GUIDE.md).
 
 The screenshots below are selected scroll samples, not complete interaction evidence. The JSON reports and source trail supply the technical details.
 

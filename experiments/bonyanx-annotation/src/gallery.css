@@ -80,9 +80,8 @@
 /* Project identifiers repeat beside the corresponding case. */
 .project-art { display: block; width: 100%; aspect-ratio: 5 / 4; background: var(--line); }
 .art-block { transform: translateY(-44px); }
-.project-summary .project-art, .project-row .project-art, .case-byline .project-art {
-  width: clamp(4.25rem, 7.5vw, 7rem);
-}
+.project-summary, .project-row { --thumb-width: clamp(4.25rem, 7.5vw, 7rem); }
+.project-summary .project-art, .project-row .project-art { width: var(--thumb-width); }
 .project-row { grid-template-columns: auto minmax(0, 5fr) minmax(0, 4fr); }
 .case-byline { display: flex; align-items: center; gap: 1rem; }
 .case-byline .project-art { flex: none; width: 4rem; }
@@ -91,7 +90,8 @@
   .project-row .project-art { grid-row: span 2; }
 }
 @media (max-width: 30rem) {
-  .project-row .project-art { grid-row: auto; width: 3.75rem; }
+  .project-row { --thumb-width: 3.75rem; }
+  .project-row .project-art { grid-row: auto; }
   .project-row p { grid-column: 1 / -1; }
 }
 @media (max-width: 21rem) {
@@ -258,20 +258,24 @@
     transform-origin: center;
     transition: transform 450ms cubic-bezier(.18,.76,.22,1);
   }
-  :is(.project-row, .project--featured, .work-item, .case-preview):is(:focus-within, :active) {
-    --turn: 28deg;
-    --lift: -24px;
+  .project-row:is(:focus-visible, :active),
+  :is(.project--featured, .work-item, .case-preview):is(:focus-within, :active) {
+    --art-active: 1;
   }
   @media (hover: hover) and (pointer: fine) {
     :is(.project-row, .project--featured, .work-item, .case-preview):hover {
-      --turn: 28deg;
-      --lift: -24px;
+      --art-active: 1;
     }
   }
-  .art-orbits, .art-clock { transform: rotate(var(--turn, 0deg)); }
-  .art-page { transform: translateY(calc(var(--lift, 0px) * -.6)); }
-  .art-block { transform: translateY(calc(-44px + var(--lift, 0px))); }
-  .art-lines { transform: translateX(calc(var(--lift, 0px) * -.75)); }
+  .art-orbits, .art-clock { transform: rotate(calc(28deg * var(--art-active, 0))); }
+  .art-page { transform: translateY(calc(14.4px * var(--art-active, 0))); }
+  .art-lines { transform: translateX(calc(18px * var(--art-active, 0))); }
+  .art-block { transform: translateY(calc(-44px + var(--block-travel, -24px) * var(--art-active, 0))); }
+  /* Kala Chemie on Home: the new block fits into the existing grid. */
+  .project-row .art-block {
+    --block-travel: 44px;
+    transition-duration: 220ms;
+  }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
     .project-row, .project--featured { view-timeline: --row block; }
