@@ -1,0 +1,305 @@
+/* The wider system UI fallback put "Ali" on a third line before Inter arrived. */
+#name { font-family: 'Inter Variable', Arial, sans-serif; }
+@media (min-width: 62rem) {
+  .home-intro--split[data-portrait] #name { font-size: clamp(2.1rem, 7.5vw, 6.7rem); }
+}
+.name-line, .name-line > span { display: block; }
+.name-line { overflow: clip; overflow-clip-margin: .06em; }
+.home-portrait {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1;
+  background: var(--line);
+  justify-self: center;
+  align-self: center;
+}
+.portrait-photo { display: block; width: 100%; height: auto; }
+.portrait-caption {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: .65rem 1rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  background: var(--paper);
+  color: var(--ink);
+}
+.portrait-caption::after {
+  content: '';
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  background: var(--ink);
+  clip-path: polygon(0 45%, 78% 45%, 46% 13%, 53% 6%, 97% 50%, 53% 94%, 46% 87%, 78% 55%, 0 55%);
+  rotate: -45deg;
+}
+.home-portrait:is(:active, :focus-visible) .portrait-caption { box-shadow: inset 0 -3px var(--signal); }
+
+@media (min-width: 62rem) {
+  .home-portrait { justify-self: end; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-portrait:hover .portrait-caption { box-shadow: inset 0 -3px var(--signal); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro-start] .name-line > span {
+    animation: type-entry 540ms cubic-bezier(.18,.8,.22,1) var(--intro-delay, 0ms) backwards;
+  }
+  [data-intro-start] .name-line + .name-line > span {
+    animation-delay: calc(var(--intro-delay, 0ms) + 70ms);
+  }
+  [data-intro-start] .home-portrait::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    background: var(--signal);
+    animation: print-cut 700ms cubic-bezier(.55,0,.18,1) var(--intro-delay, 0ms) backwards;
+    clip-path: polygon(200% 0, 200% 0, 100% 100%, 100% 100%);
+  }
+  .portrait-photo { transition: scale 480ms cubic-bezier(.2,.7,.2,1); }
+  .portrait-caption::after { transition: transform 220ms ease-out; }
+  .home-portrait:focus-visible .portrait-photo { scale: 1.035; }
+  .home-portrait:focus-visible .portrait-caption::after { transform: translateX(.24em); }
+  @media (hover: hover) and (pointer: fine) {
+    .home-portrait:hover .portrait-photo { scale: 1.035; }
+    .home-portrait:hover .portrait-caption::after { transform: translateX(.24em); }
+  }
+  .home-portrait:active .portrait-photo { scale: 1.015; transition-duration: 80ms; }
+}
+@keyframes type-entry { from { transform: translateY(105%); } }
+@keyframes print-cut {
+  from { clip-path: polygon(0 0, 200% 0, 100% 100%, -100% 100%); }
+  to { clip-path: polygon(200% 0, 200% 0, 100% 100%, 100% 100%); }
+}
+
+/* Project identifiers repeat beside the corresponding case. */
+.project-art { display: block; width: 100%; aspect-ratio: 5 / 4; background: var(--line); }
+.art-block { transform: translateY(-44px); }
+.project-summary .project-art, .project-row .project-art, .case-byline .project-art {
+  width: clamp(4.25rem, 7.5vw, 7rem);
+}
+.project-row { grid-template-columns: auto minmax(0, 5fr) minmax(0, 4fr); }
+.case-byline { display: flex; align-items: center; gap: 1rem; }
+.case-byline .project-art { flex: none; width: 4rem; }
+@media (max-width: 50rem) {
+  .project-row { grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; }
+  .project-row .project-art { grid-row: span 2; }
+}
+@media (max-width: 30rem) {
+  .project-row .project-art { grid-row: auto; width: 3.75rem; }
+  .project-row p { grid-column: 1 / -1; }
+}
+@media (max-width: 21rem) {
+  .project-row { grid-template-columns: minmax(0, 1fr); }
+  .case-byline { flex-wrap: wrap; }
+}
+
+/* Reserve the switch's space in the static HTML and expose it once operable. */
+.work-intro { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.view-switch {
+  visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+:root[data-work-ready] .view-switch { visibility: visible; }
+.view-switch span {
+  flex: none;
+  display: flex;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: 3px;
+  width: 42px;
+  height: 24px;
+}
+.view-switch span::after {
+  content: '';
+  background: currentColor;
+  border-radius: 50%;
+  width: 16px;
+}
+.view-switch[aria-checked="true"] span { background: var(--ink); }
+.view-switch[aria-checked="true"] span::after { transform: translateX(18px); background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .view-switch span { transition: background-color 180ms ease; }
+  .view-switch span::after { transition: transform 200ms ease-out, background-color 180ms ease; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .view-switch:hover { text-decoration: underline var(--signal) 2px; text-underline-offset: .3em; }
+}
+@media (forced-colors: active) {
+  .view-switch span::after, .view-switch[aria-checked="true"] span::after {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+
+/* A single illustration per article, also available in the static document. */
+.work-gallery { position: relative; }
+.work-gallery .work-item { border: 0; }
+.work-gallery .work-item article {
+  position: relative;
+  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.work-gallery .work-item:first-child article { border: 0; }
+.work-gallery .work-item article::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto auto 0;
+  height: 3px;
+  width: 3rem;
+  background: var(--signal);
+  transform-origin: left;
+}
+.work-index { color: var(--muted); font-variant-numeric: tabular-nums; }
+.work-print { overflow: clip; }
+.print-caption { display: none; }
+.work-print .project-art { outline: 1px solid var(--line); outline-offset: -1px; }
+@media (max-width: 57.999rem) {
+  .work-gallery { max-width: 38rem; margin-inline: auto; }
+  .work-gallery .work-item article { padding-block: 1.5rem 3.5rem; }
+}
+@media (min-width: 58rem) {
+  .work-gallery { --frame-width: 45%; }
+  .work-gallery .work-item {
+    display: grid;
+    grid-template-columns: var(--frame-width) minmax(0, 1fr);
+    column-gap: 7%;
+    align-items: center;
+  }
+  .work-sheet { padding-block: 1.5rem; }
+  .work-gallery .work-item article { min-height: 20rem; align-content: center; }
+}
+
+/* On tall screens the five frames occupy the same left rail. The text, links
+   and focus targets remain in normal flow. No pinning in the static fallback. */
+@media (min-width: 58rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  .work-gallery .work-item article { min-height: max(20rem, 43vh); }
+  :root:not([data-docked]) .work-print {
+    max-width: 42vh;
+    margin-inline: auto;
+  }
+  :root[data-docked] .work-gallery .work-item { display: block; }
+  :root[data-docked] .work-gallery .work-item article { margin-inline-start: calc(var(--frame-width) + 7%); }
+  :root[data-docked] .work-sheet {
+    position: absolute;
+    inset: 0 auto 0 0;
+    pointer-events: none;
+    width: var(--frame-width);
+    padding: 0;
+  }
+  :root[data-docked] .work-print {
+    position: sticky;
+    top: calc(var(--header-offset) + 1.75rem);
+    max-width: calc((100vh - var(--header-offset) - 7rem) * 1.25);
+    margin-inline: auto;
+    visibility: hidden;
+    transition: visibility 0s 450ms;
+  }
+  :root[data-docked] [data-current] .work-print {
+    visibility: visible;
+    z-index: 1;
+    transition-delay: 0s;
+  }
+  :root[data-docked] [data-current] .work-print .project-art {
+    animation: print-arrival 440ms cubic-bezier(.4,0,.16,1);
+  }
+  /* Disambiguate the artwork when two summaries share the reading area. */
+  :root[data-docked] .print-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-top: .75rem;
+    font-size: .9375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .work-item:not([data-current]) .print-caption { visibility: hidden; }
+  [data-current] .print-caption { animation: caption-entry 300ms ease-out; }
+  .print-caption span {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    padding-inline-end: 1rem;
+    border-right: 2px solid var(--signal);
+  }
+  :root[data-docked] .work-gallery article::before { transition: transform 240ms ease-out; }
+  :root[data-docked] .work-gallery .work-item:not([data-current]) article::before { transform: scaleX(0); }
+}
+@keyframes print-arrival {
+  from { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+  to { clip-path: polygon(0 0, 200% 0, 0 200%, 0 200%); }
+}
+@keyframes caption-entry { from { transform: translateY(.5rem); opacity: .5; } }
+
+/* Each poster has one moving part. Translate the print, never its hit area. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-art :is(.art-orbits, .art-page, .art-block, .art-clock, .art-lines) {
+    transform-origin: center;
+    transition: transform 450ms cubic-bezier(.18,.76,.22,1);
+  }
+  :is(.project-row, .project--featured, .work-item):is(:focus-within, :active) {
+    --turn: 28deg;
+    --lift: -24px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.project-row, .project--featured, .work-item):hover {
+      --turn: 28deg;
+      --lift: -24px;
+    }
+  }
+  .art-orbits, .art-clock { transform: rotate(var(--turn, 0deg)); }
+  .art-page { transform: translateY(calc(var(--lift, 0px) * -.6)); }
+  .art-block { transform: translateY(calc(-44px + var(--lift, 0px))); }
+  .art-lines { transform: translateX(calc(var(--lift, 0px) * -.75)); }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+    .project-row, .project--featured { view-timeline: --row block; }
+    :is(.project-row, .project--featured) .project-art {
+      animation: thumbnail-entry linear both;
+      animation-timeline: --row;
+      animation-range: entry 0% entry 80%;
+    }
+    @media (max-width: 57.999rem) {
+      .work-sheet { view-timeline: --sheet block; }
+      .work-print .project-art {
+        animation: sheet-entry linear both;
+        animation-timeline: --sheet;
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+}
+@keyframes thumbnail-entry {
+  from { transform: translateY(.65rem) rotate(-5deg); }
+  to { transform: none; }
+}
+@keyframes sheet-entry {
+  from { transform: scale(1.08); }
+  to { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .project-art, .portrait-caption::after { forced-color-adjust: none; }
+  .portrait-caption { color: LinkText; background: Canvas; text-decoration: underline; }
+  .portrait-caption::after { background: LinkText; }
+}

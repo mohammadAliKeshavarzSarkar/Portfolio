@@ -12,9 +12,24 @@ try {
   console.log(engine.name(), browser.version())
   const page = await browser.newPage({ viewport: { width: 1366, height: 850 }, reducedMotion: 'no-preference' })
   page.setDefaultTimeout(8000)
+  const font = '**/*.woff2'
+  await page.route(font, route => route.abort())
+  await page.goto(base)
+  await page.waitForSelector('html[data-docked]')
+  const nameLines = () => page.locator('.name-line').evaluateAll(lines => lines.map(line =>
+    Math.round(line.offsetHeight / parseFloat(getComputedStyle(line).lineHeight))))
+  assert.deepEqual(await nameLines(), [1, 1], 'Name wrapped before the web font loaded')
+  await page.unroute(font)
   await page.goto(base)
   await page.waitForSelector('html[data-docked]')
   await page.evaluate(() => document.fonts.ready)
+  assert.deepEqual(await nameLines(), [1, 1])
+  const portrait = page.locator('#portrait-link')
+  assert(await portrait.locator('img').evaluate(img => img.naturalWidth > 0 && img.currentSrc.includes('editorial-portrait')))
+  await portrait.hover()
+  await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.portrait-photo')).scale) > 1)
+  await page.mouse.move(0, 0)
+  console.log('Portrait responds to hover. Name stays on two lines before and after the Inter load.')
   const progress = await page.evaluate(() => CSS.supports('animation-timeline: scroll(root)'))
   for (const portion of [0, .5, 1, .25, 0]) {
     await page.evaluate(value => scrollTo(0, value * (document.documentElement.scrollHeight - innerHeight)), portion)
@@ -60,8 +75,72 @@ try {
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-docked'))
   console.log('Landscape and enlarged header release the reading area.')
 
+  await page.setViewportSize({ width: 1366, height: 850 })
+  await page.goto(base + '/work/index.html')
+  await page.waitForSelector('html[data-docked]')
+  await page.evaluate(() => document.fonts.ready)
+  const items = page.locator('.work-gallery .work-item')
+  assert.equal(await items.count(), 5)
+  const selected = index => page.waitForFunction(i => {
+    const row = document.querySelectorAll('.work-item')[i]
+    const print = row.querySelector('.work-print')
+    return row.hasAttribute('data-current') && getComputedStyle(print).position === 'sticky'
+      && getComputedStyle(print).visibility === 'visible'
+      && print.querySelector('.print-caption').innerText.includes(row.querySelector('h2').textContent)
+  }, index)
+  await selected(0)
+  for (const index of [1, 2, 3, 4, 2, 0]) {
+    await items.nth(index).evaluate(row => row.scrollIntoView({ block: 'center' }))
+    await selected(index)
+  }
+  const second = await items.nth(1).locator('article').boundingBox()
+  await page.mouse.move(second.x + 40, second.y + 30)
+  await selected(1)
+  await items.first().locator('a').focus()
+  await selected(0)
+  for (const index of [1, 2, 3, 4]) {
+    await page.keyboard.press('Tab')
+    await selected(index)
+    assert(await items.nth(index).locator('a').evaluate(link => document.activeElement === link))
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const staticPrints = () => document.querySelectorAll('.work-print').length === 5
+    && [...document.querySelectorAll('.work-print')].every(print =>
+      getComputedStyle(print).position === 'static' && getComputedStyle(print).visibility === 'visible'
+        && getComputedStyle(print.querySelector('svg')).animationName === 'none')
+  await page.waitForFunction(staticPrints)
+  console.log('Gallery followed forward and reverse scrolling, hover, keyboard selection and a live switch to reduced motion.')
+
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' })
   phone.setDefaultTimeout(8000)
+  await phone.goto(base)
+  await phone.waitForSelector('html[data-docked]')
+  assert(await phone.evaluate(() => getComputedStyle(document.querySelector('.name-line > span')).animationName === 'none'
+    && getComputedStyle(document.querySelector('.portrait-photo')).transitionDuration === '0s'))
+  await phone.locator('#portrait-link').tap()
+  await phone.waitForURL(/about\/index.html$/)
+  await phone.goto(base + '/work/index.html')
+  await phone.waitForFunction(staticPrints)
+  const toggle = phone.getByRole('switch', { name: 'Compact view' })
+  const galleryHeight = await phone.evaluate(() => document.documentElement.scrollHeight)
+  await toggle.tap()
+  await phone.waitForSelector('.work-list--grid')
+  assert.equal(await toggle.getAttribute('aria-checked'), 'true')
+  assert(await phone.evaluate(() => document.documentElement.scrollHeight) < galleryHeight)
+  assert.equal(await phone.locator('#projects-nav').getAttribute('href'), '../work/index.html?layout=grid')
+  await phone.locator('#project-link-toolgostar').tap()
+  await phone.waitForURL(/toolgostar\.html\?from=work&layout=grid/)
+  await phone.waitForSelector('html[data-docked]')
+  assert.match(await phone.locator('#case-return').getAttribute('href'), /layout=grid#project-link-toolgostar$/)
+  await phone.locator('#case-return').tap()
+  await phone.waitForSelector('html[data-work-ready]')
+  await phone.waitForFunction(() => document.activeElement.id === 'project-link-toolgostar')
+  assert.equal(await toggle.getAttribute('aria-checked'), 'true')
+  await toggle.press('Space')
+  await phone.waitForFunction(staticPrints)
+  assert.equal(await toggle.getAttribute('aria-checked'), 'false')
+  assert.equal(new URL(phone.url()).searchParams.has('layout'), false)
+  console.log('Compact view shortened the phone directory, survived a case return and switched back with Space.')
   await phone.goto(base)
   await phone.waitForSelector('html[data-docked]')
   await phone.locator('#home-intro-primary').tap()

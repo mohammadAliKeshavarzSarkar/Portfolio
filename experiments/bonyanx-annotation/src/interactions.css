@@ -6,7 +6,7 @@
 main, main a { scroll-margin-block-start: calc(var(--header-offset) + .5rem); }
 main h2[tabindex] { scroll-margin-block-start: calc(var(--header-offset) + 1.75rem); }
 /* Keep the role and date visible when a project opens at its title. */
-#project-story { scroll-margin-block-start: calc(var(--header-offset) + 6rem); }
+#project-story { scroll-margin-block-start: calc(var(--header-offset) + 7.75rem); }
 :root[data-docked] .site-header { position: sticky; inset-block-start: 0; }
 .site-header::before, .site-header::after {
   position: absolute;

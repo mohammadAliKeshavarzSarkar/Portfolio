@@ -5,10 +5,12 @@ import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { About } from './About'
 import { ProfilePortrait, readAboutPortraitOption, readPortrait } from './ProfilePortrait'
 import { Work } from './Work'
+import { ProjectArt } from './ProjectArt'
 import { followSection, useReadingNavigation } from './readingNavigation'
 import { projects, projectHref, projectLinkId } from './projects'
 import './styles.css'
 import './interactions.css'
+import './gallery.css'
 
 const servicesUrl = 'https://bonyanx.com/#services'
 const isCase = document.body.dataset.page === 'case'
@@ -38,10 +40,12 @@ const workViewOptions = {
   workGrid: (isWork || hasWorkContext) && query.get('layout') === 'grid',
   workTitleLink: (isWork || hasWorkContext) && query.get('link') === 'title',
 }
-const workParams = new URLSearchParams()
-if (workViewOptions.workGrid) workParams.set('layout', 'grid')
-if (workViewOptions.workTitleLink) workParams.set('link', 'title')
-const workUrl = `${isHome ? './' : '../'}work/index.html${workParams.size ? `?${workParams}` : ''}`
+function workUrl(grid = workViewOptions.workGrid) {
+  const params = new URLSearchParams()
+  if (grid) params.set('layout', 'grid')
+  if (workViewOptions.workTitleLink) params.set('link', 'title')
+  return `${isHome ? './' : '../'}work/index.html${params.size ? `?${params}` : ''}`
+}
 
 const aboutCase = isProject && document.body.dataset.project === 'kala-chemie' && query.get('from') === 'about'
 const aboutOptions = new URLSearchParams()
@@ -58,7 +62,7 @@ function rememberSkipPosition(event: MouseEvent<HTMLAnchorElement>) {
   history.replaceState({ ...history.state, skipScroll: scrollY }, '')
 }
 
-function Header() {
+function Header({ compact }: { compact: boolean }) {
   const homeUrl = isHome ? './index.html' : '../index.html'
   const currentSection = useReadingNavigation(isHome ? 'work' : isAbout ? 'contact' : undefined)
   return (
@@ -71,7 +75,7 @@ function Header() {
         <nav className="site-nav" aria-label="Main navigation">
           <a id="selected-work-nav" href={isHome ? '#work' : `${homeUrl}#work`}
             onClick={isHome ? followSection : undefined} aria-current={currentSection === 'work' ? 'location' : undefined}>Selected work</a>
-          <a id="projects-nav" href={workUrl} aria-current={isWork ? 'page' : undefined}>All projects</a>
+          <a id="projects-nav" href={workUrl(compact)} aria-current={isWork ? 'page' : undefined}>All projects</a>
           <a id="about-nav" href={aboutUrl} aria-current={isAbout && !currentSection ? 'page' : undefined}>About</a>
           <a id="contact-nav" href={isAbout ? '#contact' : `${aboutUrl}#contact`}
             aria-current={currentSection === 'contact' ? 'location' : undefined}>Contact</a>
@@ -100,6 +104,8 @@ function ServicesDetail({ reveal = false }: { reveal?: boolean }) {
 }
 
 function Home() {
+  // Keep explicit layout trials and existing case return URLs intact.
+  const showPortrait = homePortrait || (!query.has('intro') && !query.has('portrait'))
   const [featured, ...otherProjects] = projects
   const source = revealAnnotation ? 'reveal' : 'home'
   const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, portrait: homePortrait } as const
@@ -107,6 +113,13 @@ function Home() {
   const [destination, setDestination] = useState(() => location.hash)
 
   useLayoutEffect(() => {
+    // Continue the prerendered entrance from its current frame when React mounts.
+    const root = document.documentElement
+    if (root.dataset.introStart) {
+      const elapsed = performance.now() - Number(root.dataset.introStart)
+      if (elapsed > 760 || scrollY || location.hash) delete root.dataset.introStart
+      else root.style.setProperty('--intro-delay', `-${elapsed}ms`)
+    }
     const syncDestination = () => {
       const hash = location.hash
       setDestination(hash)
@@ -128,10 +141,13 @@ function Home() {
 
   return (
     <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
-      <section className={splitIntro ? 'intro home-intro home-intro--split' : 'intro home-intro'}
-        data-portrait={homePortrait ? 'editorial' : undefined} aria-labelledby="name">
+      <section className={splitIntro || showPortrait ? 'intro home-intro home-intro--split' : 'intro home-intro'}
+        data-portrait={showPortrait ? 'editorial' : undefined} aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
-        <h1 id="name">Mohammad Ali<br />Keshavarz<span className="dot">.</span></h1>
+        <h1 id="name">
+          <span className="name-line"><span>Mohammad Ali</span></span>{' '}
+          <span className="name-line"><span>Keshavarz<span className="dot">.</span></span></span>
+        </h1>
         <div className="home-intro-detail">
           <div className="home-intro-copy">
             <p className="home-lead">I design and build websites that help people understand what a business does and find what they need.</p>
@@ -140,9 +156,12 @@ function Home() {
               {storyJourney && !storyOnly && <a id="home-intro-secondary" className="action" onClick={followSection} href="#work">Browse projects</a>}
             </div>
           </div>
-          {homePortrait && (
-            <ProfilePortrait variant={homePortrait} className="home-portrait"
-              sizes="(min-width: 62rem) min(26rem, 32vw), (min-width: 43.01rem) 38vw, min(22rem, 88vw)" />
+          {showPortrait && (
+            <a id="portrait-link" className="home-portrait" href="./about/index.html" aria-label="About me">
+              <ProfilePortrait variant="editorial" className="portrait-photo"
+                sizes="(min-width: 62rem) min(26rem, 32vw), (min-width: 43.01rem) 38vw, min(22rem, 88vw)" />
+              <span className="portrait-caption">About me</span>
+            </a>
           )}
           <dl className="home-facts">
             <div><dt>Current work</dt><dd>At BonyanX, I work on content structure, interface design, and front-end development.</dd></div>
@@ -185,6 +204,7 @@ function Home() {
         </div>
         <article className="project project--featured" aria-labelledby="project-title">
           <div className="project-summary">
+            <ProjectArt id={featured.id} />
             <h3 id="project-title">BonyanX</h3>
             <p>UI/UX and front-end work on a website that explains a technology company’s services.</p>
             <a id="case-link" data-project-link className="action" href={projectHref(featured, source, homeOptions)}>
@@ -198,6 +218,7 @@ function Home() {
             <li key={project.id}>
               <a id={projectLinkId(project.id)} data-project-link className="project-row" href={projectHref(project, source, homeOptions)}
                 aria-labelledby={project.id} aria-describedby={`${project.id}-summary`}>
+                <ProjectArt id={project.id} />
                 <h3 id={project.id}>{abilityLabels ? project.story?.title : project.name}</h3>
                 <p id={`${project.id}-summary`}>{abilityLabels ? project.name : project.story?.title}</p>
               </a>
@@ -224,7 +245,7 @@ function CaseReturn({ id }: { id: string }) {
   const directEntry = !from && !abilityLabels && !homeJourney
   if (hasWorkContext || directEntry) {
     const label = from === 'work' ? 'Back to all projects' : 'View all projects'
-    return <a id="case-return" className="return-link" href={`${workUrl}#${projectLinkId(id)}`}>{label}</a>
+    return <a id="case-return" className="return-link" href={`${workUrl()}#${projectLinkId(id)}`}>{label}</a>
   }
   if (from === 'about' && id === 'kala-chemie') {
     return <a id="case-return" className="return-link" href={`${aboutUrl}#${projectLinkId(id)}`}>Back to About</a>
@@ -291,7 +312,10 @@ function CaseStudy() {
   return (
     <main id="main" className="frame" tabIndex={-1}>
       <section className="intro case-intro" aria-labelledby="case-title">
-        <p className="label">UI/UX design &amp; front-end development</p>
+        <div className="case-byline">
+          <ProjectArt id="bonyanx" />
+          <p className="label">UI/UX design &amp; front-end development</p>
+        </div>
         <h1 id="case-title">BonyanX<span className="dot">.</span></h1>
         <p className="lede">
           BonyanX needed a website that reflected its identity and explained its services in
@@ -331,7 +355,10 @@ function ProjectStory() {
   return (
     <main id="main" className="frame" tabIndex={-1}>
       <section className="intro case-intro" aria-labelledby="project-story">
-        <p className="label">{project.role}{project.date && ` · ${project.date}`}</p>
+        <div className="case-byline">
+          <ProjectArt id={project.id} />
+          <p className="label">{project.role}{project.date && ` · ${project.date}`}</p>
+        </div>
         <h1 id="project-story" tabIndex={-1}>{project.name}<span className="dot">.</span></h1>
         <p className="home-lead">{project.story.title}</p>
         <ContributionShortcut />
@@ -352,6 +379,26 @@ function ProjectStory() {
 }
 
 function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }) {
+  const [compact, setCompact] = useState(workViewOptions.workGrid)
+  function toggleView() {
+    const url = new URL(location.href)
+    if (compact) url.searchParams.delete('layout')
+    else url.searchParams.set('layout', 'grid')
+    history.replaceState(history.state, '', url)
+    setCompact(!compact)
+  }
+
+  useLayoutEffect(() => {
+    if (!isWork) return
+    document.documentElement.dataset.workReady = ''
+    const syncView = () => setCompact(new URLSearchParams(location.search).get('layout') === 'grid')
+    addEventListener('popstate', syncView)
+    return () => {
+      delete document.documentElement.dataset.workReady
+      removeEventListener('popstate', syncView)
+    }
+  }, [])
+
   useLayoutEffect(() => {
     const targetId = isAbout ? 'contact' : caseContributionShortcut ? contributionId : null
     const targetHash = targetId ? `#${targetId}` : null
@@ -481,8 +528,8 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     }
   }, [initialFocus])
 
-  const Page = isCase ? CaseStudy : isProject ? ProjectStory : isWork ? Work : isAbout ? About : Home
-  return <><Header /><Page /></>
+  const Page = isCase ? CaseStudy : isProject ? ProjectStory : isAbout ? About : Home
+  return <><Header compact={compact} />{isWork ? <Work workGrid={compact} toggleView={toggleView} /> : <Page />}</>
 }
 
 const root = document.getElementById('root')!
