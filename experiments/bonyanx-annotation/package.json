@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "measure:annotation": "node tools/measure-annotation.mjs",
     "test:case-return": "node tools/check-case-return.mjs",
+    "test:interactions": "node tools/check-interactions.mjs",
     "test:reflow": "node tools/check-reflow.mjs",
     "test:release": "node tools/check-release.mjs"
   },

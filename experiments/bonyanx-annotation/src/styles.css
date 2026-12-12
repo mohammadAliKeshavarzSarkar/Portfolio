@@ -15,6 +15,8 @@
   --paper: #f5f3ee;
   --ink: #161616;
   --signal: #e64b3c;
+  --surface: var(--paper);
+  --gutter: min(7vw, clamp(1.25rem, 6vw, 6rem));
   --line: #d3cfc6;
   --muted: #55514a;
   font-synthesis: none;
@@ -24,6 +26,7 @@
 * { box-sizing: border-box; }
 :root[data-surface='ink'] {
   color-scheme: dark;
+  --surface: var(--ink);
   background: var(--ink);
   color: var(--paper);
   --muted: #c7c2b9;
@@ -35,8 +38,11 @@
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.frame { max-width: 90rem; margin-inline: auto; padding-inline: min(7vw, clamp(1.25rem, 6vw, 6rem)); }
+.frame { max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
 .site-header {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
   min-height: 5rem;
   display: flex;
   flex-wrap: wrap;
@@ -46,9 +52,9 @@ a { color: inherit; text-underline-offset: .25em; }
 }
 .site-header a { display: inline-flex; min-height: 2.75rem; align-items: center; }
 .brand { padding-inline: .25rem; }
-.skip { position: absolute; inset: .5rem auto auto .5rem; padding: .5rem; background: var(--paper); transform: translateY(-160%); }
+.skip { position: absolute; z-index: 3; inset: .5rem auto auto .5rem; padding: .5rem; background: var(--paper); transform: translateY(-160%); }
 .skip:focus { transform: none; }
-.intro { padding-block: clamp(3rem, 8vw, 7rem) clamp(2.75rem, 7vw, 6rem); border-top: 1px solid var(--line); }
+.intro { padding-block: clamp(3rem, 8vw, 7rem) clamp(2.75rem, 7vw, 6rem); }
 h1, h2, p, figure { margin: 0; }
 h1, h2, main p { overflow-wrap: anywhere; }
 h1:not(#name), h2 { text-wrap: balance; }
@@ -66,7 +72,15 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 }
 .project-summary { display: grid; justify-items: start; gap: 1rem; }
 .project-summary > p:not(.label), .lede { max-width: 36ch; color: var(--muted); }
-.action, .return-link { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; font-weight: 650; }
+.action, .return-link {
+  display: inline-flex;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: .65em;
+  min-height: 2.75rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
 .evidence { background: var(--ink); color: var(--paper); overflow-wrap: anywhere; }
 .service, .annotation {
   padding-block: clamp(1.25rem, 3vw, 2.5rem);
@@ -94,7 +108,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   gap: 0 clamp(1.25rem, 4vw, 3rem);
   padding-bottom: 3rem;
 }
-#work, #services-detail, #home-story { scroll-margin-block-start: 1.25rem; }
 .home-section > :is([data-arrival-target], #work:target),
 :root[data-case-arrival] .contribution-heading:is(:target, [data-case-arrived]) { position: relative; }
 .home-section > :is([data-arrival-target], #work:target)::before,
@@ -129,13 +142,13 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 /* Keep the evidence readable while the viewport cues attention to the example. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: --annotation) and (animation-range: entry 0% entry 75%) {
-    .evidence--reveal .annotation { view-timeline: --annotation block; }
+    .annotation { view-timeline: --annotation block; }
     .evidence--reveal .annotation-copy {
       animation: settle-annotation linear both;
       animation-timeline: --annotation;
       animation-range: entry 0% entry 75%;
     }
-    .evidence--reveal .annotation .label::before {
+    .annotation .label::before {
       animation: reveal-signal linear both;
       animation-timeline: --annotation;
       animation-range: entry 0% entry 75%;
@@ -162,38 +175,11 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   font-size: .875rem;
 }
 
-:is(.site-nav a, .action, .return-link) {
-  border-radius: .15rem;
-  -webkit-tap-highlight-color: color-mix(in srgb, currentColor 18%, transparent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :is(.site-nav a, .action, .return-link):hover {
-    background-color: color-mix(in srgb, currentColor 7%, transparent);
-    text-decoration-thickness: .14em;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.site-nav a, .action, .return-link) {
-    transition: background-color 120ms ease-out;
-  }
-}
-
-:is(.site-nav a, .action, .return-link):active {
-  background-color: color-mix(in srgb, currentColor 13%, transparent);
-  text-decoration-thickness: .14em;
-  transition-duration: 0s;
-}
-
 .site-nav a {
   min-inline-size: 0;
   overflow-wrap: anywhere;
-}
-
-.site-nav [aria-current] {
-  font-weight: 700;
-  text-decoration-thickness: .14em;
+  font-weight: 550;
+  text-decoration: none;
 }
 
 .work-intro h1 { margin-top: 0; }
@@ -309,9 +295,9 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
-#contact { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
+  .site-header { min-height: 4rem; }
   .site-nav { padding-block: .25rem; }
 }
 
@@ -345,16 +331,13 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 }
 .home-intro-actions .action { margin-top: 1rem; }
 .home-intro-primary {
-  padding-inline: .5rem;
+  padding: .7rem 1.2rem;
+  gap: 1.25rem;
   background-color: var(--ink);
   color: var(--paper);
   text-decoration: none;
 }
 .home-intro-primary:focus-visible { outline-color: var(--ink); }
-@media (hover: hover) and (pointer: fine) {
-  .home-intro-actions .home-intro-primary:hover { background-color: color-mix(in srgb, var(--ink) 90%, var(--paper)); }
-}
-.home-intro-actions .home-intro-primary:active { background-color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
 @media (max-width: 30rem) {
   .home-intro-actions { column-gap: .5rem; }
 }
@@ -405,6 +388,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
 
 .home-section, .about-education {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 1fr);
   row-gap: clamp(.875rem, 3vw, 1.25rem);
 }
@@ -439,28 +423,31 @@ h2 { font-size: clamp(2rem, 4vw, 3.75rem); line-height: 1.04; letter-spacing: -.
   letter-spacing: -.05em;
 }
 .home-projects { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.home-projects li {
+.project-row {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-  align-items: baseline;
+  align-items: center;
+  text-decoration: none;
   gap: .5rem 2rem;
   border-bottom: 1px solid var(--line);
-  padding-block: .9rem;
+  padding-block: clamp(1.25rem, 2vw, 1.75rem);
+  padding-inline-end: 2.75rem;
 }
-.home-projects h3 { margin: 0; line-height: 1.2; overflow-wrap: anywhere; }
-.home-projects .action { font-size: clamp(1.125rem, 2vw, 1.65rem); }
+.home-projects h3 { margin: 0; font-size: clamp(1.125rem, 2vw, 1.65rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; overflow-wrap: anywhere; }
 .home-projects p { color: var(--muted); }
+#home-projects-link { margin-top: 1rem; }
 .home-contact { margin-top: clamp(2.5rem, 7vw, 6rem); }
 .case-intro .home-lead { margin-top: 1.25rem; }
 .case-contribution-link { margin-top: .75rem; }
-#project-story, #project-contribution, #contribution { scroll-margin-block-start: 1.25rem; }
 
 @media (max-width: 43rem) {
   .home-intro { padding-block-start: clamp(1.5rem, 6vw, 2.5rem); }
-  .home-intro-detail, .home-projects li { grid-template-columns: minmax(0, 1fr); }
+  .home-intro-detail, .project-row { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (forced-colors: active) {
+  .site-nav a, .project-row h3 { text-decoration: underline; }
   :root { --contrast-mark: url('../../../assets/brand/logo.svg'); }
   @media (prefers-color-scheme: dark) {
     :root { --contrast-mark: url('../../../assets/brand/logo-secondary.svg'); }
