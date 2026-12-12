@@ -119,6 +119,8 @@ try {
     && getComputedStyle(document.querySelector('.portrait-photo')).transitionDuration === '0s'))
   await phone.locator('#portrait-link').tap()
   await phone.waitForURL(/about\/index.html$/)
+  await phone.goBack()
+  await phone.waitForFunction(() => document.activeElement.id === 'portrait-link')
   await phone.goto(base + '/work/index.html')
   await phone.waitForFunction(staticPrints)
   const toggle = phone.getByRole('switch', { name: 'Compact view' })
@@ -161,6 +163,16 @@ try {
   await phone.keyboard.press('Tab')
   assert.equal(await phone.evaluate(() => document.activeElement.id), 'contact-link')
   console.log('Reduced-motion touch route reached Kala Chemie and Contact. Tab reached LinkedIn.')
+
+  const story = base + '/work/kala-chemie.html?case-jump=contribution#project-story'
+  for (let pass = 0; pass < 2; pass++) {
+    await page.goto(story)
+    await page.locator('#case-contribution-link').press('Enter')
+    await page.waitForFunction(() => document.activeElement.id === 'project-contribution')
+    await page.goBack()
+    await page.waitForFunction(() => document.activeElement.id === 'case-contribution-link')
+  }
+  console.log('Back restored the shortcut after entering the same case fragment twice.')
 } finally {
   await browser?.close()
   await server.close()

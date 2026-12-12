@@ -284,6 +284,9 @@ function rememberCaseJump(event: MouseEvent<HTMLAnchorElement>) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   history.replaceState({
     ...history.state,
+    // Re-entering the same fragment can create an unnumbered history entry
+    // after mount. Save the origin index together with its link and scroll.
+    caseJumpIndex: history.state?.caseJumpIndex ?? 0,
     caseJumpOrigin: { id: event.currentTarget.id, scroll: scrollY },
   }, '')
 }
@@ -450,7 +453,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const departureLinks = '#contact-nav, #home-contact-link, #case-contact, #contact-link, #case-source'
+    const departureLinks = '#portrait-link, #contact-nav, #home-contact-link, #case-contact, #contact-link, #case-source'
     const historyLink = `[data-project-link], .case-navigation a[id], #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
