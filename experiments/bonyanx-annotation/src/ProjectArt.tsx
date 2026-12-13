@@ -63,6 +63,7 @@ function OneDay() {
       {Array.from({ length: 48 }, (_, i) =>
         <path key={i} transform={`rotate(${i * 7.5} 240 192)`} d={i % 4 ? 'M240 22v12' : 'M240 22v31'} strokeWidth={i % 4 ? 2 : 5} />)}
     </g>
+    <path className="art-hand" display="none" fill={signal} d="M218 80L240 58L262 80Z" />
     <g transform="rotate(-12 240 192)">
       <path d="M151 119H329L299 264A59 15 0 0 1 181 264Z" fill={signal} />
       <ellipse cx="240" cy="119" rx="89" ry="22" fill={ink} stroke={paper} strokeWidth="8" />

@@ -42,7 +42,7 @@ export const projects = [
     caseUrl: 'work/ghahveh-khavarmiane.html',
     story: {
       question: 'What could I build in a day for a company that makes coffee cups?',
-      title: 'Design and build a corporate website in one day',
+      title: 'Design and build a coffee cup maker’s site in one day',
       problem: 'A coffee-cup manufacturer needed a simple corporate website that introduced the company clearly. I had one day to design and build it.',
       contribution: 'I chose the essential pages and information, then built the site with plain HTML, CSS, and JavaScript. I kept the layout simple and used subtle motion where it supported the presentation.',
       lesson: 'The one-day deadline made the order of decisions clear. I chose the information the site had to present before deciding how much layout detail and motion to add.',
