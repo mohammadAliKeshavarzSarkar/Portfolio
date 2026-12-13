@@ -1,8 +1,12 @@
 # MAK portfolio motion plan
 
-**13 December 2026** · [Step 05 in the React build](runs/2026-12-13-manual-portrait-entrance.md) · [Compare portrait timing](evidence/motion-plan/MAK-portrait.html) · [See both at 270 ms](evidence/motion-plan/MAK-portrait.jpg)
+**13 December 2026** · [Step 06 in the React build](runs/2026-12-13-manual-how-i-work.md) · [Compare the four treatments](evidence/motion-plan/MAK-approach.html) · [See How I work](evidence/motion-plan/MAK-approach.png)
 
-The diagonal clears the portrait in 540 ms, together with the first line of the name. “About me” stays visible. A small red corner returns on the caption when you hover or focus the portrait. Before step 06, try the [three name treatments](evidence/motion-plan/MAK-name.html) and [read the measurements](runs/2026-12-13-manual-initials.md).
+The heading stays still. Beside the link to Kala Chemie, a red slash settles into a pair of brackets. Follow the link and choose **Back to How I work** to return to the same example. Next, compare the two BonyanX orbit treatments in step 07.
+
+[Step 05](runs/2026-12-13-manual-portrait-entrance.md) · [Compare portrait timing](evidence/motion-plan/MAK-portrait.html) · [See both at 270 ms](evidence/motion-plan/MAK-portrait.jpg)
+
+The diagonal clears the portrait in 540 ms, together with the first line of the name. “About me” stays visible. A small red corner returns on the caption when you hover or focus the portrait. Try the [three name treatments](evidence/motion-plan/MAK-name.html) and [read the measurements](runs/2026-12-13-manual-initials.md).
 
 [Step 04](runs/2026-12-12-manual-reading-navigation.md) uses the earlier 160 ms red underline for current, hovered and focused links by owner preference. Back restores the link and reading position after a jump from Home. [Try the two headers](evidence/motion-plan/MAK-navigation.html) · [Screenshots](evidence/motion-plan/MAK-navigation.png)
 
@@ -48,7 +52,7 @@ With reduced motion, skip travel and keep a stable illustration, a clear link an
 Use one section per comparison. Include a still version, one expressive idea and a quieter implementation. Keep the normal cursor, native links and the chosen header underline. Check the same route by keyboard, touch and reduced motion. Record whether any task gets harder, how the layout changes and the measured cost.
 
 1. **Identity.** Initials is in review. Ask what the monogram stands for without telling the reader first.
-2. **Reading.** Resume step 06 with three options for “How I work” — a static heading, the short rule alone or a diagonal accent that settles beside the example. Keep the paragraphs still.
+2. **Reading.** Code slash is in review. Ask what Mohammad Ali did before adding the catalog page. Check whether the reader finds the case and gets back to the example.
 3. **Work.** Use each project’s actual constraint for steps 07–11. Start with BonyanX. Keep one central point stable and try bringing a satellite into alignment with the service example.
 4. **Exit.** Compare the existing [Contact trail](runs/2026-12-13-manual-contact-pixels.md) with a static panel. Only test a pixel assembly if the trail helps visitors find the contact link. Avoid stacking both effects.
 
@@ -70,7 +74,7 @@ Each number is a separate reviewable task. Finish it with a decision to keep, re
 
 | Step | Work and comparison | Ready to move on when |
 | --- | --- | --- |
-| 06 · How I work | Use a quiet reading interval after the portrait. Compare the current moving heading with a stationary heading and the small Signal rule alone. Test the existing example of reading inherited code as a separate copy decision. | A visitor can explain the approach and find an example. Paragraphs stay selectable and never depend on scrolling to become visible. |
+| 06 · How I work | **Implemented for review.** Keep the title and rule still. Show a single example from Kala Chemie and let the slash settle beside the case link. | [Checks](runs/2026-12-13-manual-how-i-work.md) cover reverse scrolling, text selection and both return paths. Ask a first-time reader to describe the approach and find the example. |
 | 07 · BonyanX | Keep the central red circle fixed. Compare the rotating orbit group with one outer point coming into line with the service example. Try it on the case link, then separately on the example. | The example remains readable as company information. Visitors can distinguish it from Mohammad Ali’s contribution. No unsupported personal credit. |
 | 08 · Poushesh Caspian | Compare the current moving marks on the front page with one sheet settling into alignment. Keep the other pages still. | The cue helps connect browsing a catalog with maintaining it. No gesture is needed to read either side of the brief. |
 | 09 · Ghahveh Khavarmiane | Keep the cup still. Compare the rotating dial with a single short sweep ending at one fixed tick. | The one-day constraint remains in the text. No loop, countdown, progress claim or pressure to act. |

@@ -111,6 +111,7 @@ function Home() {
   const source = revealAnnotation ? 'reveal' : 'home'
   const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, portrait: homePortrait } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
+  const exampleUrl = kalaChemie && projectHref(kalaChemie, source, { ...homeOptions, reflectionEntry: true })
   const [destination, setDestination] = useState(() => location.hash)
 
   useLayoutEffect(() => {
@@ -193,13 +194,13 @@ function Home() {
         </div>
       </section>
 
-      {storyJourney && kalaChemie ? (
+      {storyJourney && exampleUrl ? (
         <section className="home-section home-approach" aria-labelledby="home-story">
           <h2 id="home-story" data-arrival-target={destination === '#home-story' || undefined} tabIndex={-1}>Before I built the catalog, I read the code</h2>
           <div>
             <p>Kala Chemie needed a product catalog page, and it was my first time extending another developer’s site. I read the code to see how its parts worked together, then built the page within the existing structure.</p>
             <p>I enjoyed figuring out where the page belonged. It made me more curious about how software systems are organized.</p>
-            <a id="kala-story-link" data-project-link className="action" href={projectHref(kalaChemie, source, { ...homeOptions, reflectionEntry: true })}>
+            <a id="kala-story-link" data-project-link className="action" href={exampleUrl}>
               Read the Kala Chemie case
             </a>
           </div>
@@ -208,11 +209,21 @@ function Home() {
         <section className="home-section home-approach" aria-labelledby="approach">
           <h2 id="approach">How I work</h2>
           <div>
-            <p>I start with two questions. What does the business need to communicate, and what do visitors need to find? Those answers guide how I organize the content, design the interface, and build it.</p>
+            <p>I start with two questions. What does the business need to say? What do visitors need to find? The answers shape how I organize the content and design the interface.</p>
             {homeJourney === 'collaboration' ? (
               <p>On Poushesh Caspian, the client’s team and I sometimes had different ideas about the interface. Explaining my choices and listening to their requirements helped me think through both the catalog visitors would browse and the tools the team would use to manage it.</p>
-            ) : (
-              <p>The starting point changes with the brief. At BonyanX, I helped make a technology company’s services easier to understand. On Kala Chemie, I started by reading the existing code. For a one-day corporate site, I focused on the pages and information the client needed most.</p>
+            ) : exampleUrl && (
+              <>
+                <a id="kala-story-link" data-project-link className="action" href={exampleUrl}>
+                  <svg className="approach-mark" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"
+                    fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M9 5 2 12l7 7m14-14 7 7-7 7" />
+                    <path className="code-slash" d="M19 2l-6 20" />
+                  </svg>
+                  Kala Chemie
+                </a>
+                <p>This was my first time working in another developer’s codebase. Before I added a product catalog page, I traced how the rest of the site fit together.</p>
+              </>
             )}
             <a id="home-about-link" className="action" href="./about/index.html">More about me</a>
           </div>
@@ -280,9 +291,10 @@ function CaseReturn({ id }: { id: string }) {
   if (staticArrival) params.set('arrival', 'static')
   if (splitIntro) params.set('intro', 'split')
   if (homePortrait) params.set('portrait', 'editorial')
-  const reflectionEntry = storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
+  const reflectionEntry = homeJourney !== 'collaboration' && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
-  const label = id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
+  const reflectionLabel = storyJourney ? 'Back to the Home story' : 'Back to How I work'
+  const label = id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? reflectionLabel : 'Back to selected work'
 
   return <a id="case-return" className="return-link" href={`../index.html${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
 }
@@ -506,7 +518,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const departureLinks = '.site-header a, #portrait-link, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
+    const departureLinks = '.site-header a, #portrait-link, #kala-story-link, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
     const historyLink = `[data-project-link], .case-navigation a[id], #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []

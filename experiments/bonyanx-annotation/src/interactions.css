@@ -47,6 +47,8 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
   background: var(--signal);
   transform-origin: left;
 }
+.approach-mark { flex: none; width: 1.75em; height: auto; }
+.code-slash { stroke: var(--signal); }
 
 /* Keep the marks below the last line when enlarged labels wrap. */
 .site-nav a { position: relative; padding-block: 10px; }
@@ -156,15 +158,24 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
      stay fully visible, selectable and in their final positions throughout. */
   @supports (animation-timeline: view()) and (animation-range: entry 0% cover 26%) {
     .home-section, .about-education { view-timeline: --chapter block; }
-    .home-section::after, .about-education::after {
+    .home-section:not(.home-approach)::after, .about-education::after {
       animation: reading-line linear both;
       animation-timeline: --chapter;
       animation-range: entry 0% cover 26%;
     }
-    :is(.home-section, .about-education) > h2:not([tabindex]) {
+    :is(.home-section:not(.home-approach), .about-education) > h2:not([tabindex]) {
       animation: section-entry linear both;
       animation-timeline: --chapter;
       animation-range: entry 0% cover 26%;
+    }
+    /* Keep the example readable at any scroll position. Only the slash moves. */
+    .approach-mark { view-timeline: --code-example block; }
+    .code-slash {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fit-slash ease-out both;
+      animation-timeline: --code-example;
+      animation-range: entry 0% cover 22%;
     }
   }
 }
@@ -177,8 +188,13 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
   from { transform: translateY(.875rem); }
   to { transform: translateY(0); }
 }
+@keyframes fit-slash {
+  from { transform: translate(3px, -7px) scale(.35); }
+  to { transform: none; }
+}
 
 @media (forced-colors: active) {
+  .code-slash { stroke: currentColor; animation: none; }
   .project-row { --signal: LinkText; }
   main :is(h1, h2)[tabindex]:focus-visible { outline-color: CanvasText; }
   .site-nav [aria-current] { text-decoration-style: double; }

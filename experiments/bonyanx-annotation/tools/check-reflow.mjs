@@ -47,6 +47,7 @@ try {
       ['/', '.site-nav a[href="./about/index.html"]'],
       ['/', '.home-intro-primary'],
       ['/', '#portrait-link'],
+      ['/', '#kala-story-link'],
       ['/', '#home-about-link'],
       ['/', 'main a[href="./work/index.html"]'],
     ]
