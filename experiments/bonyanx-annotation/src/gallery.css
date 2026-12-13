@@ -313,7 +313,7 @@
     }
   }
   .art-orbits, .art-clock { transform: rotate(calc(28deg * var(--art-active, 0))); }
-  .art-page { transform: translateY(calc(14.4px * var(--art-active, 0))); }
+  :is(.work-item, .case-preview) .art-page { transform: translateY(calc(14.4px * var(--art-active, 0))); }
   .art-lines { transform: translateX(calc(18px * var(--art-active, 0))); }
   .art-block { transform: translateY(calc(-44px + var(--block-travel, -24px) * var(--art-active, 0))); }
   /* Kala Chemie on Home: the new block fits into the existing grid. */
@@ -324,6 +324,11 @@
 
   /* Activate only on the case link. The services panel is reading material. */
   @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    /* Seat the catalog cover along its own edge, keeping the print on the sheet. */
+    .project-row .art-cover {
+      transform: translateY(calc((var(--art-active, 0) - 1) * 32px));
+      transition: transform 240ms cubic-bezier(.18,.76,.22,1);
+    }
     .project--featured .art-satellite {
       transform: rotate(0deg);
       transition: transform 280ms cubic-bezier(.22,.68,.28,1);
@@ -336,12 +341,18 @@
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
     .project-row { view-timeline: --row block; }
-    .project-row .project-art {
+    .project-row .project-art:not(:has(.art-cover)) {
       animation: thumbnail-entry linear both;
       animation-timeline: --row;
       animation-range: entry 0% entry 80%;
     }
     @media (hover: none) and (pointer: coarse) and (forced-colors: none) {
+      .project-row .art-cover {
+        animation: seat-cover ease-out both;
+        animation-timeline: --row;
+        animation-range: entry 0% entry 100%;
+      }
+      .project-row:is(:focus-visible, :active) .art-cover { animation: none; }
       .project--featured { view-timeline: --row block; }
       .project--featured .art-satellite {
         animation: align-satellite ease-out both;
@@ -359,6 +370,10 @@
       }
     }
   }
+}
+@keyframes seat-cover {
+  from { transform: translateY(-32px); }
+  to { transform: none; }
 }
 @keyframes align-satellite {
   from { transform: rotate(0deg); }

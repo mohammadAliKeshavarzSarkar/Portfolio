@@ -1,8 +1,12 @@
 # MAK portfolio motion plan
 
-**13 December 2026** · [Step 07 in the React build](runs/2026-12-13-manual-bonyanx-orbit.md) · [Compare BonyanX treatments](evidence/motion-plan/MAK-orbit.html) · [Watch the slow replay](evidence/motion-plan/MAK-orbit.gif)
+**13 December 2026** · [Step 08 in the React build](runs/2026-12-13-manual-catalog-sheet.md) · [Compare the catalog movements](evidence/motion-plan/MAK-catalog.html) · [Watch the slow replay](evidence/motion-plan/MAK-catalog.gif)
 
-Hover or Tab to the BonyanX case link on Home. One white point turns toward the example of a company service. The red center and the 22 rings stay in place. With touch, scrolling brings the point into alignment where supported. Reduced motion shows it aligned from the start. Next, compare the catalog sheets in step 08.
+Hover or Tab to Bonyan Poushesh Caspian on Home. The cover slides back into the stack, carrying the two lines and red circle with it. The eight sheets behind it hold still. Next, compare two movements of the coffee dial in step 09.
+
+[Step 07](runs/2026-12-13-manual-bonyanx-orbit.md) · [Compare BonyanX treatments](evidence/motion-plan/MAK-orbit.html) · [Watch the slow replay](evidence/motion-plan/MAK-orbit.gif)
+
+Hover or Tab to the BonyanX case link on Home. One white point turns toward the example of a company service. The red center and the 22 rings stay in place. With touch, scrolling brings the point into alignment where supported. Reduced motion shows it aligned from the start.
 
 [Step 06](runs/2026-12-13-manual-how-i-work.md) · [Compare the four treatments](evidence/motion-plan/MAK-approach.html) · [See How I work](evidence/motion-plan/MAK-approach.png)
 
@@ -57,7 +61,7 @@ Use one section per comparison. Include a still version, one expressive idea and
 
 1. **Identity.** Initials is in review. Ask what the monogram stands for without telling the reader first.
 2. **Reading.** Code slash is in review. Ask what Mohammad Ali did before adding the catalog page. Check whether the reader finds the case and gets back to the example.
-3. **Work.** BonyanX is in review. Use each project’s actual constraint for steps 08–11. Start with the two sides of the Poushesh Caspian catalog, browsing products and maintaining the entries.
+3. **Work.** BonyanX and Poushesh Caspian are in review. Check Ghahveh Khavarmiane and ToolGostar individually before comparing the five together.
 4. **Exit.** Compare the existing [Contact trail](runs/2026-12-13-manual-contact-pixels.md) with a static panel. Only test a pixel assembly if the trail helps visitors find the contact link. Avoid stacking both effects.
 
 ## Build order
@@ -80,7 +84,7 @@ Each number is a separate reviewable task. Finish it with a decision to keep, re
 | --- | --- | --- |
 | 06 · How I work | **Implemented for review.** Keep the title and rule still. Show a single example from Kala Chemie and let the slash settle beside the case link. | [Checks](runs/2026-12-13-manual-how-i-work.md) cover reverse scrolling, text selection and both return paths. Ask a first-time reader to describe the approach and find the example. |
 | 07 · BonyanX | **Implemented for review.** The case link turns a single point toward the example. The text panel stays still on hover. | [Checks](runs/2026-12-13-manual-bonyanx-orbit.md) cover direction, focus, return and touch. Ask a reader what Mohammad Ali did and what service BonyanX offers. |
-| 08 · Poushesh Caspian | Compare the current moving marks on the front page with one sheet settling into alignment. Keep the other pages still. | The cue helps connect browsing a catalog with maintaining it. No gesture is needed to read either side of the brief. |
+| 08 · Poushesh Caspian | **Implemented for review.** The cover settles into the stack as one printed sheet. The brief names both browsing and updating. | [Checks](runs/2026-12-13-manual-catalog-sheet.md) cover sheet alignment, tap, keyboard and return. Ask a reader who needed the catalog and what each person needed to do. |
 | 09 · Ghahveh Khavarmiane | Keep the cup still. Compare the rotating dial with a single short sweep ending at one fixed tick. | The one-day constraint remains in the text. No loop, countdown, progress claim or pressure to act. |
 | 10 · ToolGostar | Compare the current horizontal movement with text rules aligning to a shared left edge beside the fixed letterform. | The formal, text-led brief remains recognizable even at thumbnail size. There is no simulated typing or movement of real copy. |
 | 11 · Five projects together | Compare all five at the same size. Repeat a chosen motif on Home, in the gallery and in the previous case’s preview. Keep case bylines static. | Each motif is recognizable without motion. The featured project has no accidental hover target over unrelated text. All five titles and links remain available in Compact view. |

@@ -17,17 +17,22 @@ function Orbits() {
 }
 
 function Catalog() {
+  const sheet = 'M-80 0V-216H80V0Z'
+  const angle = (index: number) => `rotate(${index * 9 - 43})`
   return <>
     <rect width="480" height="384" fill={signal} />
     <g transform="translate(238 304) skewY(-12)">
-      {Array.from({ length: 9 }, (_, i) =>
-        <g transform={`rotate(${i * 9 - 43})`} key={i}>
-          <path d="M-80 0V-216H80V0Z" fill={i % 2 ? ink : paper} />
-          {i === 8 && <g className="art-page" fill={ink}>
+      {Array.from({ length: 8 }, (_, i) =>
+        <path key={i} transform={angle(i)} d={sheet} fill={i % 2 ? ink : paper} />)}
+      <g transform={angle(8)}>
+        <g className="art-cover">
+          <path d={sheet} fill={paper} />
+          <g className="art-page" fill={ink}>
             <path d="M-60 -192H60V-185H-60ZM-60 -177H9V-170H-60Z" />
             <circle cx="20" cy="-61" r="40" fill={signal} />
-          </g>}
-        </g>)}
+          </g>
+        </g>
+      </g>
     </g>
   </>
 }
