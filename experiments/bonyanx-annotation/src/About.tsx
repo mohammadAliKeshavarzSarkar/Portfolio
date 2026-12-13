@@ -1,3 +1,4 @@
+import { ContactPixels } from './ContactPixels'
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { ProfilePortrait, readAboutPortraitOption } from './ProfilePortrait'
 import { projects, projectHref, projectLinkId } from './projects'
@@ -58,6 +59,7 @@ export function About() {
         </dl>
       </section>
       <section className="contact" aria-labelledby="contact">
+        <ContactPixels />
         <div className="contact-copy">
           <h2 id="contact" tabIndex={-1}>Contact</h2>
           <p>Reach me on LinkedIn to discuss a web project, a collaboration, or any of the work shown here.</p>

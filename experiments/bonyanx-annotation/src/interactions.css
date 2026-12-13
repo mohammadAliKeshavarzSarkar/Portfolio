@@ -188,3 +188,27 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
     background: LinkText;
   }
 }
+
+/* Keep pixels behind the copy and clear of the monogram. */
+.contact { position: relative; isolation: isolate; }
+.contact-pixels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(to right, #0004 0 45%, black 68%, #0004 86%);
+}
+.contact-pixels i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  background: var(--signal);
+}
+.contact-pixels i:nth-child(4n) { background: #ff927f; }
+.contact-pixels i:nth-child(3n) { width: 6px; height: 6px; }
+@media (max-width: 62rem) {
+  .contact-pixels { opacity: .32; }
+}
