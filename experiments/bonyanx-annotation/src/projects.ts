@@ -13,7 +13,7 @@ export const projects = [
     caseUrl: 'work/poushesh-caspian.html',
     story: {
       question: 'How could we make a large catalog easy to browse and easy for staff to update?',
-      title: 'Design a catalog that staff can maintain',
+      title: 'Make a catalog easy to browse and update',
       problem: 'Visitors needed to browse a large product range, and staff needed to keep it up to date. I worked with the client’s team to understand both sets of requirements.',
       contribution: 'I explored different ways to organize the backend and product administration. When the client’s team and I had different preferences about the interface, I explained my reasoning and worked through their requirements with them. The site used Next.js and Django and was deployed on cPanel.',
       lesson: 'The project made me consider two kinds of work together. Visitors needed to find products, and staff needed to keep the catalog up to date. It also gave me practice tying design discussions back to the client’s requirements.',

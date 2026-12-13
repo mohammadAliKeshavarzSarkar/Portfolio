@@ -111,6 +111,7 @@ function Home() {
   const source = revealAnnotation ? 'reveal' : 'home'
   const homeOptions = { abilityLabels, journey: homeJourney, storyOnly, staticArrival, splitIntro, portrait: homePortrait } as const
   const kalaChemie = projects.find(project => project.id === 'kala-chemie')
+  const exampleUrl = kalaChemie && projectHref(kalaChemie, source, { ...homeOptions, reflectionEntry: true })
   const [destination, setDestination] = useState(() => location.hash)
 
   useLayoutEffect(() => {
@@ -118,12 +119,28 @@ function Home() {
     const root = document.documentElement
     if (root.dataset.introStart) {
       const elapsed = performance.now() - Number(root.dataset.introStart)
-      if (elapsed > 760 || scrollY || location.hash) delete root.dataset.introStart
+      if (elapsed >= 610 || scrollY || location.hash) delete root.dataset.introStart
       else root.style.setProperty('--intro-delay', `-${elapsed}ms`)
     }
-    const syncDestination = () => {
+    const syncDestination = (event: HashChangeEvent) => {
+      if (event.newURL !== location.href) return
       const hash = location.hash
       setDestination(hash)
+      if (!hash) {
+        const origin = history.state?.sectionOrigin
+        const link = origin && document.getElementById(origin.id)
+        if (link instanceof HTMLAnchorElement && link.hash === new URL(event.oldURL).hash) {
+          link.focus({ preventScroll: true })
+          const restore = () => window.scrollTo({ top: origin.scroll, behavior: 'instant' })
+          restore()
+          // An interrupted native smooth scroll can deliver one last frame
+          // after Back. Leave any new navigation or keyboard focus alone.
+          requestAnimationFrame(() => {
+            if (!location.hash && document.activeElement === link && scrollY !== origin.scroll) restore()
+          })
+        }
+        return
+      }
       if (hash !== '#work' && hash !== '#home-story') return
 
       // Same-page history can update the fragment without moving focus or scroll.
@@ -145,9 +162,14 @@ function Home() {
       <section className={splitIntro || showPortrait ? 'intro home-intro home-intro--split' : 'intro home-intro'}
         data-portrait={showPortrait ? 'editorial' : undefined} aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
-        <h1 id="name">
-          <span className="name-line"><span>Mohammad Ali</span></span>{' '}
-          <span className="name-line"><span>Keshavarz<span className="dot">.</span></span></span>
+        <h1 id="name" aria-label="Mohammad Ali Keshavarz">
+          <span className="name-line"><span>
+            <span className="name-word"><span className="initial">M</span>ohammad</span>{' '}
+            <span className="name-word"><span className="initial">A</span>li</span>
+          </span></span>{' '}
+          <span className="name-line"><span>
+            <span className="name-word"><span className="initial">K</span>eshavarz</span><span className="dot">.</span>
+          </span></span>
         </h1>
         <div className="home-intro-detail">
           <div className="home-intro-copy">
@@ -172,13 +194,13 @@ function Home() {
         </div>
       </section>
 
-      {storyJourney && kalaChemie ? (
+      {storyJourney && exampleUrl ? (
         <section className="home-section home-approach" aria-labelledby="home-story">
           <h2 id="home-story" data-arrival-target={destination === '#home-story' || undefined} tabIndex={-1}>Before I built the catalog, I read the code</h2>
           <div>
             <p>Kala Chemie needed a product catalog page, and it was my first time extending another developer’s site. I read the code to see how its parts worked together, then built the page within the existing structure.</p>
             <p>I enjoyed figuring out where the page belonged. It made me more curious about how software systems are organized.</p>
-            <a id="kala-story-link" data-project-link className="action" href={projectHref(kalaChemie, source, { ...homeOptions, reflectionEntry: true })}>
+            <a id="kala-story-link" data-project-link className="action" href={exampleUrl}>
               Read the Kala Chemie case
             </a>
           </div>
@@ -187,11 +209,21 @@ function Home() {
         <section className="home-section home-approach" aria-labelledby="approach">
           <h2 id="approach">How I work</h2>
           <div>
-            <p>I start with two questions. What does the business need to communicate, and what do visitors need to find? Those answers guide how I organize the content, design the interface, and build it.</p>
+            <p>I start with two questions. What does the business need to say? What do visitors need to find? The answers shape how I organize the content and design the interface.</p>
             {homeJourney === 'collaboration' ? (
               <p>On Poushesh Caspian, the client’s team and I sometimes had different ideas about the interface. Explaining my choices and listening to their requirements helped me think through both the catalog visitors would browse and the tools the team would use to manage it.</p>
-            ) : (
-              <p>The starting point changes with the brief. At BonyanX, I helped make a technology company’s services easier to understand. On Kala Chemie, I started by reading the existing code. For a one-day corporate site, I focused on the pages and information the client needed most.</p>
+            ) : exampleUrl && (
+              <>
+                <a id="kala-story-link" data-project-link className="action" href={exampleUrl}>
+                  <svg className="approach-mark" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"
+                    fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M9 5 2 12l7 7m14-14 7 7-7 7" />
+                    <path className="code-slash" d="M19 2l-6 20" />
+                  </svg>
+                  Kala Chemie
+                </a>
+                <p>This was my first time working in another developer’s codebase. Before I added a product catalog page, I traced how the rest of the site fit together.</p>
+              </>
             )}
             <a id="home-about-link" className="action" href="./about/index.html">More about me</a>
           </div>
@@ -207,7 +239,7 @@ function Home() {
           <div className="project-summary">
             <ProjectArt id={featured.id} />
             <h3 id="project-title">BonyanX</h3>
-            <p>UI/UX and front-end work on a website that explains a technology company’s services.</p>
+            <p>I helped design and build a website that explains BonyanX’s services.</p>
             <a id="case-link" data-project-link className="action" href={projectHref(featured, source, homeOptions)}>
               {abilityLabels ? 'Explain a technology brand’s services' : 'Read the BonyanX case study'}
             </a>
@@ -259,9 +291,10 @@ function CaseReturn({ id }: { id: string }) {
   if (staticArrival) params.set('arrival', 'static')
   if (splitIntro) params.set('intro', 'split')
   if (homePortrait) params.set('portrait', 'editorial')
-  const reflectionEntry = storyJourney && id === 'kala-chemie' && query.get('entry') === 'reflection'
+  const reflectionEntry = homeJourney !== 'collaboration' && id === 'kala-chemie' && query.get('entry') === 'reflection'
   const treatment = params.size ? `?${params}` : ''
-  const label = id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? 'Back to the Home story' : 'Back to selected work'
+  const reflectionLabel = storyJourney ? 'Back to the Home story' : 'Back to How I work'
+  const label = id === 'bonyanx' ? 'Back to featured project' : reflectionEntry ? reflectionLabel : 'Back to selected work'
 
   return <a id="case-return" className="return-link" href={`../index.html${treatment}#${reflectionEntry ? 'kala-story-link' : projectLinkId(id)}`}>{label}</a>
 }
@@ -485,8 +518,8 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const departureLinks = '#portrait-link, #contact-nav, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
-    const historyLink = `[data-project-link], .case-navigation a[id], #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
+    const departureLinks = '.site-header a, #portrait-link, #kala-story-link, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
+    const historyLink = `[data-project-link], .case-navigation a[id], #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     headingTargets.push('main')
@@ -509,7 +542,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     const rememberDeparture = (event: globalThis.MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(departureLinks)
-      if (!link || link.getAttribute('href') === '#contact') return
+      if (!link || link.getAttribute('href')?.startsWith('#')) return
       // Record the originating link before an external page opens or a tap leaves focus on the document.
       departureLink = link.id
       rememberScroll()

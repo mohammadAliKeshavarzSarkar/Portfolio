@@ -11,9 +11,14 @@
   <body data-page="home">
     <script>
       // Start with the static HTML, even when the application bundle arrives late.
-      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate'
-        && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+      if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate' && motion.matches) {
         document.documentElement.dataset.introStart = performance.now()
+        // A preference change or a return from history must not replay the entrance.
+        const finishIntro = () => { delete document.documentElement.dataset.introStart }
+        motion.addEventListener('change', finishIntro, { once: true })
+        addEventListener('pagehide', finishIntro, { once: true })
+        addEventListener('hashchange', finishIntro, { once: true })
       }
     </script>
     <div id="root"></div>

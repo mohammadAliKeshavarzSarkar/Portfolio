@@ -1,8 +1,24 @@
 # MAK portfolio motion plan
 
-**12 December 2026** · [Steps 02 and 03 in the React build](runs/2026-12-12-manual-kala-fit.md) · [Before and after](evidence/motion-plan/MAK-Kala-comparison.html)
+**13 December 2026** · [Step 08 in the React build](runs/2026-12-13-manual-catalog-sheet.md) · [Compare the catalog movements](evidence/motion-plan/MAK-catalog.html) · [Watch the slow replay](evidence/motion-plan/MAK-catalog.gif)
 
-The sprint branch now uses C on Home at 220 ms. The accent fades in under the illustration column. The original study below and its downloadable storyboard preserve the starting point. The next comparison is step 04, navigation and reading position.
+Hover or Tab to Bonyan Poushesh Caspian on Home. The cover slides back into the stack, carrying the two lines and red circle with it. The eight sheets behind it hold still. Next, compare two movements of the coffee dial in step 09.
+
+[Step 07](runs/2026-12-13-manual-bonyanx-orbit.md) · [Compare BonyanX treatments](evidence/motion-plan/MAK-orbit.html) · [Watch the slow replay](evidence/motion-plan/MAK-orbit.gif)
+
+Hover or Tab to the BonyanX case link on Home. One white point turns toward the example of a company service. The red center and the 22 rings stay in place. With touch, scrolling brings the point into alignment where supported. Reduced motion shows it aligned from the start.
+
+[Step 06](runs/2026-12-13-manual-how-i-work.md) · [Compare the four treatments](evidence/motion-plan/MAK-approach.html) · [See How I work](evidence/motion-plan/MAK-approach.png)
+
+The heading stays still. Beside the link to Kala Chemie, a red slash settles into a pair of brackets. Follow the link and choose **Back to How I work** to return to the same example.
+
+[Step 05](runs/2026-12-13-manual-portrait-entrance.md) · [Compare portrait timing](evidence/motion-plan/MAK-portrait.html) · [See both at 270 ms](evidence/motion-plan/MAK-portrait.jpg)
+
+The diagonal clears the portrait in 540 ms, together with the first line of the name. “About me” stays visible. A small red corner returns on the caption when you hover or focus the portrait. Try the [three name treatments](evidence/motion-plan/MAK-name.html) and [read the measurements](runs/2026-12-13-manual-initials.md).
+
+[Step 04](runs/2026-12-12-manual-reading-navigation.md) uses the earlier 160 ms red underline for current, hovered and focused links by owner preference. Back restores the link and reading position after a jump from Home. [Try the two headers](evidence/motion-plan/MAK-navigation.html) · [Screenshots](evidence/motion-plan/MAK-navigation.png)
+
+[Steps 02 and 03](runs/2026-12-12-manual-kala-fit.md) use C on Home at 220 ms. The accent fades in under the illustration column. [Compare the two rows](evidence/motion-plan/MAK-Kala-comparison.html). The original study below and its downloadable storyboard preserve the starting point.
 
 [Review the current site](https://mohammadalikeshavarzsarkar.github.io/Portfolio/motion/) · [Four new Awwwards studies](../reference-study/skills/06-interaction-choices.md) · [Verification notes](runs/2026-12-12-manual-motion-plan.md)
 
@@ -39,6 +55,15 @@ The [current Home](https://mohammadalikeshavarzsarkar.github.io/Portfolio/motion
 
 With reduced motion, skip travel and keep a stable illustration, a clear link and immediate focus or press feedback. Compare the resting illustration and the aligned final composition as separate static choices. Neither requires a moving demonstration.
 
+## Creative exploration
+
+Use one section per comparison. Include a still version, one expressive idea and a quieter implementation. Keep the normal cursor, native links and the chosen header underline. Check the same route by keyboard, touch and reduced motion. Record whether any task gets harder, how the layout changes and the measured cost.
+
+1. **Identity.** Initials is in review. Ask what the monogram stands for without telling the reader first.
+2. **Reading.** Code slash is in review. Ask what Mohammad Ali did before adding the catalog page. Check whether the reader finds the case and gets back to the example.
+3. **Work.** BonyanX and Poushesh Caspian are in review. Check Ghahveh Khavarmiane and ToolGostar individually before comparing the five together.
+4. **Exit.** Compare the existing [Contact trail](runs/2026-12-13-manual-contact-pixels.md) with a static panel. Only test a pixel assembly if the trail helps visitors find the contact link. Avoid stacking both effects.
+
 ## Build order
 
 Each number is a separate reviewable task. Finish it with a decision to keep, revise or drop the change. The next task inherits only what earned its place. This sequence sets priorities without imposing a calendar.
@@ -50,16 +75,16 @@ Each number is a separate reviewable task. Finish it with a decision to keep, re
 | 01 · Record the starting point | Start from [merged PR 47](https://github.com/mohammadAliKeshavarzSarkar/Portfolio/pull/47). Record the current and reduced Kala row at 390 and 1366 px. Check the same link in the directory, About and previous case. | **Baseline recorded.** Home, Work and the previous case use the illustration. About has a text link. Return focus worked from all four. |
 | 02 · Kala Chemie on Home | **Implemented for review.** C at 220 ms. The remaining eight blocks and the link stay still. | Pointer, keyboard, touch emulation and reduced motion checked. Ask readers what the addition represents. |
 | 03 · Shared controls | **Implemented for review.** The four Home rows use a fixed accent matching the illustration width. Action, return, project and case preview arrows share a 70 ms press. | Leave keyboard focus visible, restore the resting mark after a cancelled drag and preserve the existing arrow directions. The Compact switch keeps its separate on/off behavior. |
-| 04 · Navigation and reading position | Compare the current moving rule with an immediate underline on the active destination. Keep the reading line separate from focus, section state and hover. | Scroll, reverse, Tab, Skip, deep links and Back identify the right destination. A header taller than one fifth of the viewport releases the reading area. |
-| 05 · Name and portrait | Keep the role, name, work action and editorial portrait together. Compare the current 700 ms diagonal portrait cut with a shorter cut, holding name timing fixed. Then test the portrait link with a static photo and only its caption reacting. | The two name lines hold before Inter loads. Explore my work and About work immediately. No intro replays on a return, fragment or reduced-motion visit. |
+| 04 · Navigation and reading position | **Implemented for review.** The earlier underline returns. Reduced motion keeps it instant and keyboard focus retains the outline. The progress line stays independent. | [Back and Forward checks](runs/2026-12-12-manual-reading-navigation.md) cover normal and interrupted jumps. Ask a reader to identify the current section while pointing at another link. |
+| 05 · Name and portrait | **Implemented for review.** The 540 ms diagonal passes behind the caption. The photo stays still on hover, focus and press. | [Opening checks](runs/2026-12-13-manual-portrait-entrance.md) cover the two name lines, early activation, Back, fragments, forced colors and reduced motion. Ask a new reader where they expect the portrait to lead. |
 
 ### 06–11 · Show how the work differs
 
 | Step | Work and comparison | Ready to move on when |
 | --- | --- | --- |
-| 06 · How I work | Use a quiet reading interval after the portrait. Compare the current moving heading with a stationary heading and the small Signal rule alone. Test the existing example of reading inherited code as a separate copy decision. | A visitor can explain the approach and find an example. Paragraphs stay selectable and never depend on scrolling to become visible. |
-| 07 · BonyanX | Keep the central red circle fixed. Compare the rotating orbit group with one outer point coming into line with the service example. Try it on the case link, then separately on the example. | The example remains readable as company information. Visitors can distinguish it from Mohammad Ali’s contribution. No unsupported personal credit. |
-| 08 · Poushesh Caspian | Compare the current moving marks on the front page with one sheet settling into alignment. Keep the other pages still. | The cue helps connect browsing a catalog with maintaining it. No gesture is needed to read either side of the brief. |
+| 06 · How I work | **Implemented for review.** Keep the title and rule still. Show a single example from Kala Chemie and let the slash settle beside the case link. | [Checks](runs/2026-12-13-manual-how-i-work.md) cover reverse scrolling, text selection and both return paths. Ask a first-time reader to describe the approach and find the example. |
+| 07 · BonyanX | **Implemented for review.** The case link turns a single point toward the example. The text panel stays still on hover. | [Checks](runs/2026-12-13-manual-bonyanx-orbit.md) cover direction, focus, return and touch. Ask a reader what Mohammad Ali did and what service BonyanX offers. |
+| 08 · Poushesh Caspian | **Implemented for review.** The cover settles into the stack as one printed sheet. The brief names both browsing and updating. | [Checks](runs/2026-12-13-manual-catalog-sheet.md) cover sheet alignment, tap, keyboard and return. Ask a reader who needed the catalog and what each person needed to do. |
 | 09 · Ghahveh Khavarmiane | Keep the cup still. Compare the rotating dial with a single short sweep ending at one fixed tick. | The one-day constraint remains in the text. No loop, countdown, progress claim or pressure to act. |
 | 10 · ToolGostar | Compare the current horizontal movement with text rules aligning to a shared left edge beside the fixed letterform. | The formal, text-led brief remains recognizable even at thumbnail size. There is no simulated typing or movement of real copy. |
 | 11 · Five projects together | Compare all five at the same size. Repeat a chosen motif on Home, in the gallery and in the previous case’s preview. Keep case bylines static. | Each motif is recognizable without motion. The featured project has no accidental hover target over unrelated text. All five titles and links remain available in Compact view. |

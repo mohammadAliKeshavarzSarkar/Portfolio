@@ -15,6 +15,63 @@ function waitForBlock(page, selector, offset) {
   }, { selector, offset })
 }
 
+async function checkReadingNavigation(page, touch) {
+  const activate = id => touch ? page.locator(id).tap() : page.locator(id).press('Enter')
+  const atOrigin = id => page.waitForFunction(id =>
+    location.hash === '' && scrollY === 240 && document.activeElement.id === id, id)
+  const atWork = () => page.waitForFunction(() => {
+    const gap = document.querySelector('#work').getBoundingClientRect().top - document.querySelector('header').offsetHeight
+    return document.activeElement.id === 'work' && document.querySelector('#selected-work-nav').ariaCurrent === 'location'
+      && gap >= 0 && gap <= 30
+  })
+
+  await page.evaluate(() => scrollTo(0, 240))
+  await activate('#selected-work-nav')
+  await atWork()
+  await page.goBack()
+  await atOrigin('selected-work-nav')
+  await page.goForward()
+  await atWork()
+  await page.goBack()
+  await atOrigin('selected-work-nav')
+
+  // Back can interrupt a smooth jump before its hashchange is delivered.
+  await page.evaluate(() => {
+    document.querySelector('#home-intro-primary').click()
+    history.back()
+  })
+  await atOrigin('home-intro-primary')
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  assert.equal(await page.evaluate(() => scrollY), 240, 'An interrupted jump moved the restored page')
+
+  await activate('#about-nav')
+  await page.waitForSelector('#about-nav[aria-current="page"]')
+  await page.waitForSelector('html[data-docked]')
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+  await page.waitForSelector('#contact-nav[aria-current="location"]')
+  if (!touch) await page.locator('#about-nav').hover()
+  assert.equal(await page.locator('.site-nav [aria-current]').count(), 1)
+  await page.waitForFunction(() => {
+    const mark = getComputedStyle(document.querySelector('#contact-nav'), '::after')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    return mark.height === '2px' && mark.transitionDuration === (reduced ? '0s' : '0.16s')
+      && new DOMMatrix(mark.transform).a === 1
+  })
+  if (!touch) {
+    await page.waitForFunction(() => {
+      const rule = getComputedStyle(document.querySelector('#about-nav'), '::after')
+      return rule.height === '2px' && rule.backgroundColor === 'rgb(230, 75, 60)' && new DOMMatrix(rule.transform).a === 1
+    })
+    await page.mouse.move(0, 0)
+  }
+  await page.evaluate(() => scrollTo(0, 0))
+  await page.waitForSelector('#about-nav[aria-current="page"]')
+  await page.goBack()
+  await atOrigin('about-nav')
+  await page.evaluate(() => scrollTo(0, 0))
+  console.log('Selected work Back and Forward, Contact marker, reverse scroll and About return passed.', touch ? 'Touch' : 'Keyboard')
+}
+
 const homeBlock = '.project-row .art-block'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 let browser
@@ -38,10 +95,42 @@ try {
   assert.deepEqual(await nameLines(), [1, 1])
   const portrait = page.locator('#portrait-link')
   assert(await portrait.locator('img').evaluate(img => img.naturalWidth > 0 && img.currentSrc.includes('editorial-portrait')))
+  const photo = portrait.locator('img')
+  const bounds = await photo.boundingBox()
+  const waitForCorner = scale => page.waitForFunction(scale => {
+    const cue = getComputedStyle(document.querySelector('.portrait-caption'), '::before')
+    return new DOMMatrix(cue.transform).a === scale
+  }, scale)
+  assert(await portrait.evaluate(link => {
+    const cut = getComputedStyle(link, '::before')
+    const caption = getComputedStyle(link.querySelector('.portrait-caption'))
+    return cut.pointerEvents === 'none' && Number(caption.zIndex) > Number(cut.zIndex)
+      && cut.animationDuration === getComputedStyle(document.querySelector('.name-line > span')).animationDuration
+  }), 'The opening should keep the caption above the cut and finish with the first name line')
   await portrait.hover()
-  await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.portrait-photo')).scale) > 1)
+  await waitForCorner(1)
+  assert.deepEqual(await photo.boundingBox(), bounds)
   await page.mouse.move(0, 0)
-  console.log('Portrait responds to hover. Name stays on two lines before and after the Inter load.')
+  await waitForCorner(0)
+  await page.locator('#home-intro-primary').focus()
+  await page.keyboard.press('Tab')
+  await waitForCorner(1)
+  assert(await portrait.evaluate(link => link.matches(':focus-visible')))
+  assert.deepEqual(await photo.boundingBox(), bounds)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.waitForFunction(() => !document.documentElement.hasAttribute('data-intro-start'))
+  await waitForCorner(1)
+  assert(await portrait.evaluate(link => ['::before', '::after'].every(pseudo =>
+    getComputedStyle(link.querySelector('.portrait-caption'), pseudo).transitionDuration === '0s')))
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  assert(await portrait.evaluate(link => getComputedStyle(link, '::before').animationName === 'none'
+    && getComputedStyle(document.querySelector('.name-line > span')).animationName === 'none'))
+  await page.keyboard.press('Enter')
+  await page.waitForURL(/about\/index.html$/)
+  await page.goBack()
+  await page.waitForFunction(() => document.activeElement.id === 'portrait-link')
+  assert.equal(await portrait.evaluate(link => getComputedStyle(link, '::before').animationName), 'none')
+  console.log('The caption reacts to hover and Tab. Portrait bounds held and the entrance did not replay on motion changes or Back.')
   const progress = await page.evaluate(() => CSS.supports('animation-timeline: scroll(root)'))
   for (const portion of [0, .5, 1, .25, 0]) {
     await page.evaluate(value => scrollTo(0, value * (document.documentElement.scrollHeight - innerHeight)), portion)
@@ -55,6 +144,7 @@ try {
   }
   console.log('Header stays in place through the scroll sweep.', progress ? 'Progress tracked in both directions.' : 'Static rule.')
 
+  await checkReadingNavigation(page, false)
   const primary = page.locator('#home-intro-primary')
   await primary.press('Enter')
   await page.waitForFunction(() => {
@@ -63,6 +153,10 @@ try {
     return document.activeElement === work && clearance >= 0 && clearance < 40
       && document.querySelector('#selected-work-nav').ariaCurrent === 'location'
   })
+  await page.goBack()
+  await page.waitForFunction(() => document.activeElement.id === 'home-intro-primary' && scrollY === 0)
+  await page.goForward()
+  await page.waitForFunction(() => document.activeElement.id === 'work')
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(() => document.activeElement.id), 'case-link')
   const row = page.locator('.project-row').first()
@@ -166,6 +260,7 @@ try {
   await phone.waitForSelector('html[data-docked]')
   assert(await phone.evaluate(() => getComputedStyle(document.querySelector('.name-line > span')).animationName === 'none'
     && getComputedStyle(document.querySelector('.portrait-photo')).transitionDuration === '0s'))
+  await checkReadingNavigation(phone, true)
   await phone.locator('#portrait-link').tap()
   await phone.waitForURL(/about\/index.html$/)
   await phone.goBack()

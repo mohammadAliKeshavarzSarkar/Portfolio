@@ -5,6 +5,20 @@
 }
 .name-line, .name-line > span { display: block; }
 .name-line { overflow: clip; overflow-clip-margin: .06em; }
+/* Link the monogram to its three initials without moving or replacing text. */
+@media (forced-colors: none) {
+  .site-header:has(#home-nav:focus-visible) + main #name { --initial-color: var(--signal); --initial-delay: 45ms; }
+  @media (hover: hover) and (pointer: fine) {
+    .site-header:has(#home-nav:hover) + main #name,
+    #name:has(.name-word:hover) { --initial-color: var(--signal); --initial-delay: 45ms; }
+  }
+  .initial { color: var(--initial-color, inherit); }
+  @media (prefers-reduced-motion: no-preference) {
+    .initial { transition: color 150ms ease-out; }
+    .name-word + .name-word .initial { transition-delay: var(--initial-delay, 0ms); }
+    .name-line + .name-line .initial { transition-delay: calc(2 * var(--initial-delay, 0ms)); }
+  }
+}
 .home-portrait {
   position: relative;
   overflow: clip;
@@ -19,6 +33,8 @@
   gap: 1.25rem;
   align-items: center;
   position: absolute;
+  /* The About link stays legible even at the first frame of the print cut. */
+  z-index: 2;
   right: 0;
   bottom: 0;
   padding: .65rem 1rem;
@@ -26,6 +42,18 @@
   font-weight: 600;
   background: var(--paper);
   color: var(--ink);
+}
+/* Bring just the last corner of the diagonal back on intent. */
+.portrait-caption::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: var(--signal);
+  transform-origin: bottom right;
+  transform: scale(var(--corner, 0));
 }
 .portrait-caption::after {
   content: '';
@@ -36,13 +64,14 @@
   clip-path: polygon(0 45%, 78% 45%, 46% 13%, 53% 6%, 97% 50%, 53% 94%, 46% 87%, 78% 55%, 0 55%);
   rotate: -45deg;
 }
-.home-portrait:is(:active, :focus-visible) .portrait-caption { box-shadow: inset 0 -3px var(--signal); }
+.home-portrait:is(:active, :focus-visible) { --corner: 1; }
 
 @media (min-width: 62rem) {
   .home-portrait { justify-self: end; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .home-portrait:hover .portrait-caption { box-shadow: inset 0 -3px var(--signal); }
+  .home-portrait:hover { --corner: 1; }
+  .home-portrait:active:not(:hover, :focus-visible) { --corner: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-intro-start] .name-line > span {
@@ -58,18 +87,16 @@
     inset: 0;
     pointer-events: none;
     background: var(--signal);
-    animation: print-cut 700ms cubic-bezier(.55,0,.18,1) var(--intro-delay, 0ms) backwards;
+    animation: print-cut 540ms cubic-bezier(.55,0,.18,1) var(--intro-delay, 0ms) backwards;
     clip-path: polygon(200% 0, 200% 0, 100% 100%, 100% 100%);
   }
-  .portrait-photo { transition: scale 480ms cubic-bezier(.2,.7,.2,1); }
-  .portrait-caption::after { transition: transform 220ms ease-out; }
-  .home-portrait:focus-visible .portrait-photo { scale: 1.035; }
-  .home-portrait:focus-visible .portrait-caption::after { transform: translateX(.24em); }
-  @media (hover: hover) and (pointer: fine) {
-    .home-portrait:hover .portrait-photo { scale: 1.035; }
-    .home-portrait:hover .portrait-caption::after { transform: translateX(.24em); }
+  .portrait-caption::before, .portrait-caption::after { transition: transform 160ms ease-out; }
+  .portrait-caption::after { transform: translateX(calc(var(--corner, 0) * .24em)); }
+  .home-portrait:active .portrait-caption::after {
+    transform: scale(.82);
+    transition-duration: var(--arrow-press);
   }
-  .home-portrait:active .portrait-photo { scale: 1.015; transition-duration: 80ms; }
+  .home-portrait:active .portrait-caption::before { transition-duration: 0s; }
 }
 @keyframes type-entry { from { transform: translateY(105%); } }
 @keyframes print-cut {
@@ -252,6 +279,24 @@
 /* Keep the caption at full contrast even on the first frame. */
 @keyframes caption-entry { from { transform: translateY(.5rem); } }
 
+/* From -44deg, face the Example use marker beside or below the summary. */
+.project--featured { --orbit-turn: 64deg; }
+@media (max-width: 62rem) {
+  .project--featured { --orbit-turn: 67deg; }
+}
+@media (max-width: 43rem) {
+  .project--featured { --orbit-turn: 136deg; }
+}
+/* Give the small point clearance from the orbit lines on Home. */
+.project--featured .art-satellite {
+  r: 19px;
+  stroke: var(--ink);
+  stroke-width: 14px;
+  paint-order: stroke;
+  transform-origin: center;
+  transform: rotate(var(--orbit-turn));
+}
+
 /* Each poster has one moving part. Translate the print, never its hit area. */
 @media (prefers-reduced-motion: no-preference) {
   .project-art :is(.art-orbits, .art-page, .art-block, .art-clock, .art-lines) {
@@ -259,16 +304,16 @@
     transition: transform 450ms cubic-bezier(.18,.76,.22,1);
   }
   .project-row:is(:focus-visible, :active),
-  :is(.project--featured, .work-item, .case-preview):is(:focus-within, :active) {
+  :is(.work-item, .case-preview):is(:focus-within, :active) {
     --art-active: 1;
   }
   @media (hover: hover) and (pointer: fine) {
-    :is(.project-row, .project--featured, .work-item, .case-preview):hover {
+    :is(.project-row, .work-item, .case-preview):hover {
       --art-active: 1;
     }
   }
   .art-orbits, .art-clock { transform: rotate(calc(28deg * var(--art-active, 0))); }
-  .art-page { transform: translateY(calc(14.4px * var(--art-active, 0))); }
+  :is(.work-item, .case-preview) .art-page { transform: translateY(calc(14.4px * var(--art-active, 0))); }
   .art-lines { transform: translateX(calc(18px * var(--art-active, 0))); }
   .art-block { transform: translateY(calc(-44px + var(--block-travel, -24px) * var(--art-active, 0))); }
   /* Kala Chemie on Home: the new block fits into the existing grid. */
@@ -277,12 +322,44 @@
     transition-duration: 220ms;
   }
 
+  /* Activate only on the case link. The services panel is reading material. */
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    /* Seat the catalog cover along its own edge, keeping the print on the sheet. */
+    .project-row .art-cover {
+      transform: translateY(calc((var(--art-active, 0) - 1) * 32px));
+      transition: transform 240ms cubic-bezier(.18,.76,.22,1);
+    }
+    .project--featured .art-satellite {
+      transform: rotate(0deg);
+      transition: transform 280ms cubic-bezier(.22,.68,.28,1);
+    }
+    .project-summary:has(> #case-link:hover) .art-satellite,
+    .project-summary:has(> #case-link:focus-visible) .art-satellite {
+      transform: rotate(var(--orbit-turn));
+    }
+  }
+
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
-    .project-row, .project--featured { view-timeline: --row block; }
-    :is(.project-row, .project--featured) .project-art {
+    .project-row { view-timeline: --row block; }
+    .project-row .project-art:not(:has(.art-cover)) {
       animation: thumbnail-entry linear both;
       animation-timeline: --row;
       animation-range: entry 0% entry 80%;
+    }
+    @media (hover: none) and (pointer: coarse) and (forced-colors: none) {
+      .project-row .art-cover {
+        animation: seat-cover ease-out both;
+        animation-timeline: --row;
+        animation-range: entry 0% entry 100%;
+      }
+      .project-row:is(:focus-visible, :active) .art-cover { animation: none; }
+      .project--featured { view-timeline: --row block; }
+      .project--featured .art-satellite {
+        animation: align-satellite ease-out both;
+        animation-timeline: --row;
+        animation-range: entry 25% entry 75%;
+      }
+      .project-summary:has(> #case-link:focus-visible) .art-satellite { animation: none; }
     }
     @media (max-width: 57.999rem) {
       .work-sheet { view-timeline: --sheet block; }
@@ -294,6 +371,14 @@
     }
   }
 }
+@keyframes seat-cover {
+  from { transform: translateY(-32px); }
+  to { transform: none; }
+}
+@keyframes align-satellite {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(var(--orbit-turn)); }
+}
 @keyframes thumbnail-entry {
   from { transform: translateY(.65rem) rotate(-5deg); }
   to { transform: none; }
@@ -304,6 +389,7 @@
 }
 
 @media (forced-colors: active) {
+  [data-intro-start] .home-portrait::before, .portrait-caption::before { display: none; }
   .project-art, .portrait-caption::after { forced-color-adjust: none; }
   .portrait-caption { color: LinkText; background: Canvas; text-decoration: underline; }
   .portrait-caption::after { background: LinkText; }
