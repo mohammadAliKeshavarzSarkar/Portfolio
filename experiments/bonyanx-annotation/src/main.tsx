@@ -239,7 +239,7 @@ function Home() {
           <div className="project-summary">
             <ProjectArt id={featured.id} />
             <h3 id="project-title">BonyanX</h3>
-            <p>UI/UX and front-end work on a website that explains a technology company’s services.</p>
+            <p>I helped design and build a website that explains BonyanX’s services.</p>
             <a id="case-link" data-project-link className="action" href={projectHref(featured, source, homeOptions)}>
               {abilityLabels ? 'Explain a technology brand’s services' : 'Read the BonyanX case study'}
             </a>

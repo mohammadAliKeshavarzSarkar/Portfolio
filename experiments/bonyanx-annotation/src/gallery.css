@@ -279,6 +279,24 @@
 /* Keep the caption at full contrast even on the first frame. */
 @keyframes caption-entry { from { transform: translateY(.5rem); } }
 
+/* From -44deg, face the Example use marker beside or below the summary. */
+.project--featured { --orbit-turn: 64deg; }
+@media (max-width: 62rem) {
+  .project--featured { --orbit-turn: 67deg; }
+}
+@media (max-width: 43rem) {
+  .project--featured { --orbit-turn: 136deg; }
+}
+/* Give the small point clearance from the orbit lines on Home. */
+.project--featured .art-satellite {
+  r: 19px;
+  stroke: var(--ink);
+  stroke-width: 14px;
+  paint-order: stroke;
+  transform-origin: center;
+  transform: rotate(var(--orbit-turn));
+}
+
 /* Each poster has one moving part. Translate the print, never its hit area. */
 @media (prefers-reduced-motion: no-preference) {
   .project-art :is(.art-orbits, .art-page, .art-block, .art-clock, .art-lines) {
@@ -286,11 +304,11 @@
     transition: transform 450ms cubic-bezier(.18,.76,.22,1);
   }
   .project-row:is(:focus-visible, :active),
-  :is(.project--featured, .work-item, .case-preview):is(:focus-within, :active) {
+  :is(.work-item, .case-preview):is(:focus-within, :active) {
     --art-active: 1;
   }
   @media (hover: hover) and (pointer: fine) {
-    :is(.project-row, .project--featured, .work-item, .case-preview):hover {
+    :is(.project-row, .work-item, .case-preview):hover {
       --art-active: 1;
     }
   }
@@ -304,12 +322,33 @@
     transition-duration: 220ms;
   }
 
+  /* Activate only on the case link. The services panel is reading material. */
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    .project--featured .art-satellite {
+      transform: rotate(0deg);
+      transition: transform 280ms cubic-bezier(.22,.68,.28,1);
+    }
+    .project-summary:has(> #case-link:hover) .art-satellite,
+    .project-summary:has(> #case-link:focus-visible) .art-satellite {
+      transform: rotate(var(--orbit-turn));
+    }
+  }
+
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
-    .project-row, .project--featured { view-timeline: --row block; }
-    :is(.project-row, .project--featured) .project-art {
+    .project-row { view-timeline: --row block; }
+    .project-row .project-art {
       animation: thumbnail-entry linear both;
       animation-timeline: --row;
       animation-range: entry 0% entry 80%;
+    }
+    @media (hover: none) and (pointer: coarse) and (forced-colors: none) {
+      .project--featured { view-timeline: --row block; }
+      .project--featured .art-satellite {
+        animation: align-satellite ease-out both;
+        animation-timeline: --row;
+        animation-range: entry 25% entry 75%;
+      }
+      .project-summary:has(> #case-link:focus-visible) .art-satellite { animation: none; }
     }
     @media (max-width: 57.999rem) {
       .work-sheet { view-timeline: --sheet block; }
@@ -320,6 +359,10 @@
       }
     }
   }
+}
+@keyframes align-satellite {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(var(--orbit-turn)); }
 }
 @keyframes thumbnail-entry {
   from { transform: translateY(.65rem) rotate(-5deg); }

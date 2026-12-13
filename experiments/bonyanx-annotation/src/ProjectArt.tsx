@@ -12,7 +12,7 @@ function Orbits() {
         <ellipse key={index} cx="240" cy="192" rx="204" ry="77" transform={`rotate(${index * 5 - 72} 240 192)`} />)}
     </g>
     <circle cx="240" cy="192" r="61" fill={signal} />
-    <circle cx="356" cy="80" r="13" fill={paper} />
+    <circle className="art-satellite" cx="356" cy="80" r="13" fill={paper} />
   </>
 }
 
