@@ -1,8 +1,12 @@
 # MAK portfolio motion plan
 
-**13 December 2026** · [Step 09 in the React build](runs/2026-12-13-manual-coffee-dial.md) · [Compare the coffee dial movements](evidence/motion-plan/MAK-dial.html) · [Watch the slow replay](evidence/motion-plan/MAK-dial.gif)
+**13 December 2026** · [Step 10 in the React build](runs/2026-12-13-manual-toolgostar.md) · [Compare ToolGostar](evidence/motion-plan/MAK-toolgostar.html) · [Slow replay](evidence/motion-plan/MAK-toolgostar.gif)
 
-Hover or Tab to Bonyan Ghahveh Khavarmiane on Home. A red triangle moves from 11 to 12. The cup and dial hold still. The brief explains what Mohammad Ali had one day to do. Next, try aligning the printed lines beside the T in ToolGostar.
+Hover or Tab to ToolGostar. Three short lines settle against the left guide under the T. Next, check all five projects together across Home, Work and case previews.
+
+[Step 09](runs/2026-12-13-manual-coffee-dial.md) · [Compare the coffee dial movements](evidence/motion-plan/MAK-dial.html) · [Watch the slow replay](evidence/motion-plan/MAK-dial.gif)
+
+Hover or Tab to Bonyan Ghahveh Khavarmiane on Home. A red triangle moves from 11 to 12. The cup and dial hold still. The brief explains what Mohammad Ali had one day to do.
 
 [Step 08](runs/2026-12-13-manual-catalog-sheet.md) · [Compare the catalog movements](evidence/motion-plan/MAK-catalog.html) · [Watch the slow replay](evidence/motion-plan/MAK-catalog.gif)
 
@@ -90,7 +94,7 @@ Each number is a separate reviewable task. Finish it with a decision to keep, re
 | 07 · BonyanX | **Implemented for review.** The case link turns a single point toward the example. The text panel stays still on hover. | [Checks](runs/2026-12-13-manual-bonyanx-orbit.md) cover direction, focus, return and touch. Ask a reader what Mohammad Ali did and what service BonyanX offers. |
 | 08 · Poushesh Caspian | **Implemented for review.** The cover settles into the stack as one printed sheet. The brief names both browsing and updating. | [Checks](runs/2026-12-13-manual-catalog-sheet.md) cover sheet alignment, tap, keyboard and return. Ask a reader who needed the catalog and what each person needed to do. |
 | 09 · Ghahveh Khavarmiane | **Implemented for review.** On Home the triangle turns 30° to the top tick. The cup stays still. Reduced motion shows the aligned pointer. | [Checks](runs/2026-12-13-manual-coffee-dial.md) cover the fixed dial, interruption and case navigation. Ask a reader what the time limit applied to and what Mohammad Ali chose to build. |
-| 10 · ToolGostar | Compare the current horizontal movement with text rules aligning to a shared left edge beside the fixed letterform. | The formal, text-led brief remains recognizable even at thumbnail size. There is no simulated typing or movement of real copy. |
+| 10 · ToolGostar | **Implemented for review.** Three short rules align in 220 ms. [Checks](runs/2026-12-13-manual-toolgostar.md) cover geometry, navigation and touch. | The formal, text-led brief remains recognizable even at thumbnail size. There is no simulated typing or movement of real copy. |
 | 11 · Five projects together | Compare all five at the same size. Repeat a chosen motif on Home, in the gallery and in the previous case’s preview. Keep case bylines static. | Each motif is recognizable without motion. The featured project has no accidental hover target over unrelated text. All five titles and links remain available in Compact view. |
 
 ### 12–17 · Connect the pages
