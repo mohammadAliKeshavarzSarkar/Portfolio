@@ -161,9 +161,14 @@ function Home() {
       <section className={splitIntro || showPortrait ? 'intro home-intro home-intro--split' : 'intro home-intro'}
         data-portrait={showPortrait ? 'editorial' : undefined} aria-labelledby="name">
         <p className="label">UI/UX designer &amp; front-end developer</p>
-        <h1 id="name">
-          <span className="name-line"><span>Mohammad Ali</span></span>{' '}
-          <span className="name-line"><span>Keshavarz<span className="dot">.</span></span></span>
+        <h1 id="name" aria-label="Mohammad Ali Keshavarz">
+          <span className="name-line"><span>
+            <span className="name-word"><span className="initial">M</span>ohammad</span>{' '}
+            <span className="name-word"><span className="initial">A</span>li</span>
+          </span></span>{' '}
+          <span className="name-line"><span>
+            <span className="name-word"><span className="initial">K</span>eshavarz</span><span className="dot">.</span>
+          </span></span>
         </h1>
         <div className="home-intro-detail">
           <div className="home-intro-copy">

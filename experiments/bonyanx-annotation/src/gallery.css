@@ -5,6 +5,20 @@
 }
 .name-line, .name-line > span { display: block; }
 .name-line { overflow: clip; overflow-clip-margin: .06em; }
+/* Link the monogram to its three initials without moving or replacing text. */
+@media (forced-colors: none) {
+  .site-header:has(#home-nav:focus-visible) + main #name { --initial-color: var(--signal); --initial-delay: 45ms; }
+  @media (hover: hover) and (pointer: fine) {
+    .site-header:has(#home-nav:hover) + main #name,
+    #name:has(.name-word:hover) { --initial-color: var(--signal); --initial-delay: 45ms; }
+  }
+  .initial { color: var(--initial-color, inherit); }
+  @media (prefers-reduced-motion: no-preference) {
+    .initial { transition: color 150ms ease-out; }
+    .name-word + .name-word .initial { transition-delay: var(--initial-delay, 0ms); }
+    .name-line + .name-line .initial { transition-delay: calc(2 * var(--initial-delay, 0ms)); }
+  }
+}
 .home-portrait {
   position: relative;
   overflow: clip;

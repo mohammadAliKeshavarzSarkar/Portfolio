@@ -2,7 +2,7 @@
 
 **13 December 2026** · [Step 05 in the React build](runs/2026-12-13-manual-portrait-entrance.md) · [Compare portrait timing](evidence/motion-plan/MAK-portrait.html) · [See both at 270 ms](evidence/motion-plan/MAK-portrait.jpg)
 
-The diagonal clears the portrait in 540 ms, together with the first line of the name. “About me” stays visible. A small red corner returns on the caption when you hover or focus the portrait. Step 06 will compare the moving “How I work” heading with a stationary heading and the rule alone.
+The diagonal clears the portrait in 540 ms, together with the first line of the name. “About me” stays visible. A small red corner returns on the caption when you hover or focus the portrait. Before step 06, try the [three name treatments](evidence/motion-plan/MAK-name.html) and [read the measurements](runs/2026-12-13-manual-initials.md).
 
 [Step 04](runs/2026-12-12-manual-reading-navigation.md) uses the earlier 160 ms red underline for current, hovered and focused links by owner preference. Back restores the link and reading position after a jump from Home. [Try the two headers](evidence/motion-plan/MAK-navigation.html) · [Screenshots](evidence/motion-plan/MAK-navigation.png)
 
@@ -42,6 +42,15 @@ The [current Home](https://mohammadalikeshavarzsarkar.github.io/Portfolio/motion
 4. **Arrive and return.** Show the same illustration with the role and heading visible. Back restores the initiating row, focus and scroll. Check the static destination before considering continuity between documents.
 
 With reduced motion, skip travel and keep a stable illustration, a clear link and immediate focus or press feedback. Compare the resting illustration and the aligned final composition as separate static choices. Neither requires a moving demonstration.
+
+## Creative exploration
+
+Use one section per comparison. Include a still version, one expressive idea and a quieter implementation. Keep the normal cursor, native links and the chosen header underline. Check the same route by keyboard, touch and reduced motion. Record whether any task gets harder, how the layout changes and the measured cost.
+
+1. **Identity.** Initials is in review. Ask what the monogram stands for without telling the reader first.
+2. **Reading.** Resume step 06 with three options for “How I work” — a static heading, the short rule alone or a diagonal accent that settles beside the example. Keep the paragraphs still.
+3. **Work.** Use each project’s actual constraint for steps 07–11. Start with BonyanX. Keep one central point stable and try bringing a satellite into alignment with the service example.
+4. **Exit.** Compare the existing [Contact trail](runs/2026-12-13-manual-contact-pixels.md) with a static panel. Only test a pixel assembly if the trail helps visitors find the contact link. Avoid stacking both effects.
 
 ## Build order
 
