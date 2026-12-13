@@ -51,14 +51,16 @@ async function checkReadingNavigation(page, touch) {
   await page.waitForSelector('#contact-nav[aria-current="location"]')
   if (!touch) await page.locator('#about-nav').hover()
   assert.equal(await page.locator('.site-nav [aria-current]').count(), 1)
-  assert(await page.locator('#contact-nav').evaluate(link => {
-    const mark = getComputedStyle(link, '::before')
-    return mark.content !== 'none' && mark.transitionDuration === '0s'
-  }))
+  await page.waitForFunction(() => {
+    const mark = getComputedStyle(document.querySelector('#contact-nav'), '::after')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    return mark.height === '2px' && mark.transitionDuration === (reduced ? '0s' : '0.16s')
+      && new DOMMatrix(mark.transform).a === 1
+  })
   if (!touch) {
     await page.waitForFunction(() => {
       const rule = getComputedStyle(document.querySelector('#about-nav'), '::after')
-      return rule.height === '1px' && rule.backgroundColor === rule.color && new DOMMatrix(rule.transform).a === 1
+      return rule.height === '2px' && rule.backgroundColor === 'rgb(230, 75, 60)' && new DOMMatrix(rule.transform).a === 1
     })
     await page.mouse.move(0, 0)
   }

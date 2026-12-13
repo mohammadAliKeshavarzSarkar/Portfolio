@@ -141,7 +141,7 @@ try {
               const markedText = navLinks.filter(link => {
                 const text = document.createRange()
                 text.selectNodeContents(link)
-                const rule = getComputedStyle(link, link.hasAttribute('aria-current') ? '::before' : '::after')
+                const rule = getComputedStyle(link, '::after')
                 const top = link.getBoundingClientRect().bottom - parseFloat(rule.bottom) - parseFloat(rule.height)
                 return text.getBoundingClientRect().bottom > top
               })
