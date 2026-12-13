@@ -118,7 +118,7 @@ function Home() {
     const root = document.documentElement
     if (root.dataset.introStart) {
       const elapsed = performance.now() - Number(root.dataset.introStart)
-      if (elapsed > 760 || scrollY || location.hash) delete root.dataset.introStart
+      if (elapsed >= 610 || scrollY || location.hash) delete root.dataset.introStart
       else root.style.setProperty('--intro-delay', `-${elapsed}ms`)
     }
     const syncDestination = (event: HashChangeEvent) => {

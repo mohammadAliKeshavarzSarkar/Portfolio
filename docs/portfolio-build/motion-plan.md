@@ -1,8 +1,10 @@
 # MAK portfolio motion plan
 
-**12 December 2026** · [Step 04 in the React build](runs/2026-12-12-manual-reading-navigation.md) · [Try the two headers](evidence/motion-plan/MAK-navigation.html) · [Screenshots](evidence/motion-plan/MAK-navigation.png)
+**13 December 2026** · [Step 05 in the React build](runs/2026-12-13-manual-portrait-entrance.md) · [Compare portrait timing](evidence/motion-plan/MAK-portrait.html) · [See both at 270 ms](evidence/motion-plan/MAK-portrait.jpg)
 
-The red point now stays with the section in view while a thin line marks another link under the pointer. Back restores the link and reading position after a jump from Home. Step 05 will compare the portrait entrance and caption with the name held still across trials.
+The diagonal clears the portrait in 540 ms, together with the first line of the name. “About me” stays visible. A small red corner returns on the caption when you hover or focus the portrait. Step 06 will compare the moving “How I work” heading with a stationary heading and the rule alone.
+
+[Step 04](runs/2026-12-12-manual-reading-navigation.md) keeps the red point with the section in view while a thin line marks another link under the pointer. Back restores the link and reading position after a jump from Home. [Try the two headers](evidence/motion-plan/MAK-navigation.html) · [Screenshots](evidence/motion-plan/MAK-navigation.png)
 
 [Steps 02 and 03](runs/2026-12-12-manual-kala-fit.md) use C on Home at 220 ms. The accent fades in under the illustration column. [Compare the two rows](evidence/motion-plan/MAK-Kala-comparison.html). The original study below and its downloadable storyboard preserve the starting point.
 
@@ -53,7 +55,7 @@ Each number is a separate reviewable task. Finish it with a decision to keep, re
 | 02 · Kala Chemie on Home | **Implemented for review.** C at 220 ms. The remaining eight blocks and the link stay still. | Pointer, keyboard, touch emulation and reduced motion checked. Ask readers what the addition represents. |
 | 03 · Shared controls | **Implemented for review.** The four Home rows use a fixed accent matching the illustration width. Action, return, project and case preview arrows share a 70 ms press. | Leave keyboard focus visible, restore the resting mark after a cancelled drag and preserve the existing arrow directions. The Compact switch keeps its separate on/off behavior. |
 | 04 · Navigation and reading position | **Implemented for review.** The current section gets an immediate pointed mark. Other links keep a thin hover rule and keyboard outline. The progress line stays independent. | [Back and Forward checks](runs/2026-12-12-manual-reading-navigation.md) cover normal and interrupted jumps. Ask a reader to identify the current section while pointing at another link. |
-| 05 · Name and portrait | Keep the role, name, work action and editorial portrait together. Compare the current 700 ms diagonal portrait cut with a shorter cut, holding name timing fixed. Then test the portrait link with a static photo and only its caption reacting. | The two name lines hold before Inter loads. Explore my work and About work immediately. No intro replays on a return, fragment or reduced-motion visit. |
+| 05 · Name and portrait | **Implemented for review.** The 540 ms diagonal passes behind the caption. The photo stays still on hover, focus and press. | [Opening checks](runs/2026-12-13-manual-portrait-entrance.md) cover the two name lines, early activation, Back, fragments, forced colors and reduced motion. Ask a new reader where they expect the portrait to lead. |
 
 ### 06–11 · Show how the work differs
 
