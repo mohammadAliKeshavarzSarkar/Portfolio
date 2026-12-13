@@ -135,19 +135,30 @@ try {
                   if (range.getClientRects().length > 1) brokenWords.push(match[0])
                 }
               }
+              // Wrapped labels need room for the point on the current link
+              // and for the thin rule under the other links on hover or focus.
+              const navLinks = [...document.querySelectorAll('.site-nav a')]
+              const markedText = navLinks.filter(link => {
+                const text = document.createRange()
+                text.selectNodeContents(link)
+                const rule = getComputedStyle(link, link.hasAttribute('aria-current') ? '::before' : '::after')
+                const top = link.getBoundingClientRect().bottom - parseFloat(rule.bottom) - parseFloat(rule.height)
+                return text.getBoundingClientRect().bottom > top
+              })
               return {
                 brokenWords,
+                markedText: markedText.map(link => link.id),
                 documentWidth: document.documentElement.scrollWidth,
                 viewportWidth,
                 overflow: overflow.map(element => element.textContent.trim()),
-                navigationHeight: Math.min(...[...document.querySelectorAll('.site-nav a')]
-                  .map(link => link.getBoundingClientRect().height)),
+                navigationHeight: Math.min(...navLinks.map(link => link.getBoundingClientRect().height)),
               }
             }, { fontScale: scale, useTextSpacing })
             const context = `${width}px ${route} at ${scale}% root font size with ${useTextSpacing ? 'adjusted' : 'default'} text spacing`
             assert.equal(layout.documentWidth, layout.viewportWidth, context)
             assert.deepEqual(layout.overflow, [], context)
             assert.deepEqual(layout.brokenWords, [], context)
+            assert.deepEqual(layout.markedText, [], `Navigation mark overlaps text at ${context}`)
             assert(layout.navigationHeight >= 44, context)
           }
         }

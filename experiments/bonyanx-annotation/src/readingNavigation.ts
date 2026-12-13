@@ -1,9 +1,13 @@
 import { useLayoutEffect, useState, type MouseEvent } from 'react'
 
-// Give only an intentional Home jump native smooth scrolling. Leave focus, URL,
-// interruption and history to the browser. Never smooth Tab or Back/Forward.
+// Home uses manual history restoration. Save the departure before the native
+// jump creates its entry, including for visitors who prefer instant scrolling.
 export function followSection(event: MouseEvent<HTMLAnchorElement>) {
   if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (!location.hash) {
+    history.replaceState({ ...history.state, sectionOrigin: { id: event.currentTarget.id, scroll: scrollY } }, '')
+  }
+  // Smooth only the intentional jump, never Tab or Back/Forward.
   if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return
   const root = document.documentElement
   root.style.scrollBehavior = 'smooth'

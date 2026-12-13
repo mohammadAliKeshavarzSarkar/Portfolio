@@ -15,6 +15,61 @@ function waitForBlock(page, selector, offset) {
   }, { selector, offset })
 }
 
+async function checkReadingNavigation(page, touch) {
+  const activate = id => touch ? page.locator(id).tap() : page.locator(id).press('Enter')
+  const atOrigin = id => page.waitForFunction(id =>
+    location.hash === '' && scrollY === 240 && document.activeElement.id === id, id)
+  const atWork = () => page.waitForFunction(() => {
+    const gap = document.querySelector('#work').getBoundingClientRect().top - document.querySelector('header').offsetHeight
+    return document.activeElement.id === 'work' && document.querySelector('#selected-work-nav').ariaCurrent === 'location'
+      && gap >= 0 && gap <= 30
+  })
+
+  await page.evaluate(() => scrollTo(0, 240))
+  await activate('#selected-work-nav')
+  await atWork()
+  await page.goBack()
+  await atOrigin('selected-work-nav')
+  await page.goForward()
+  await atWork()
+  await page.goBack()
+  await atOrigin('selected-work-nav')
+
+  // Back can interrupt a smooth jump before its hashchange is delivered.
+  await page.evaluate(() => {
+    document.querySelector('#home-intro-primary').click()
+    history.back()
+  })
+  await atOrigin('home-intro-primary')
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  assert.equal(await page.evaluate(() => scrollY), 240, 'An interrupted jump moved the restored page')
+
+  await activate('#about-nav')
+  await page.waitForSelector('#about-nav[aria-current="page"]')
+  await page.waitForSelector('html[data-docked]')
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+  await page.waitForSelector('#contact-nav[aria-current="location"]')
+  if (!touch) await page.locator('#about-nav').hover()
+  assert.equal(await page.locator('.site-nav [aria-current]').count(), 1)
+  assert(await page.locator('#contact-nav').evaluate(link => {
+    const mark = getComputedStyle(link, '::before')
+    return mark.content !== 'none' && mark.transitionDuration === '0s'
+  }))
+  if (!touch) {
+    await page.waitForFunction(() => {
+      const rule = getComputedStyle(document.querySelector('#about-nav'), '::after')
+      return rule.height === '1px' && rule.backgroundColor === rule.color && new DOMMatrix(rule.transform).a === 1
+    })
+    await page.mouse.move(0, 0)
+  }
+  await page.evaluate(() => scrollTo(0, 0))
+  await page.waitForSelector('#about-nav[aria-current="page"]')
+  await page.goBack()
+  await atOrigin('about-nav')
+  await page.evaluate(() => scrollTo(0, 0))
+  console.log('Selected work Back and Forward, Contact marker, reverse scroll and About return passed.', touch ? 'Touch' : 'Keyboard')
+}
+
 const homeBlock = '.project-row .art-block'
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
 let browser
@@ -55,6 +110,7 @@ try {
   }
   console.log('Header stays in place through the scroll sweep.', progress ? 'Progress tracked in both directions.' : 'Static rule.')
 
+  await checkReadingNavigation(page, false)
   const primary = page.locator('#home-intro-primary')
   await primary.press('Enter')
   await page.waitForFunction(() => {
@@ -63,6 +119,10 @@ try {
     return document.activeElement === work && clearance >= 0 && clearance < 40
       && document.querySelector('#selected-work-nav').ariaCurrent === 'location'
   })
+  await page.goBack()
+  await page.waitForFunction(() => document.activeElement.id === 'home-intro-primary' && scrollY === 0)
+  await page.goForward()
+  await page.waitForFunction(() => document.activeElement.id === 'work')
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(() => document.activeElement.id), 'case-link')
   const row = page.locator('.project-row').first()
@@ -166,6 +226,7 @@ try {
   await phone.waitForSelector('html[data-docked]')
   assert(await phone.evaluate(() => getComputedStyle(document.querySelector('.name-line > span')).animationName === 'none'
     && getComputedStyle(document.querySelector('.portrait-photo')).transitionDuration === '0s'))
+  await checkReadingNavigation(phone, true)
   await phone.locator('#portrait-link').tap()
   await phone.waitForURL(/about\/index.html$/)
   await phone.goBack()

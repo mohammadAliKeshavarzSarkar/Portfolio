@@ -48,25 +48,41 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
   transform-origin: left;
 }
 
-.site-nav a { position: relative; }
-.site-nav a::after, .project-row::before {
+/* Keep the marks below the last line when enlarged labels wrap. */
+.site-nav a { position: relative; padding-block: 10px; }
+/* The fixed point echoes the monogram. Only a different link can draw
+   the thin hover rule, so a change of section never leaves two markers. */
+.site-nav [aria-current]::before, .site-nav a:not([aria-current])::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.site-nav [aria-current]::before {
+  inset-block-end: 3px;
+  block-size: 7px;
+  background: var(--signal);
+  clip-path: polygon(0 5px, calc(50% - 5px) 5px, 50% 0, calc(50% + 5px) 5px, 100% 5px, 100% 100%, 0 100%);
+}
+.site-nav a::after {
+  inset-block-end: 7px;
+  block-size: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.site-nav a:is(:focus-visible, :active)::after { transform: scaleX(1); }
+/* Keep the accent aligned with the illustration even when the summary wraps. */
+.project-row::before {
   content: '';
   position: absolute;
   inset-inline-start: 0;
   inset-block-end: 0;
   block-size: 2px;
   background: var(--signal);
+  inline-size: var(--thumb-width);
+  opacity: 0;
 }
-.site-nav a::after {
-  inset-inline-end: 0;
-  inset-block-end: .45rem;
-  transform-origin: left;
-  transform: scaleX(0);
-}
-.site-nav [aria-current]::after,
-.site-nav a:is(:focus-visible, :active)::after { transform: scaleX(1); }
-/* Keep the accent aligned with the illustration even when the summary wraps. */
-.project-row::before { inline-size: var(--thumb-width); opacity: 0; }
 .project-row:is(:focus-visible, :active)::before { opacity: 1; }
 
 /* One directional cue, separate from the hit area and accessible name. */
@@ -113,7 +129,7 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .site-nav a::after { transition: transform 160ms ease-out; }
+  .site-nav a:not(:active, :focus-visible)::after { transition: transform 160ms ease-out; }
   .project-row::before { transition: opacity 160ms ease-out; }
   .project-row:active::before { transition-duration: 0s; }
   .home-intro-primary { transition: box-shadow 160ms ease-out; }
@@ -175,6 +191,7 @@ main :is(h1, h2)[tabindex]:focus-visible::after {
   .project-row { --signal: LinkText; }
   main :is(h1, h2)[tabindex]:focus-visible { outline-color: CanvasText; }
   .site-nav [aria-current] { text-decoration-style: double; }
+  .site-nav a::before, .site-nav a::after { display: none; }
   .action::after, .return-link::before, .project-row::after {
     forced-color-adjust: none;
     background: LinkText;

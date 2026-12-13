@@ -121,9 +121,25 @@ function Home() {
       if (elapsed > 760 || scrollY || location.hash) delete root.dataset.introStart
       else root.style.setProperty('--intro-delay', `-${elapsed}ms`)
     }
-    const syncDestination = () => {
+    const syncDestination = (event: HashChangeEvent) => {
+      if (event.newURL !== location.href) return
       const hash = location.hash
       setDestination(hash)
+      if (!hash) {
+        const origin = history.state?.sectionOrigin
+        const link = origin && document.getElementById(origin.id)
+        if (link instanceof HTMLAnchorElement && link.hash === new URL(event.oldURL).hash) {
+          link.focus({ preventScroll: true })
+          const restore = () => window.scrollTo({ top: origin.scroll, behavior: 'instant' })
+          restore()
+          // An interrupted native smooth scroll can deliver one last frame
+          // after Back. Leave any new navigation or keyboard focus alone.
+          requestAnimationFrame(() => {
+            if (!location.hash && document.activeElement === link && scrollY !== origin.scroll) restore()
+          })
+        }
+        return
+      }
       if (hash !== '#work' && hash !== '#home-story') return
 
       // Same-page history can update the fragment without moving focus or scroll.
@@ -485,8 +501,8 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const departureLinks = '#portrait-link, #contact-nav, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
-    const historyLink = `[data-project-link], .case-navigation a[id], #projects-nav, #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
+    const departureLinks = '.site-header a, #portrait-link, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
+    const historyLink = `[data-project-link], .case-navigation a[id], #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
     headingTargets.push('main')
@@ -509,7 +525,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     const rememberDeparture = (event: globalThis.MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(departureLinks)
-      if (!link || link.getAttribute('href') === '#contact') return
+      if (!link || link.getAttribute('href')?.startsWith('#')) return
       // Record the originating link before an external page opens or a tap leaves focus on the document.
       departureLink = link.id
       rememberScroll()
