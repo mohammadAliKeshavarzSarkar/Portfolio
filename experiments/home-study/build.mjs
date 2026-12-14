@@ -18,15 +18,24 @@ const rows=projects.map(({name,role,story,id},i)=>{
   return `<details id="${id}"><summary><span class="num">0${i+1}</span><span class="art">${art[i]}</span><span class="copy"><strong>${esc(name)}</strong><span>${esc(caption)}</span></span><i aria-hidden="true"></i></summary>
   <div class="story"><b>${esc(role)}</b>${body.map(t=>'<p>'+esc(t)+'</p>').join('')}${i===0?'<a href="https://bonyanx.com/#services">Visit BonyanX ↗</a>':''}</div></details>`
 }).join('')
-for(const variant of ['Portrait','Index']){
-  const index=variant==='Index'
+for(const variant of ['Portrait','Index','Compare','Paper','Ink']){
+  const clean=['Paper','Ink'].includes(variant)
+  const compare=variant==='Compare'
+  const index=variant!=='Portrait'
+  const mark=inverse=>data('image/svg+xml','../../assets/brand/logo'+(inverse?'-secondary':'')+'.svg')
   const html=`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammad Ali Keshavarz · ${variant}</title>
 <style>@font-face{font-family:Inter;src:url(${data('font/woff2',asset('inter-latin'))})}
-${read('study.css','utf8')}</style>
-<body class="${variant}" id="top">
-<header><a href="#top" aria-label="Home"><img width="58" height="38" src="${data('image/svg+xml','../../assets/brand/logo'+(index?'-secondary':'')+'.svg')}" alt=""></a>
+${read('study.css','utf8')}
+${compare?read('compare.css','utf8'):clean?read('responsive.css','utf8'):''}</style>
+<body class="${index?'Index '+variant:variant}" id="top">
+<header><a href="#top" aria-label="Home"><img width="58" height="38" src="${mark(index && variant!=='Paper')}" alt="">${compare?'<img width="58" height="38" src="'+mark(false)+'" alt="">':''}</a>
+${compare?`<fieldset><legend>Compare designs</legend>
+<label><input type="radio" name="surface" id="paper" checked>Paper</label>
+<label><input type="radio" name="surface" id="ink">Ink</label>
+<label><input type="checkbox" id="large" checked>Larger portrait</label>
+</fieldset>`:''}
 <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="name">

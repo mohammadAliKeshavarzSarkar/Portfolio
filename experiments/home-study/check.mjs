@@ -3,11 +3,11 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN})
 try{
-for(const variant of ['Portrait','Index']){
+for(const variant of (process.argv.includes('--clean')?['Paper','Ink']:['Portrait','Index'])){
   const html=readFileSync((process.argv[2]||'/tmp')+'/MAK-'+variant+'.html','utf8')
-  for(const width of [1440,390,320,1024,844]){
+  for(const width of [1440,390,320,1024,844,1366]){
     const touch=width<1000
-    const page=await browser.newPage({viewport:{width,height:width===844?390:width===390?844:900},hasTouch:touch,reducedMotion:touch?'reduce':'no-preference',javaScriptEnabled:false})
+    const page=await browser.newPage({viewport:{width,height:width===844?390:width===390?844:width===320?640:width===1366?768:900},hasTouch:touch,reducedMotion:touch?'reduce':'no-preference',javaScriptEnabled:false})
     await page.setContent(html)
     await page.evaluate(()=>document.fonts.ready)
     const rows=page.locator('summary')
