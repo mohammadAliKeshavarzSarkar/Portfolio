@@ -1,5 +1,7 @@
 # Motion study 05 · Keeping a project recognizable
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · The Kala Chemie block settles into place on Home but still lifts in the gallery. Specify the route when testing. Matching motifs cannot establish what the developer built.
+
 Can someone scanning five projects follow the same one from a row on Home into the directory and its case? The [previous navigation study](04-reading-navigation.md) addressed getting back. This pass looks at recognizing the project before opening it.
 
 ## Three live portfolios
@@ -21,6 +23,10 @@ These are my judgments of the two sampled views on a scale of 1 to 5. They descr
 - **Andrey Ubeyvolk** kept a small identity area beside a changing visual field. The treatment of his name changed while the document stayed at zero. This observation cannot establish that scrolling drove his animation. The portfolio uses a stable image frame alongside ordinary scrolling text.
 
 The [earlier section comparisons](03-section-transition-patterns.md), [MAK grid exercises](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-grid-systems/SKILL.md) and [motion guidance](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-motion/SKILL.md) informed the fixed reading column, diagonal cut and static alternative. No reference code or artwork was reused.
+
+## December 14 correction to the redesign criteria
+
+Recognition and proof of contribution are separate questions. The original checks below test continuity. For the [redesign](../../portfolio-build/work-redesign.md), first ask what was built, what the author changed and which visible detail supports that answer. Retain the illustration only if it helps after those questions are addressed.
 
 ## How to review the result
 

@@ -297,6 +297,10 @@
   transform: rotate(var(--orbit-turn));
 }
 
+/* On Home the hand rests under twelve, even without motion or view timelines. */
+.project-row .art-clock > :first-child { stroke-width: 9px; }
+.project-row .art-hand { display: inline; transform-origin: center; }
+
 /* Each poster has one moving part. Translate the print, never its hit area. */
 @media (prefers-reduced-motion: no-preference) {
   .project-art :is(.art-orbits, .art-page, .art-block, .art-clock, .art-lines) {
@@ -312,9 +316,11 @@
       --art-active: 1;
     }
   }
-  .art-orbits, .art-clock { transform: rotate(calc(28deg * var(--art-active, 0))); }
+  .art-orbits, :is(.work-item, .case-preview) .art-clock {
+    transform: rotate(calc(28deg * var(--art-active, 0)));
+  }
   :is(.work-item, .case-preview) .art-page { transform: translateY(calc(14.4px * var(--art-active, 0))); }
-  .art-lines { transform: translateX(calc(18px * var(--art-active, 0))); }
+  :is(.work-item, .case-preview) .art-lines { transform: translateX(calc(18px * var(--art-active, 0))); }
   .art-block { transform: translateY(calc(-44px + var(--block-travel, -24px) * var(--art-active, 0))); }
   /* Kala Chemie on Home: the new block fits into the existing grid. */
   .project-row .art-block {
@@ -322,13 +328,22 @@
     transition-duration: 220ms;
   }
 
-  /* Activate only on the case link. The services panel is reading material. */
   @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    /* Right-align the three short rules until the reader selects ToolGostar. */
+    .project-row .art-lines > :nth-child(3n) {
+      transform: translateX(calc((1 - var(--art-active, 0)) * 37px));
+      transition: transform 220ms cubic-bezier(.18,.76,.22,1);
+    }
+    .project-row .art-hand {
+      transform: rotate(calc((var(--art-active, 0) - 1) * 30deg));
+      transition: transform 200ms cubic-bezier(.18,.76,.22,1);
+    }
     /* Seat the catalog cover along its own edge, keeping the print on the sheet. */
     .project-row .art-cover {
       transform: translateY(calc((var(--art-active, 0) - 1) * 32px));
       transition: transform 240ms cubic-bezier(.18,.76,.22,1);
     }
+    /* Activate only on the case link. The services panel is reading material. */
     .project--featured .art-satellite {
       transform: rotate(0deg);
       transition: transform 280ms cubic-bezier(.22,.68,.28,1);
@@ -341,18 +356,22 @@
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
     .project-row { view-timeline: --row block; }
-    .project-row .project-art:not(:has(.art-cover)) {
+    .project-row .project-art:not(:has(.art-cover, .art-hand, .art-lines)) {
       animation: thumbnail-entry linear both;
       animation-timeline: --row;
       animation-range: entry 0% entry 80%;
     }
     @media (hover: none) and (pointer: coarse) and (forced-colors: none) {
-      .project-row .art-cover {
-        animation: seat-cover ease-out both;
+      .project-row :where(.art-cover, .art-hand, .art-lines > :nth-child(3n)) {
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
         animation-timeline: --row;
         animation-range: entry 0% entry 100%;
       }
-      .project-row:is(:focus-visible, :active) .art-cover { animation: none; }
+      .project-row .art-cover { animation-name: seat-cover; }
+      .project-row .art-lines > :nth-child(3n) { animation-name: align-rules; }
+      .project-row .art-hand { animation-name: sweep-hand; }
+      .project-row:is(:focus-visible, :active) :is(.art-cover, .art-hand, .art-lines > :nth-child(3n)) { animation: none; }
       .project--featured { view-timeline: --row block; }
       .project--featured .art-satellite {
         animation: align-satellite ease-out both;
@@ -370,6 +389,14 @@
       }
     }
   }
+}
+@keyframes align-rules {
+  from { transform: translateX(37px); }
+  to { transform: translateX(0); }
+}
+@keyframes sweep-hand {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(0deg); }
 }
 @keyframes seat-cover {
   from { transform: translateY(-32px); }

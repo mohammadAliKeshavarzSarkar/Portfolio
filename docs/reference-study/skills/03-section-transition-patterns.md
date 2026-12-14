@@ -1,5 +1,7 @@
 # Section transition patterns
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · Run reconstructed examples in isolation before relying on them. Compare ordinary document flow at the same width. Reject overlap if either heading is obscured, including during reverse scroll and at 200% text.
+
 Based on the existing source captures. New examples below are explanatory reconstructions and have not been executed in this revision.
 
 ## Glinto: maintain a reading anchor

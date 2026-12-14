@@ -1,5 +1,7 @@
 # Portfolio UI sprint
 
+**Active direction from December 14** · [Show the work](work-redesign.md) supersedes the earlier sprint windows and the step 11 illustration rollout.
+
 Build an original React and TypeScript portfolio around an accessible journey from Home to selected work and back. Give priority to visual hierarchy, native scrolling, purposeful animation, and microinteractions. Keep the professional experience overview, About, and Contact within reach.
 
 [Portrait and name](runs/2026-12-13-manual-portrait-entrance.md) · [Navigation and Back](runs/2026-12-12-manual-reading-navigation.md) · [Home interaction update](runs/2026-12-12-manual-kala-fit.md) · [20-step MAK motion plan](motion-plan.md) · [Original comparison](runs/2026-12-12-manual-motion-plan.md) · [Four live portfolio studies](../reference-study/skills/06-interaction-choices.md)

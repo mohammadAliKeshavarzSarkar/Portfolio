@@ -1,5 +1,7 @@
 # Reading motion as a design system
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · Before analyzing timing, name the information that becomes visible. If only a decorative layer changes, record it as feedback and test the project evidence separately.
+
 Revision: 16 November 2026. Based on the captures and public source inspected on 15 November. No new live observation is claimed.
 
 This is a learning reference, not a proposed portfolio design. The earlier lab is not the visual target.

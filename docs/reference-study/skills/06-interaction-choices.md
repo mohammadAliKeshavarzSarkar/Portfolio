@@ -1,5 +1,7 @@
 # Motion study 06 · What does a gesture tell you about the work?
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · The reference scores describe a reviewer’s observations. For each borrowed idea, record one visitor task, a static alternative and a reason to reject the idea. Never rank two websites by a total score alone.
+
 **12 December 2026** · [Interaction plan](../../portfolio-build/motion-plan.md) · [Earlier project study](05-project-motion.md)
 
 The question for this round was whether a visitor can understand the designer’s personality and still choose a project quickly with a mouse, a key or a tap. Each site raised a different part of that question.

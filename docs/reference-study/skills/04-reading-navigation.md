@@ -1,5 +1,7 @@
 # Motion study 04 · Keeping your place while reading a case
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · The walkthrough below describes an earlier build. On the December 14 baseline the How I work heading stays still and the row accent fades at a fixed width. Check focus and destination independently of the animation.
+
 **Visitor task** — Start on Home, find an example of collaboration on a product catalog, open the case and return to the same row. From anywhere in that task, find Contact.
 
 ## What stayed within reach
@@ -31,6 +33,6 @@ I dropped an experimental 180 ms crossfade between documents. Captures showed ov
 ## Sources and implementation
 
 - MAK University System [design learning](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-learning/SKILL.md) and [motion](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-motion/SKILL.md) informed the stable focal point, reversible sequence and static comparison.
-- [Atlassian motion](https://atlassian.design/foundations/motion) informed the distinction between immediate control feedback and a longer change of context. The 60 ms press, 160 ms arrow and 280 ms project rule are local choices.
+- [Atlassian motion](https://atlassian.design/foundations/motion) informed the distinction between immediate control feedback and a longer change of context. The 60 ms press, 160 ms arrow and 280 ms project rule were choices in this study. **December 14 update** — [the later shared controls](../../portfolio-build/motion-plan.md) use a 70 ms press and a fixed-width accent. Recheck the linked CSS before reusing timings.
 - [MDN scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations) and [cross-document transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition) informed the implementation and discarded experiment.
 - [CSS](../../../experiments/bonyanx-annotation/src/interactions.css) · [Navigation](../../../experiments/bonyanx-annotation/src/readingNavigation.ts) · [Browser checks](../../../experiments/bonyanx-annotation/tools/check-interactions.mjs)

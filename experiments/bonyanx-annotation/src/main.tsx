@@ -253,7 +253,7 @@ function Home() {
                 aria-labelledby={project.id} aria-describedby={`${project.id}-summary`}>
                 <ProjectArt id={project.id} />
                 <h3 id={project.id}>{abilityLabels ? project.story?.title : project.name}</h3>
-                <p id={`${project.id}-summary`}>{abilityLabels ? project.name : project.story?.title}</p>
+                <p id={`${project.id}-summary`}>{abilityLabels ? project.name : project.story?.homeCaption}</p>
               </a>
             </li>
           ))}
@@ -425,7 +425,22 @@ function ProjectStory() {
       </section>
       <section className="home-section" aria-labelledby="project-contribution">
         <ContributionHeading />
-        <p>{project.story.contribution}</p>
+        <div>
+          <p>{project.story.contribution}</p>
+          {project.id === 'kala-chemie' && (
+            <figure className="catalog-scope">
+              <figcaption>Contribution diagram</figcaption>
+              <div className="catalog-site">
+                <span>Another developer built</span>
+                <strong>Existing website</strong>
+                <div className="catalog-addition">
+                  <span>I added</span>
+                  <strong>Product catalog page</strong>
+                </div>
+              </div>
+            </figure>
+          )}
+        </div>
       </section>
       <section className="home-section" aria-labelledby="project-lesson">
         <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>
