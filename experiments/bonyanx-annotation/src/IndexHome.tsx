@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { ProfilePortrait } from './ProfilePortrait'
 import { ProjectArt } from './ProjectArt'
 import { projects, projectHref, projectLinkId } from './projects'
@@ -5,8 +6,27 @@ import { followSection } from './readingNavigation'
 import './index-home.css'
 
 export function IndexHome() {
+  const profile = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const panel = profile.current
+    if (!panel) return
+    // Recheck after font changes, text enlargement and viewport resizing.
+    const update = () => {
+      const inset = parseFloat(getComputedStyle(panel).top)
+      panel.toggleAttribute('data-fits', panel.offsetHeight + inset <= window.innerHeight)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(panel)
+    window.addEventListener('resize', update)
+    update()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   return <main className="frame index-home" id="main" tabIndex={-1}>
-    <section className="index-profile" aria-labelledby="name">
+    <section ref={profile} className="index-profile" aria-labelledby="name">
       <div className="index-photo">
         <ProfilePortrait variant="editorial" className="index-image" sizes="(min-width: 1000px) 300px, 145px" />
       </div>

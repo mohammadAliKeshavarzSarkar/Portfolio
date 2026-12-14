@@ -40,6 +40,56 @@ try {
       assert(rect.y>=0 && rect.y+rect.height<=height,id)
       console.log(id,'ok')
     }
+    await page.goto(base)
+    const activate = async selector => {
+      const target = page.locator(selector)
+      if (touch) await target.tap()
+      else {
+        await target.focus()
+        await page.keyboard.press('Enter')
+      }
+    }
+    await activate('#project-link-kala-chemie')
+    await page.waitForURL('**/work/kala-chemie.html*')
+    for (const id of ['ghahveh-khavarmiane','toolgostar']) {
+      await activate('#case-next')
+      await page.waitForURL('**/work/'+id+'.html*')
+      assert.equal(await page.locator('#case-return').getAttribute('href'),
+        '../index.html#project-link-'+id)
+    }
+    await page.goBack()
+    await page.waitForFunction(()=>document.activeElement.id==='case-next')
+    await activate('#case-return')
+    await page.waitForFunction(()=>document.activeElement.id==='project-link-ghahveh-khavarmiane')
+    console.log('Home chain and Back passed',width)
+
+    await page.goto(base)
+    const profile = page.locator('.index-profile')
+    await page.evaluate(()=>document.fonts.ready)
+    if (height>=820 && width>=1000) {
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.index-profile')).position==='sticky')
+    }
+    await page.evaluate(()=>document.documentElement.style.fontSize='200%')
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.index-profile')).position==='static')
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+    const startY = (await profile.boundingBox()).y
+    await page.evaluate(()=>scrollTo({top:500,behavior:'instant'}))
+    assert.equal((await profile.boundingBox()).y,startY-500)
+    await page.evaluate(()=>document.documentElement.style.fontSize='')
+    if (height>=820 && width>=1000) {
+      await page.waitForFunction(()=>getComputedStyle(document.querySelector('.index-profile')).position==='sticky')
+    }
+    console.log('Enlarged profile passed',width)
+
+    // Entering from All projects must retain that list through Next.
+    await page.goto(base+'/work/index.html?layout=grid')
+    await activate('#project-link-kala-chemie')
+    await page.waitForURL('**/work/kala-chemie.html*')
+    await activate('#case-next')
+    await page.waitForURL('**/work/ghahveh-khavarmiane.html*')
+    assert.equal(await page.locator('#case-return').getAttribute('href'),
+      '../work/index.html?layout=grid#project-link-ghahveh-khavarmiane')
+    console.log('Compact Work chain passed',width)
     await page.close()
   }
 } finally {

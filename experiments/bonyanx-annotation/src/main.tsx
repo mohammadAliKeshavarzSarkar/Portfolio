@@ -38,6 +38,7 @@ const portrait = readPortrait(query.get('portrait'))
 const homePortrait = splitIntro && portrait === 'editorial' ? portrait : undefined
 const aboutInk = query.get('surface') === 'ink'
 const caseSource = query.get('from')
+const fromIndex = useIndexHome && ['home', 'reveal', 'index'].includes(caseSource ?? '')
 const hasWorkContext = (isCase || isProject) && (caseSource === 'work' || caseSource === 'case')
 const workViewOptions = {
   workGrid: (isWork || hasWorkContext) && query.get('layout') === 'grid',
@@ -276,7 +277,7 @@ function Home() {
 }
 
 function CaseReturn({ id }: { id: string }) {
-  if (useIndexHome && (caseSource === 'home' || caseSource === 'reveal')) {
+  if (fromIndex) {
     return <a id="case-return" className="return-link" href={`../index.html#${projectLinkId(id)}`}>Back to selected work</a>
   }
   const from = caseSource
@@ -316,7 +317,7 @@ function CaseNavigation({ id }: { id: string }) {
         <a id="case-contact" className="action" href={`${aboutUrl}#contact`}>Get in touch</a>
       </div>
       <a className="case-preview" id={next ? 'case-next' : 'case-about'}
-        href={next ? projectHref(next, 'case', workViewOptions) : aboutUrl}
+        href={next ? projectHref(next, fromIndex ? 'index' : 'case', workViewOptions) : aboutUrl}
         aria-labelledby="preview-label preview-title" aria-describedby="preview-question">
         <span className="preview-print" aria-hidden="true">
           {next ? <ProjectArt id={next.id} /> : (

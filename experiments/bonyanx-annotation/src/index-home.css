@@ -36,7 +36,8 @@
   .index-arrow { grid-column:4; }
 }
 @media(min-width:1000px) and (min-height:820px){
-  .index-profile { position:sticky; top:6rem; }
+  .index-profile { top:6rem; }
+  .index-profile[data-fits] { position:sticky; }
 }
 @media(min-width:1000px) and (max-height:800px){
   .index-home { padding-block:1.6rem; }

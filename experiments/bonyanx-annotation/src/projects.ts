@@ -80,7 +80,7 @@ export function projectLinkId(id: string) {
 
 export function projectHref(
   project: typeof projects[number],
-  source: 'home' | 'reveal' | 'work' | 'about' | 'case',
+  source: 'home' | 'reveal' | 'work' | 'about' | 'case' | 'index',
   options: {
     abilityLabels?: boolean
     journey?: 'story' | 'collaboration'
