@@ -425,7 +425,22 @@ function ProjectStory() {
       </section>
       <section className="home-section" aria-labelledby="project-contribution">
         <ContributionHeading />
-        <p>{project.story.contribution}</p>
+        <div>
+          <p>{project.story.contribution}</p>
+          {project.id === 'kala-chemie' && (
+            <figure className="catalog-scope">
+              <figcaption>Contribution diagram</figcaption>
+              <div className="catalog-site">
+                <span>Another developer built</span>
+                <strong>Existing website</strong>
+                <div className="catalog-addition">
+                  <span>I added</span>
+                  <strong>Product catalog page</strong>
+                </div>
+              </div>
+            </figure>
+          )}
+        </div>
       </section>
       <section className="home-section" aria-labelledby="project-lesson">
         <h2 id="project-lesson">What I learned</h2><p>{project.story.lesson}</p>
