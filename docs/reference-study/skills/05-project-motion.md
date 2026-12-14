@@ -22,6 +22,10 @@ These are my judgments of the two sampled views on a scale of 1 to 5. They descr
 
 The [earlier section comparisons](03-section-transition-patterns.md), [MAK grid exercises](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-grid-systems/SKILL.md) and [motion guidance](https://github.com/mohammadAliKeshavarzSarkar/MAK-University-System/blob/3d9eee0/skills/design-motion/SKILL.md) informed the fixed reading column, diagonal cut and static alternative. No reference code or artwork was reused.
 
+## December 14 correction to the redesign criteria
+
+Recognition and proof of contribution are separate questions. The original checks below test continuity. For the [redesign](../../portfolio-build/work-redesign.md), first ask what was built, what the author changed and which visible detail supports that answer. Retain the illustration only if it helps after those questions are addressed.
+
 ## How to review the result
 
 1. On Home, choose the project with a fan of pages. In All projects, find that same illustration and read the Poushesh Caspian summary. Open it and look for the same motif next to the role.

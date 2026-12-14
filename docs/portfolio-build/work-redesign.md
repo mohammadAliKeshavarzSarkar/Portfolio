@@ -4,6 +4,10 @@ This replaces the illustration rollout as the active plan. Keep [80fe352](https:
 
 **First impression test** — Can a visitor describe what Mohammad Ali does, identify a website, point to a personal contribution and reach that case or Contact without discovering a gesture?
 
+## Learning deliverable
+
+Use the [working MAK portfolio skill](../../skills/mak-portfolio/SKILL.md) before each experiment. Reuse an existing lesson, test it and record a correction when needed. At midpoint audit the six studies for conflicts. At handoff include the reviewed skill, its transfer test on another project and an evidence index alongside the website. A successful build alone does not complete the learning work.
+
 ## First two code readings
 
 - [Brittany Chiang v4, featured projects](https://github.com/bchiang7/v4/blob/539cef0bf60cad438499a69d76dba2c27cc16c9a/src/components/sections/featured.js#L245-L282) pairs a persistent image with project copy. Hover and focus remove a filter. [The reveal effect](https://github.com/bchiang7/v4/blob/539cef0bf60cad438499a69d76dba2c27cc16c9a/src/components/sections/featured.js#L337-L350) respects reduced motion. Test a permanent full-color screen with a visible focus outline. Keep client colors accurate.

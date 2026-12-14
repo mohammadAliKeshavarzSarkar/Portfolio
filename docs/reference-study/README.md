@@ -2,6 +2,8 @@
 
 Initial research: **15 November 2026**. Documentation expansion and interaction audit: **16 November 2026 (UTC)**. Four user-selected references, with extra depth on Tom de Koning.
 
+[Apply and revise these studies with the MAK portfolio skill](../../skills/mak-portfolio/SKILL.md) · [Current redesign](../portfolio-build/work-redesign.md)
+
 ## Read one reference at a time
 
 This is a **documentation and learning library**. The current revision deepens the case studies and adds annotated code; it does not build a portfolio. The earlier motion lab is historical mechanism exploration, not a visual target or an approved design.
