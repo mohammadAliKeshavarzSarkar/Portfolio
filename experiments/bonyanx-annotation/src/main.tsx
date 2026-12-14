@@ -4,6 +4,7 @@ import logo from '../../../assets/brand/logo.svg'
 import inverseLogo from '../../../assets/brand/logo-secondary.svg'
 import { About } from './About'
 import { ProfilePortrait, readAboutPortraitOption, readPortrait } from './ProfilePortrait'
+import { IndexHome } from './IndexHome'
 import { Work } from './Work'
 import { ProjectArt } from './ProjectArt'
 import { followSection, useReadingNavigation } from './readingNavigation'
@@ -18,6 +19,7 @@ const isCase = document.body.dataset.page === 'case'
 const isWork = document.body.dataset.page === 'work'
 const isAbout = document.body.dataset.page === 'about'
 const isProject = document.body.dataset.page === 'project'
+const useIndexHome = import.meta.env.VITE_HOME_INDEX === '1'
 const isHome = !isCase && !isWork && !isAbout && !isProject
 const query = new URLSearchParams(location.search)
 const contributionId = isCase ? 'contribution' : 'project-contribution'
@@ -157,6 +159,7 @@ function Home() {
     return () => removeEventListener('hashchange', syncDestination)
   }, [])
 
+  if (useIndexHome) return <IndexHome />
   return (
     <main id="main" className="frame" data-arrival={staticArrival ? 'static' : undefined} tabIndex={-1}>
       <section className={splitIntro || showPortrait ? 'intro home-intro home-intro--split' : 'intro home-intro'}
@@ -273,6 +276,9 @@ function Home() {
 }
 
 function CaseReturn({ id }: { id: string }) {
+  if (useIndexHome && (caseSource === 'home' || caseSource === 'reveal')) {
+    return <a id="case-return" className="return-link" href={`../index.html#${projectLinkId(id)}`}>Back to selected work</a>
+  }
   const from = caseSource
   // Older Home comparisons carried their treatment in the URL without a source.
   const directEntry = !from && !abilityLabels && !homeJourney
@@ -533,7 +539,7 @@ function App({ initialFocus }: { initialFocus?: { id: string; scroll: number } }
     // The browser can restore before the client-rendered page reaches its full height.
     // Keep native scroll restoration for the case and About section jumps.
     if (!isAbout && !caseContributionShortcut) history.scrollRestoration = 'manual'
-    const departureLinks = '.site-header a, #portrait-link, #kala-story-link, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
+    const departureLinks = '.index-home [data-project-link], .site-header a, #portrait-link, #kala-story-link, #home-contact-link, #case-contact, .case-preview, #contact-link, #case-source'
     const historyLink = `[data-project-link], .case-navigation a[id], #case-contribution-link, #case-evidence-link, #skip-link, ${departureLinks}`
     const fragmentTarget = document.getElementById(location.hash.slice(1))
     const headingTargets = isCase ? ['services-detail', contributionId] : isProject ? ['project-story', contributionId] : isAbout ? ['contact'] : []
