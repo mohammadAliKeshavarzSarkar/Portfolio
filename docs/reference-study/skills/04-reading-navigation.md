@@ -1,5 +1,7 @@
 # Motion study 04 · Keeping your place while reading a case
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · The walkthrough below describes an earlier build. On the December 14 baseline the How I work heading stays still and the row accent fades at a fixed width. Check focus and destination independently of the animation.
+
 **Visitor task** — Start on Home, find an example of collaboration on a product catalog, open the case and return to the same row. From anywhere in that task, find Contact.
 
 ## What stayed within reach

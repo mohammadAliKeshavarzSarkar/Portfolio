@@ -1,5 +1,7 @@
 # Tom de Koning: portrait, typography and navigation choreography
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · Test the first usable action with delayed media and reduced motion. The reference sequence is optional. Reject a version that delays the case link or hides the role. The current React opening skips late playback after 610 ms, a local implementation detail.
+
 Reference: https://www.tomdekoning.work/
 Retrieved custom source: https://slater.app/20917/64158.js
 Evidence date: 15 November 2026. Documentation revision: 16 November 2026.

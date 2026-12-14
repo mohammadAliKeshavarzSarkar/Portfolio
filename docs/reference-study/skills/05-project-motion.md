@@ -1,5 +1,7 @@
 # Motion study 05 · Keeping a project recognizable
 
+> [December 14 review](../../../skills/mak-portfolio/review.md) · The Kala Chemie block settles into place on Home but still lifts in the gallery. Specify the route when testing. Matching motifs cannot establish what the developer built.
+
 Can someone scanning five projects follow the same one from a row on Home into the directory and its case? The [previous navigation study](04-reading-navigation.md) addressed getting back. This pass looks at recognizing the project before opening it.
 
 ## Three live portfolios
