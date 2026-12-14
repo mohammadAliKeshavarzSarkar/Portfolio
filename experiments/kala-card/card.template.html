@@ -46,6 +46,7 @@ h3+p{margin-top:0}
 </style>
 <main>
 <header id="preview" tabindex="-1"><img src="logo.svg" alt="MAK"><span>Selected work &nbsp; / &nbsp; 03 of 05</span></header>
+<div class="journey">
 <section class="card" aria-labelledby="name">
 <div><small>Front-end development</small>
 <h1 id="name">Bonyan Kala Chemie<span>.</span></h1>
@@ -57,16 +58,32 @@ h3+p{margin-top:0}
 <div class="controls" role="radiogroup" aria-label="Case preview"><label><input id="overview" type="radio" name="view" checked>Overview</label><label><input id="detail" type="radio" name="view">My addition</label></div></figcaption>
 </figure>
 </section>
-<footer>December 2025 <span>Portfolio study &nbsp; / &nbsp; 01</span></footer>
+<!-- manual footer -->
 <article id="case" tabindex="-1">
 <small>Bonyan Kala Chemie</small>
 <h2>Where does a new page belong?</h2>
 <p>This was my first time extending another developer’s website. Kala Chemie needed a product catalog page.</p>
-<h3>What I contributed</h3>
+<h3 id="addition">What I contributed</h3>
 <p>I read the existing code to understand how its parts worked together. Once I knew where the catalog belonged, I built the page within that structure.</p>
 <h3>What stayed with me</h3>
 <p>I enjoyed figuring out how someone else had organized the site. That experience made me curious about how larger software systems fit together.</p>
 <a href="#preview">Back to preview <span aria-hidden="true">↑</span></a>
 </article>
+</div>
+<!-- scroll footer -->
 </main>
+<script>
+  // Fragment history restores scroll, but Chromium can leave focus in the article.
+  const caseLink = document.querySelector('a[href="#case"]')
+  caseLink.addEventListener('click', event => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      history.replaceState({returnToPreview:true}, '')
+    }
+  })
+  addEventListener('popstate', event => {
+    if (event.state?.returnToPreview && location.hash !== '#case') {
+      caseLink.focus({preventScroll:true})
+    }
+  })
+</script>
 </html>
