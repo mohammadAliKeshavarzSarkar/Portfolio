@@ -27,3 +27,7 @@ These are proposed drafts. For a first visit ask “What did this person do, and
 - Keep, revise or drop, remaining uncertainty and next application
 
 When the same guidance fails on a second project, narrow its scope or remove it. Preserve the earlier finding with its original conditions. Link the correction beside the affected study and rerun the failing example.
+
+## December 14 · Home caption comparison
+
+[Six live visits, three code readings and the comparison](../../docs/reference-study/skills/07-project-captions.md). The suggested full Kala Chemie explanation belongs in the case. In the four-row trial, long summaries added 199 CSS px at 320 px. A short action and one boundary of ownership preserved the original list height at all four sampled widths. Measure the whole list after changing copy. Retain the constraint even when a longer line is necessary. Reader understanding remains untested.

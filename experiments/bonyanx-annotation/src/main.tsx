@@ -253,7 +253,7 @@ function Home() {
                 aria-labelledby={project.id} aria-describedby={`${project.id}-summary`}>
                 <ProjectArt id={project.id} />
                 <h3 id={project.id}>{abilityLabels ? project.story?.title : project.name}</h3>
-                <p id={`${project.id}-summary`}>{abilityLabels ? project.name : project.story?.title}</p>
+                <p id={`${project.id}-summary`}>{abilityLabels ? project.name : project.story?.homeCaption}</p>
               </a>
             </li>
           ))}
