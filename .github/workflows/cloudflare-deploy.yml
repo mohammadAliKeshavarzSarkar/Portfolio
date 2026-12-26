@@ -71,7 +71,7 @@ jobs:
             console.log('OK', url, '=>', response.url)
           }
           for (const file of ['sitemap.xml', 'robots.txt']) {
-            const response = await fetch(new URL(file, urls[0]), { signal: AbortSignal.timeout(20000) })
+            const response = await fetch(new URL(file, process.env.PORTFOLIO_PUBLIC_BASE_URL), { signal: AbortSignal.timeout(20000) })
             assert.equal(response.status, 200, file)
             assert.equal(await response.text(), await readFile('dist/' + file, 'utf8'))
           }
